@@ -8,11 +8,12 @@ const roots=n.ALL_ENTRIES.filter(x=>x.derivacao==='base');
 const newRoots=roots.filter(x=>x.origem==='nova');
 const exact=pt=>n.LEXICON.find(x=>x.pt===pt);
 test('adds exactly ten thousand new independent roots, not suffix-generated word forms',()=>{
-  assert.equal(newRoots.length,10000);
-  assert.equal(new Set(newRoots.map(x=>norm(x.pt))).size,10000);
-  assert.equal(new Set(newRoots.map(x=>x.raiz)).size,10000);
-  assert.equal(roots.length,12111);
-  assert.equal(n.META.reformed_roots,2111);
+  assert.equal(require('../src/data/neo-v3.json').entries.filter(x=>x.derivacao==='base'&&x.origem==='nova').length,10000);
+  assert.equal(newRoots.length,n.META.new_roots);
+  assert.equal(new Set(newRoots.map(x=>norm(x.pt))).size,newRoots.length);
+  assert.equal(new Set(newRoots.map(x=>x.raiz)).size,newRoots.length);
+  assert.equal(roots.length,n.META.root_count);
+  assert.equal(n.META.reformed_roots,roots.filter(x=>x.origem==='reformulada').length);
   assert.equal(n.META.root_count,roots.length);
   assert.ok(newRoots.every(x=>x.neo===x.raiz));
 });
@@ -60,7 +61,7 @@ test('science, nature, everyday and grammatical expansion is searchable',()=>{
 test('translator uses the new lexicon, SOV, coordination of objects, case and new spelling',()=>{
   const s=n.translatePtToNeo('No começo Deus criou o céu e a terra.');
   const expected=[n.withCase(exact('começo').neo,'loc'),n.withCase(exact('deus').neo,'erg'),exact('céu').neo,exact('e').neo,exact('terra').neo,'da',exact('criar').neo].join(' ')+'.';
-  assert.equal(s.text,expected);
+  assert.equal(s.text,expected[0].toUpperCase()+expected.slice(1));
   assert.ok(!s.analysis.some(a=>a.pos==='desconhecido'));
   assert.match(n.translateNeoToPt(s.text).text,/deus criou.*céu e terra/i);
 });
@@ -70,19 +71,19 @@ test('conjugation uses Portuguese inflected verbs but only Neo root spelling and
   assert.ok(s.text.includes(exact('farmacocinética').neo));
   assert.ok(s.text.endsWith(exact('estudar').neo));
   assert.match(n.translateNeoToPt(s.text).text,/estudou farmacocinética/);
-  assert.equal(n.translatePtToNeo('eu não trabalho').text,'ae '+n.MARKERS.negative+' '+exact('trabalhar').neo);
+  assert.equal(n.translatePtToNeo('eu não trabalho').text,'Ae '+n.MARKERS.negative+' '+exact('trabalhar').neo);
   assert.equal(n.translateNeoToPt('ae '+n.MARKERS.negative+' '+exact('trabalhar').neo).text,'eu não trabalho');
 });
 test('copula, place locative, clause punctuation, and number economy survive migration',()=>{
-  assert.equal(n.translatePtToNeo('eu sou humano').text,'ae toioia');
+  assert.equal(n.translatePtToNeo('eu sou humano').text,'Ae toioia');
   assert.equal(n.translateNeoToPt('ae toioia').text,'eu sou humano');
-  assert.match(n.translatePtToNeo('eu moro em Salvador').text,/Salvadoria/);
+  assert.ok(n.translatePtToNeo('eu moro em Salvador').text.includes(n.withCase(exact('Salvador').neo,'loc',true)[0].toUpperCase()+n.withCase(exact('Salvador').neo,'loc',true).slice(1)));
   assert.match(n.translateNeoToPt(n.translatePtToNeo('eu moro em Salvador').text).text,/em Salvador/);
   const s=n.translatePtToNeo('Eu tenho 21 anos.');
   assert.ok(s.text.includes(n.numberToNeo(21)));assert.ok(!s.text.includes(' li '));
   assert.match(n.translateNeoToPt(s.text).text,/21 anos/);
-  assert.equal(n.translateNeoToPt(n.translatePtToNeo('Eu como, você bebe!').text).text,'eu como, você bebe!');
-  assert.equal(n.translateNeoToPt(n.translatePtToNeo('eu como e você bebe').text).text,'eu como e você bebe');
+  assert.equal(n.translateNeoToPt(n.translatePtToNeo('Eu como, você bebe!').text).text,'Eu como, você bebe!');
+  assert.equal(n.translateNeoToPt(n.translatePtToNeo('eu como e você bebe').text).text,'Eu como e você bebe');
 });
 test('pronunciation is deterministic; i replaces former j spelling and repeated vowels mark length',()=>{
   assert.equal(n.pronounce('toio'),'/ˈto.jo/');

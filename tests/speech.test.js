@@ -3,13 +3,15 @@ const n=require('../src/engine/neoV3');
 const base=require('../src/data/neo-v3.json');
 const rev=require('../src/data/neo-v31-migration.json');
 test('oral reform preserves every canonical root, word, meaning and family',()=>{
- assert.equal(n.ALL_ENTRIES.length,base.entries.length);
- for(let i=0;i<base.entries.length;i++){
-  const a=base.entries[i],b=n.ALL_ENTRIES[i];
-  assert.equal(b.neo,rev.map[a.neo]||a.neo);
-  assert.equal(b.raiz,rev.map[a.raiz]||a.raiz);
-  assert.equal(b.pt,a.pt);
+ const changes=require('../src/data/neo-v33.json');
+ const current=new Map(n.ALL_ENTRIES.map(e=>[e.neo,e]));
+ for(const a of base.entries){
+  const historical=rev.map[a.neo]||a.neo;
+  if(Object.hasOwn(changes.replaced,historical))continue;
+  const b=current.get(historical);
+  assert.ok(b,historical);assert.equal(b.raiz,rev.map[a.raiz]||a.raiz);assert.equal(b.pt,a.pt);
  }
+
 });
 test('requested examples, diphthongs and optional sC support',()=>{
  assert.equal(n.spokenForm('aarelaka'),'aahlaka');

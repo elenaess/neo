@@ -8,7 +8,8 @@ import {COLORS,RADIUS} from '../theme';
 import {searchLexiconPage,DOMAINS,META,pronounce,pronunciationGuide,spokenForm,accessiblePronunciation} from '../engine/neoEngine';
 
 const PAGE_SIZE=40;
-const featured=['Todos','Natureza/Animais','Natureza/Plantas','Ciência/Química','Ciência/Biologia','Ciência/Física','Léxico/Verbos','Léxico/Substantivos','Saudações/Conversa','Internet/Tecnologia','Acadêmico/Geral','Acadêmico/Psicologia','Acadêmico/Filosofia','Sexo/Relacionamentos','Gramática/Numerais','Lugares/Geografia','Sociedade/Cultura'];
+const lexicalDisplay=(item,word=item.neo)=>item.isPlace?word.charAt(0).toUpperCase()+word.slice(1):word;
+const featured=['Todos','Natureza/Animais','Natureza/Plantas','Ciência/Química','Ciência/Biologia','Ciência/Física','Léxico/Verbos','Léxico/Substantivos','Saudações/Conversa','Internet/Tecnologia','Acadêmico/Geral','Acadêmico/Psicologia','Acadêmico/Filosofia','Sexo/Relacionamentos','Gramática/Numerais','Lugares/Geografia','Geografia/Nomes próprios','Sociedade/Ideologias','Sociedade/Cultura'];
 
 function domainOption(domain){
   return domain==='Todos'?null:domain;
@@ -53,7 +54,7 @@ export default function DictionaryScreen(){
   },[query,domain,hasMore]);
 
   const header=<View>
-    <ScreenHeader title="Dicionário" subtitle={`${META.root_count.toLocaleString('pt-BR')} raízes · Neo 3.2`}/>
+    <ScreenHeader title="Dicionário" subtitle={`${META.root_count.toLocaleString('pt-BR')} raízes · Neo 3.3`}/>
     <View style={styles.search}>
       <MaterialCommunityIcons name="magnify" size={22} color={COLORS.muted}/>
       <TextInput
@@ -94,13 +95,14 @@ export default function DictionaryScreen(){
       removeClippedSubviews
       renderItem={({item})=><View style={styles.row}>
         <View style={styles.rowTop}>
-          <Text style={styles.neo}>{item.neo}</Text>
+          <Text style={styles.neo}>{lexicalDisplay(item)}</Text>
           <View style={styles.badge}><Text style={styles.badgeText}>{item.classe}</Text></View>
         </View>
         <Text style={styles.pt}>{item.pt}</Text>
-        {spokenForm(item.neo)!==item.neo?<Text style={styles.ipa}>Forma oral: {spokenForm(item.neo)}</Text>:null}
+        {spokenForm(item.neo)!==item.neo?<Text style={styles.ipa}>Forma oral: {lexicalDisplay(item,spokenForm(item.neo))}</Text>:null}
         <Text style={styles.ipa}>{pronunciationGuide(item.neo)}  ·  {pronounce(item.neo)}</Text>
         {accessiblePronunciation(item.neo)!==pronounce(item.neo)?<Text style={styles.ipa}>Variante com vogal de apoio: {accessiblePronunciation(item.neo)}</Text>:null}
+        {item.glosa?<Text style={styles.meta}>Formação: {item.glosa}</Text>:null}
         <Text style={styles.meta}>{item.dominio} · {item.registro||'neutro'} · raiz {item.raiz}</Text>
       </View>}
       ListEmptyComponent={<SurfaceCard style={styles.empty}>

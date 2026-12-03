@@ -9,7 +9,7 @@ test('Raeloe: complete original inventory; distinct vectors',()=>{
  assert.equal(new Set(shapes).size,46);
 });
 test('Raeloe: full Neo 3 dictionary round trip',()=>{
- assert.equal(n.ALL_ENTRIES.filter(e=>e.derivacao==='base').length,12111);
+ assert.equal(n.ALL_ENTRIES.filter(e=>e.derivacao==='base').length,n.META.root_count);
  for(const e of n.ALL_ENTRIES)assert.equal(r.decode(r.encode(e.neo)),e.neo);
 });
 test('Raeloe: vowel order and independent letters, no implicit vowel',()=>{
@@ -49,11 +49,13 @@ test('Neo 3.1 migration preserves all 450 meanings and aliases, with explicit sy
  const base=require('../src/data/neo-v3.json');
  const revision=require('../src/data/neo-v31-migration.json');
  const current=new Map(n.ALL_ENTRIES.map(e=>[e.neo,e]));
- assert.equal(n.META.version,'3.1');
+ assert.equal(n.META.version,'3.3');
+ const change=require('../src/data/neo-v33.json').replaced;
  assert.equal(Object.keys(revision.map).length,450);
  for(const [old,newWord] of Object.entries(revision.map)){
-   assert.equal(n.migrateLegacyWord(old),newWord);
-   assert.equal(current.get(newWord).pt,base.entries.find(e=>e.neo===old).pt);
+   const active=change[newWord]||newWord;
+   assert.equal(n.migrateLegacyWord(old),active);
+   assert.equal(current.get(active).pt,base.entries.find(e=>e.neo===old).pt);
  }
  assert.equal(n.pronunciationGuide('hilere'),'hi·LE·re');
  assert.equal(n.pronunciationGuide('toio'),'TO·io');

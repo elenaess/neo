@@ -3,7 +3,12 @@
 const BASE=require('../data/neo-v3.json');
 const REVISION=require('../data/neo-v31-migration.json');
 const migration=REVISION.map;
-const DATA={meta:REVISION.meta,entries:BASE.entries.map(e=>({...e,neo:migration[e.neo]||e.neo,raiz:migration[e.raiz]||e.raiz})),legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,migration[v]||v])),...migration}};
+const NEO33=require('../data/neo-v33.json');
+const revised=BASE.entries.map(e=>({...e,neo:migration[e.neo]||e.neo,raiz:migration[e.raiz]||e.raiz}));
+const replacements=NEO33.replaced;
+const merged=[...revised.filter(e=>!Object.hasOwn(replacements,e.neo)),...NEO33.entries];
+const updatedRoots=merged.filter(e=>e.derivacao==='base');
+const DATA={meta:{...REVISION.meta,version:'3.3',root_count:updatedRoots.length,reformed_roots:updatedRoots.filter(e=>e.origem==='reformulada').length,new_roots:updatedRoots.filter(e=>e.origem==='nova').length,active_entries:merged.filter(e=>!e.produtiva).length,total_entries:merged.length},entries:merged,legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,replacements[migration[v]||v]||migration[v]||v])),...Object.fromEntries(Object.entries(migration).map(([k,v])=>[k,replacements[v]||v])),...replacements}};
 const PT_VERBS=require('../data/pt-verb-forms.json');
 const {norm,createLexiconIndex,searchLexiconPage:searchPage}=require('./lexiconSearch');
 const {formatAnalysis}=require('./analysisFormatter');
@@ -17,8 +22,12 @@ for(const e of LEXICON){
   if(!PT.has(k))PT.set(k,e);
   if(e.lemma_pt&&!PT.has(norm(e.lemma_pt)))PT.set(norm(e.lemma_pt),e);
 }
+const PLACE_PT=new Map(LEXICON.filter(e=>e.isPlace).map(e=>[norm(e.pt),e]));
+for(const [alias,neo] of Object.entries(NEO33.aliases))PLACE_PT.set(alias,NEO.get(neo));
+const maxPlaceWords=Math.max(...[...PLACE_PT.keys()].map(x=>x.split(' ').length));
 const META=DATA.meta;
 const DOMAINS=[...new Set(LEXICON.map(e=>e.dominio))].sort();
+Object.assign(META,{derived_entries:ALL_ENTRIES.length-META.root_count,template_entries:ALL_ENTRIES.length-LEXICON.length,double_vowels_roots:updatedRoots.filter(e=>/[aeiou]{2}/.test(e.neo)).length,domains:DOMAINS});
 const INDEX=createLexiconIndex(LEXICON);
 const FULL_INDEX=createLexiconIndex(ALL_ENTRIES);
 const PRON={eu:'ae',mim:'ae',tu:'tei',voce:'tei',ele:'sei',ela:'sei',nos:'anei',voces:'teinei',eles:'seinei',elas:'seinei'};
@@ -52,6 +61,12 @@ for(const w of [...NEO.keys(),...Object.keys(PRO_BACK)]){
   const p=withCase(w,'loc',true);
   if(!CASE_BACK.has(p))CASE_BACK.set(p,{base:w,case:'loc'});
 }
+for(const [old,neo] of Object.entries(replacements))if(old!==neo){
+  for(const k of Object.keys(CASES)) {
+    const historical=withCase(old,k);
+    if(!NEO.has(historical)&&!CASE_BACK.has(historical))DATA.legacy[historical]=withCase(neo,k);
+  }
+}
 function fuse(w){const s=w+(vowel.test(w)?'ia':'a');return NEO.has(s)||CASE_BACK.has(s)?w+' a':s}
 function unfuse(w){
   for(const ending of ['ia','a'])if(w.endsWith(ending)){
@@ -78,7 +93,11 @@ const speechKnown=new Set([...NEO.keys(),...CASE_BACK.keys(),...Object.keys(PRO_
 for(const w of [...NEO.keys(),...Object.keys(PRO_BACK)])speechKnown.add(fuse(w));
 speechKnown.delete('');for(const w of speechKnown)if(w.includes(' '))speechKnown.delete(w);
 const speech=createSpeechIndex(speechKnown,DATA.legacy);
-function spokenForm(word){const w=String(word??'');return speech.form(w.toLowerCase())===w.toLowerCase()?w:speech.form(w.toLowerCase())}
+function spokenForm(word){const w=String(word??''), low=w.toLowerCase(), translated=speech.form(low);
+  if(translated===low)return w;
+  if(w===w.toUpperCase())return translated.toUpperCase();
+  return /^[A-Z]/.test(w)?translated[0].toUpperCase()+translated.slice(1):translated;
+}
 function canonicalSpoken(word){return speech.canonical(String(word).toLowerCase())}
 function spokenText(text){return String(text).replace(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu,spokenForm)}
 function pronounce(word){return phonology.pronounce(spokenForm(word),true)}
@@ -185,7 +204,21 @@ function translateClause(words){
   const units=[];let pending=null, neg=false, nominal=false;
   const push=(u)=>{units.push(u);nominal=false};
   for(let i=0;i<words.length;i++){
-    const raw=words[i],k=norm(raw),low=raw.toLowerCase();
+    let raw=words[i],k=norm(raw),low=raw.toLowerCase();
+    // Longest proper-name match before conjunctions, articles and prepositions.
+    let placeMatch=null;
+    for(let count=Math.min(maxPlaceWords,words.length-i);count>=1;count--){
+      const name=words.slice(i,i+count).join(' ');const found=PLACE_PT.get(norm(name));
+      if(found&&(!PT.has(norm(name))||PT.get(norm(name)).isPlace||/^[\p{Lu}]/u.test(name)||count>1)){
+        placeMatch={found,count,name};break;
+      }
+    }
+    if(placeMatch){
+      const {found,count,name}=placeMatch;
+      if(!pending&&units.at(-1)?.type==='verb'&&['morar','residir'].includes(norm(units.at(-1).lemma)))pending='loc';
+      const u=wordUnit(name,found,{case:pending});if(pending){u.base=u.neo;u.neo=withCase(u.neo,pending,pending==='loc');}
+      u.neo=u.neo[0].toUpperCase()+u.neo.slice(1);push(u);pending=null;i+=count-1;continue;
+    }
     if(k==='nao'){neg=true;continue}
     const pair=words.slice(i,i+2).map(norm).join(' ');
     if(['ta bem','esta bem','tudo bem','tudo bom'].includes(pair)){push(wordUnit(pair,PT.get('tudo bem')));i++;continue}
@@ -252,6 +285,18 @@ function hasVerb(ws){
 }
 function ptSequence(words){
   const all=[];let from=0;
+  // Collapse multiword geographic names first, so 'e' in a country name
+  // cannot be mistaken for a coordination between clauses.
+  const compact=[];
+  for(let i=0;i<words.length;i++){
+    let matched=false;
+    for(let count=Math.min(maxPlaceWords,words.length-i);count>=2;count--){
+      const name=words.slice(i,i+count).join(' ');
+      if(PLACE_PT.has(norm(name))){compact.push(name);i+=count-1;matched=true;break}
+    }
+    if(!matched)compact.push(words[i]);
+  }
+  words=compact;
   for(let i=1;i<words.length-1;i++){
     const k=norm(words[i]);
     if(!CONNECTORS.has(k)||words[i].toLowerCase()==='é')continue;
@@ -266,7 +311,13 @@ function translatePtToNeo(text){
   const analysis=[];let segment=[];
   const flush=()=>{analysis.push(...ptSequence(segment));segment=[]};
   for(const w of tokens(text)){if(isPunct(w)){flush();analysis.push({type:'punct',neo:w,raw:w,pt:w})}else segment.push(w)}
-  flush();const textOut=surface(analysis.map(x=>x.neo));return {text:textOut,spokenText:spokenText(textOut),analysis};
+  flush();
+  let beginning=/^\s*[\p{Lu}]/u.test(String(text))||analysis.some(x=>x.type==='verb'||x.type==='copula-fusion'||x.type==='tense'||/[.!?]/.test(x.neo)&&x.type==='punct');
+  for(const x of analysis){
+    if(x.type==='punct'){if(/^[.!?]+$/.test(x.neo))beginning=true;continue}
+    if(beginning){x.neo=x.neo.charAt(0).toUpperCase()+x.neo.slice(1);beginning=false}
+  }
+  const textOut=surface(analysis.map(x=>x.neo));return {text:textOut,spokenText:spokenText(textOut),analysis};
 }
 function pluralPt(w){
   if(w.endsWith('m'))return w.slice(0,-1)+'ns';
@@ -291,7 +342,7 @@ function decodeNeo(w){
   const c=CASE_BACK.get(k);
   if(c){if(PRO_BACK[c.base])return {pron:PRO_BACK[c.base],...c};return {...c,entry:NEO.get(c.base)}}
   if(k.endsWith('-ae')){const e=NEO.get(k.slice(0,-3));if(e)return {base:k,entry:{...e,classe:'advérbio',pt:(e.pt.endsWith('o')?e.pt.slice(0,-1)+'a':e.pt)+'mente'}}}
-  if(DATA.legacy[k]){const e=NEO.get(DATA.legacy[k]);if(e)return {entry:e,base:e.neo,legacy:true}}
+  if(DATA.legacy[k]){const target=DATA.legacy[k],e=NEO.get(target);if(e)return {entry:e,base:e.neo,legacy:true};const c=CASE_BACK.get(target);if(c)return {...c,entry:NEO.get(c.base),legacy:true}}
   if(/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/u.test(w)&&/ia$/i.test(w)&&w.length>4)return {base:w.slice(0,-2),case:'loc',proper:true};
   if(/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/u.test(w)&&/la$/i.test(w)&&w.length>4)return {base:w.slice(0,-2),case:'loc',proper:true};
   return {base:w};
@@ -352,11 +403,14 @@ function translateNeoToPt(text){
   let segment=[],parts=[];const analysis=[];
   const flush=()=>{if(segment.length){parts.push(neoSequence(segment));for(const w of segment){const d=decodeNeo(w);analysis.push(wordUnit(w,d.entry,{neo:w,pt:d.entry?.pt||d.pron||w,case:d.case,base:d.base}))}segment=[]}};
   for(const w of tokens(text)){if(isPunct(w)){flush();parts.push(w)}else segment.push(speech.reverse.get(w.toLowerCase())||w)}flush();
-  return {text:surface(parts),analysis};
+  let output=surface(parts);
+  if(/^\s*[\p{Lu}]/u.test(String(text))||/[.!?]/.test(String(text)))output=output.replace(/(^|[.!?]\s+)([“‘«(]*)([\p{Ll}])/gu,(_,a,b,c)=>a+b+c.toUpperCase());
+  return {text:output,analysis};
 }
 function searchLexiconPage(query,options={}){
   // Productive templates are opt-in; they are no longer masquerading as dictionary roots.
   const index=options.includeProductive?FULL_INDEX:INDEX;
+  if(query&&PLACE_PT.has(norm(query)))return searchPage(index,PLACE_PT.get(norm(query)).neo,options);
   if(query&&speech.reverse.has(norm(query)))return searchPage(index,speech.reverse.get(norm(query)),options);
   const page=searchPage(index,query,options);
   if(!page.total&&query&&DATA.legacy[norm(query)])return searchPage(index,DATA.legacy[norm(query)],options);

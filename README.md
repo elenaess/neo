@@ -1,11 +1,12 @@
-# Neo 3.2 — Android / língua planejada
+# Neo 3.3 — Android / língua planejada
 
 Neo é uma língua planejada original, com tradutor Português ⇄ Neo,
 dicionário e reconhecimento de voz em português offline.
 
 A terceira edição reforma completamente a escrita e a fonética das raízes.
-O projeto utiliza **12.111 raízes canônicas**, das quais 10.000 novas e 2.111
-reformuladas. O dicionário também inclui derivações significativas; os
+O Neo 3.3 utiliza **12.036 raízes canônicas**. O Neo 3 introduziu 10.000
+raízes novas; as formas que agora são derivações semânticas não são mais
+contadas como raízes independentes. O dicionário também inclui derivações significativas; os
 modelos mecânicos legados ficam separados da pesquisa padrão e não são
 contabilizados como raízes novas.
 
@@ -13,13 +14,20 @@ contabilizados como raízes novas.
 
 - [Gramática, fonética e ortografia do Neo 3](docs/NEO_V3.md)
 - [Catálogo completo das raízes, com IPA e guia silábica (TSV)](extras/Neo_Raizes_v3.tsv)
-- [Contagens exatas do léxico](src/data/neo-v3-meta.json)
+- [Contagens exatas do léxico](src/data/neo-v33-meta.json)
 - [Fontes de seleção de conceitos e atribuição](docs/NEO_V3_SOURCES.md)
 
 As inspirações de estilo são proto-urálico, italiano e maori; não foram
 emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
+
+## Neo 3.3 — lugares, ideologias e maiúsculas
+
+- [Regras, formação e exemplos](docs/NEO_3_3.md)
+- [Catálogo de topônimos, ideologias e gentílicos](extras/Neo_3_3_Compostos.tsv)
+- 197 países e entidades políticas, 45 outros lugares e 50 gentílicos.
+- Derivação de ideologias em -sai e adeptos em -sai-ner.
 
 ## Neo 3.2 — fala fluida
 
