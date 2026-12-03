@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {searchLexicon, translatePtToNeo} = require('../src/engine/neoEngine');
+const {searchLexicon, translatePtToNeo} = require('../src/engine/legacyEngine');
 
 test('includes required new common nouns', () => {
   for (const pt of [

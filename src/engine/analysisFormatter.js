@@ -12,11 +12,11 @@ function cleanPos(value){
 }
 
 function formatItem(unit) {
-  if(unit.type==='affirmation'&&unit.neo==='hei'){
-    return {surface:'hei',title:'hei — partícula de afirmação',detail:'equivale a “sim”',type:'grammar'};
+  if(unit.type==='affirmation'){
+    return {surface:unit.neo,title:`${unit.neo} — partícula de afirmação`,detail:'equivale a “sim”',type:'grammar'};
   }
-  if(unit.type==='negation'&&unit.neo==='ie'){
-    return {surface:'ie',title:'ie — partícula de negação',detail:'equivale a “não”',type:'grammar'};
+  if(unit.type==='negation'){
+    return {surface:unit.neo,title:`${unit.neo} — partícula de negação`,detail:'equivale a “não”',type:'grammar'};
   }
   if(unit.type==='function'){
     const gloss=unit.pt||unit.gloss||'';
@@ -26,8 +26,8 @@ function formatItem(unit) {
   if(unit.type==='tense'&&unit.neo==='da'){
     return {surface:'da',title:'da — marcador de passado',detail:'marca tempo passado',type:'grammar'};
   }
-  if(unit.type==='tense'&&unit.neo==='auf'){
-    return {surface:'auf',title:'auf — marcador de futuro',detail:'marca tempo futuro',type:'grammar'};
+  if(unit.type==='tense'&&['auf','ao'].includes(unit.neo)){
+    return {surface:unit.neo,title:`${unit.neo} — marcador de futuro`,detail:'marca tempo futuro',type:'grammar'};
   }
   if(unit.type==='plural'&&unit.neo==='li'){
     return {surface:'li',title:'li — marcador de plural',detail:'plural explícito',type:'grammar'};

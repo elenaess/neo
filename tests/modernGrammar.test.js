@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {translatePtToNeo,translateNeoToPt,searchLexicon} = require('../src/engine/neoEngine');
+const {translatePtToNeo,translateNeoToPt,searchLexicon} = require('../src/engine/legacyEngine');
 
 test('preserves punctuation in place', () => {
   assert.equal(translatePtToNeo('Eu como, você bebe!').text.includes(','), true);

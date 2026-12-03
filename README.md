@@ -1,38 +1,48 @@
-# Neo Android
+# Neo 3 — Android / língua planejada
 
-Aplicativo Android offline para o idioma **Neo**.
+Neo é uma língua planejada original, com tradutor Português ⇄ Neo,
+dicionário e reconhecimento de voz em português offline.
 
-## O que há aqui
+A terceira edição reforma completamente a escrita e a fonética das raízes.
+O projeto utiliza **12.111 raízes canônicas**, das quais 10.000 novas e 2.111
+reformuladas. O dicionário também inclui derivações significativas; os
+modelos mecânicos legados ficam separados da pesquisa padrão e não são
+contabilizados como raízes novas.
 
-- Tradutor Português ⇄ Neo com pontuação preservada e análise gramatical explicativa.
-- Dicionário com **11 mil+ entradas locais**, incluindo 500 novas bases modernas de uso comum.
-- Busca paginada por Português, Neo, raiz e domínio, sem carregar o léxico inteiro ao abrir a aba.
-- Voz em português via Vosk, traduzida localmente para Neo.
-- Interface nativa pastel laranja + branco e ícones MaterialCommunityIcons.
-- Sem câmera, sem tradução por imagem e sem necessidade de rede em uso normal.
+## Explore a reforma
 
-## Gramática moderna
+- [Gramática, fonética e ortografia do Neo 3](docs/NEO_V3.md)
+- [Catálogo completo das raízes, com IPA (TSV)](extras/Neo_Raizes_v3.tsv)
+- [Contagens exatas do léxico](src/data/neo-v3-meta.json)
+- [Fontes de seleção de conceitos e atribuição](docs/NEO_V3_SOURCES.md)
 
-- Cópula: presente `a`, passado `da`, futuro `auf`.
-- No presente, a cópula funde na superfície: `doma + a → domaia`, `mar + a → mara`.
-- `e → ei`; `tá bem / está bem / tudo bem / tudo bom → sava`.
-- `ano → om`, `ter → leif`, `ser` lexical → `ca`, `estável → gyla`.
-- Advérbio de modo produtivo em `-au`: `gyla → gylau`.
-- Locativo de lugar: consoante + `-ia` (`Salvador → salvadoria`) e vogal + `-la` (`Lisboa → lisboala`).
-- Numerais maiores que um dispensam `li` quando já quantificam diretamente um substantivo: `21 anos → dyrfen om`.
+As inspirações de estilo são proto-urálico, italiano e maori; não foram
+emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
+canônicas, não termina raízes em u e utiliza vogais longas e sequências
+vocálicas amplamente. Exemplo: **toju → toio** (humano).
 
-## Testes
+## Aplicativo
+
+- Tradutor bidirecional local, com análise dos morfemas.
+- Dicionário paginado, com busca por Português, Neo, raiz, domínio e IPA
+  apresentado em cada resultado.
+- Voz em português por Vosk, com tradução local para Neo.
+- Sem câmera, sem tradução por imagem, sem dependência de rede no uso normal.
+
+Os arquivos e o motor v2 foram preservados como arquivos históricos.
+A interface do aplicativo usa o motor em `src/engine/neoV3.js`.
+
+## Testes e construção
 
 ```bash
 npm test
 ```
 
-## Vosk e build Android
-
-O reconhecimento de voz usa um modelo Vosk em português empacotado no APK. Antes de um build local, execute:
+Antes de uma build local do APK, obtenha o modelo Vosk:
 
 ```bash
 bash tools/fetch_vosk_model.sh
 ```
 
-O GitHub Actions executa testes, baixa o modelo, prepara o Gradle, assina a build e gera o APK de release. Veja `BUILD_ANDROID.md` para as etapas manuais.
+Veja [BUILD_ANDROID.md](BUILD_ANDROID.md) para a construção manual e
+GitHub Actions para a compilação Android.

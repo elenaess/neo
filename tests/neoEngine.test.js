@@ -6,7 +6,7 @@ const {
   translateNeoToPt,
   searchLexicon,
   LEXICON,
-} = require('../src/engine/neoEngine');
+} = require('../src/engine/legacyEngine');
 
 test('expands common daily, internet, religious, sexual, economic and academic vocabulary', () => {
   const required = [

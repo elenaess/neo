@@ -1,6 +1,6 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const {searchLexiconPage} = require('../src/engine/neoEngine');
+const {searchLexiconPage} = require('../src/engine/legacyEngine');
 
 test('empty query returns a bounded deterministic first page', () => {
   const page = searchLexiconPage('', {limit:40, offset:0});
