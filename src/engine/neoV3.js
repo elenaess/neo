@@ -7,7 +7,8 @@ const DATA={meta:REVISION.meta,entries:BASE.entries.map(e=>({...e,neo:migration[
 const PT_VERBS=require('../data/pt-verb-forms.json');
 const {norm,createLexiconIndex,searchLexiconPage:searchPage}=require('./lexiconSearch');
 const {formatAnalysis}=require('./analysisFormatter');
-const {pronounce,pronunciationGuide}=require('./phonology');
+const phonology=require('./phonology');
+const {createSpeechIndex}=require('./speech');
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
 const PT=new Map(), NEO=new Map(ALL_ENTRIES.map(e=>[e.neo,e]));
@@ -71,6 +72,23 @@ function numberToNeo(n){
   const h=Math.floor(n/1000),r=n%1000;return (h===1?lex('mil'):UNIT[h]+'-'+lex('mil'))+(r?'-'+numberToNeo(r):'');
 }
 for(let i=0;i<=9999;i++)NUM_REVERSE.set(numberToNeo(i),i);
+// The written lexicon remains stable. Build a reversible oral register for
+// complete words and their surface morphology, not arbitrary foreign input.
+const speechKnown=new Set([...NEO.keys(),...CASE_BACK.keys(),...Object.keys(PRO_BACK),...NUM_REVERSE.keys(),...Object.values(MARKERS)]);
+for(const w of [...NEO.keys(),...Object.keys(PRO_BACK)])speechKnown.add(fuse(w));
+speechKnown.delete('');for(const w of speechKnown)if(w.includes(' '))speechKnown.delete(w);
+const speech=createSpeechIndex(speechKnown,DATA.legacy);
+function spokenForm(word){const w=String(word??'');return speech.form(w.toLowerCase())===w.toLowerCase()?w:speech.form(w.toLowerCase())}
+function canonicalSpoken(word){return speech.canonical(String(word).toLowerCase())}
+function spokenText(text){return String(text).replace(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu,spokenForm)}
+function pronounce(word){return phonology.pronounce(spokenForm(word),true)}
+function pronunciationGuide(word){return phonology.pronunciationGuide(spokenForm(word),true)}
+function pronounceCanonical(word){return phonology.pronounce(word)}
+function pronunciationGuideCanonical(word){return phonology.pronunciationGuide(word)}
+// Optional easier onset for speakers whose native phonotactics reject sC.
+function accessiblePronunciation(word){return phonology.pronounce(spokenForm(word).replace(/(^|-)s(?=[ptkdgfshmnlr])/g,'$1es'),true)}
+const SPEECH_META={version:'3.2',surface_forms:speechKnown.size,oral_alternatives:speech.forward.size,lexical_alternatives:ALL_ENTRIES.filter(e=>speech.forward.has(e.neo)).length,root_alternatives:ALL_ENTRIES.filter(e=>e.derivacao==='base'&&speech.forward.has(e.neo)).length};
+
 const NUM_PT=new Map(UNIT_PT.map((x,i)=>[norm(x),i]));
 for(const [i,w] of ['dez','onze','doze','treze','quatorze','quinze','dezesseis','dezessete','dezoito','dezenove'].entries())NUM_PT.set(w,10+i);
 for(let i=2;i<TEN_PT.length;i++)NUM_PT.set(TEN_PT[i],i*10);
@@ -248,7 +266,7 @@ function translatePtToNeo(text){
   const analysis=[];let segment=[];
   const flush=()=>{analysis.push(...ptSequence(segment));segment=[]};
   for(const w of tokens(text)){if(isPunct(w)){flush();analysis.push({type:'punct',neo:w,raw:w,pt:w})}else segment.push(w)}
-  flush();return {text:surface(analysis.map(x=>x.neo)),analysis};
+  flush();const textOut=surface(analysis.map(x=>x.neo));return {text:textOut,spokenText:spokenText(textOut),analysis};
 }
 function pluralPt(w){
   if(w.endsWith('m'))return w.slice(0,-1)+'ns';
@@ -333,16 +351,17 @@ function neoSequence(words){
 function translateNeoToPt(text){
   let segment=[],parts=[];const analysis=[];
   const flush=()=>{if(segment.length){parts.push(neoSequence(segment));for(const w of segment){const d=decodeNeo(w);analysis.push(wordUnit(w,d.entry,{neo:w,pt:d.entry?.pt||d.pron||w,case:d.case,base:d.base}))}segment=[]}};
-  for(const w of tokens(text)){if(isPunct(w)){flush();parts.push(w)}else segment.push(w)}flush();
+  for(const w of tokens(text)){if(isPunct(w)){flush();parts.push(w)}else segment.push(speech.reverse.get(w.toLowerCase())||w)}flush();
   return {text:surface(parts),analysis};
 }
 function searchLexiconPage(query,options={}){
   // Productive templates are opt-in; they are no longer masquerading as dictionary roots.
   const index=options.includeProductive?FULL_INDEX:INDEX;
+  if(query&&speech.reverse.has(norm(query)))return searchPage(index,speech.reverse.get(norm(query)),options);
   const page=searchPage(index,query,options);
   if(!page.total&&query&&DATA.legacy[norm(query)])return searchPage(index,DATA.legacy[norm(query)],options);
   return page;
 }
 function searchLexicon(query,options={}){return searchLexiconPage(query,{...options,offset:0,limit:100}).items}
 function migrateLegacyWord(word){return DATA.legacy[String(word).toLowerCase()]||null}
-module.exports={LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide};
+module.exports={LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide,pronounceCanonical,pronunciationGuideCanonical,spokenForm,spokenText,canonicalSpoken,accessiblePronunciation,SPEECH_META};

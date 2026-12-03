@@ -87,7 +87,7 @@ test('copula, place locative, clause punctuation, and number economy survive mig
 test('pronunciation is deterministic; i replaces former j spelling and repeated vowels mark length',()=>{
   assert.equal(n.pronounce('toio'),'/ˈto.jo/');
   assert.equal(n.pronounce('taane'),'/ˈtaː.ne/');
-  assert.equal(n.pronounce('aarela'),'/aː.ˈɾe.la/');
+  assert.equal(n.pronounceCanonical('aarela'),'/aː.ˈɾe.la/');
   assert.ok(roots.every(x=>n.pronounce(x.neo).startsWith('/')));
 });
 test('root export is complete and Android consumes the v3 engine',()=>{

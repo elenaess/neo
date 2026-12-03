@@ -1,4 +1,4 @@
-# Neo 3.1 — Android / língua planejada
+# Neo 3.2 — Android / língua planejada
 
 Neo é uma língua planejada original, com tradutor Português ⇄ Neo,
 dicionário e reconhecimento de voz em português offline.
@@ -21,12 +21,21 @@ emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
 
-## Neo 3.1 — revisão da pronúncia
+## Neo 3.2 — fala fluida
+
+- [Regras do registro oral e exemplos](docs/NEO_3_2.md)
+- [Formas lexicais com pronúncia simplificada](extras/Neo_3_2_Fala.tsv)
+- [Gênesis 1–3 em Neo oral, sem escrita especial](texts/genesis-oral.tsv)
+
+O tradutor exibe a forma oral e preserva a grafia original como
+referência. As duas são aceitas no sentido Neo → Português.
+
+## Neo 3.1 — revisão histórica da pronúncia
 
 - [Regras de pronúncia e migração](docs/NEO_3_1.md)
 - [Tabela das 283 raízes revisadas](extras/Neo_3_1_Migracao.tsv)
 
-## Raeloe 2.0 — escrita vertical do Neo
+## Raeloe 2.0 — escrita vertical (arquivo histórico, fora do foco da revisão oral)
 
 - [Especificação, regras e amostra da escrita](docs/RAELOE.md)
 - [Conversor offline Neo → Raeloe (HTML)](extras/Raeloe_Conversor.html)

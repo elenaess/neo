@@ -12,11 +12,11 @@ export default function TranslatorScreen(){
   const [input,setInput]=useState('');
   const result=useMemo(()=>direction==='pt-neo'?translatePtToNeo(input):translateNeoToPt(input),[direction,input]);
   const formatted=useMemo(()=>formatAnalysis(result.analysis,{limit:12}),[result.analysis]);
-  const swap=()=>{setInput(result.text||'');setDirection(x=>x==='pt-neo'?'neo-pt':'pt-neo')};
+  const swap=()=>{setInput((direction==='pt-neo'?result.spokenText:result.text)||'');setDirection(x=>x==='pt-neo'?'neo-pt':'pt-neo')};
 
   return <SafeAreaView edges={['top']} style={styles.safe}>
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3, sem internet"/>
+      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.2, sem internet"/>
       <View style={styles.languageRow}>
         <Text style={styles.language}>{direction==='pt-neo'?'Português':'Neo'}</Text>
         <Pressable onPress={swap} style={({pressed})=>[styles.swap,pressed&&styles.pressed]}>
@@ -44,9 +44,10 @@ export default function TranslatorScreen(){
       </SurfaceCard>
 
       <SurfaceCard style={[styles.editor,styles.outputCard]} delay={20}>
-        <Text selectable style={styles.output}>{result.text||'A tradução aparece aqui.'}</Text>
+        <Text selectable style={styles.output}>{(direction==='pt-neo'?result.spokenText:result.text)||'A tradução aparece aqui.'}</Text>
+        {direction==='pt-neo'&&result.spokenText!==result.text?<Text selectable style={styles.canonical}>Forma original: {result.text}</Text>:null}
         <View style={styles.editorFoot}>
-          <Text style={styles.label}>Saída</Text>
+          <Text style={styles.label}>{direction==='pt-neo'?'Neo oral':'Saída'}</Text>
           <MaterialCommunityIcons name="content-copy" size={19} color={COLORS.orangeStrong}/>
         </View>
       </SurfaceCard>
@@ -75,6 +76,7 @@ const styles=StyleSheet.create({
   editor:{marginBottom:12,padding:0,overflow:'hidden'},
   input:{minHeight:160,padding:18,fontSize:21,color:COLORS.ink,textAlignVertical:'top'},
   output:{minHeight:130,padding:18,fontSize:21,color:COLORS.ink},
+  canonical:{paddingHorizontal:18,paddingBottom:12,color:COLORS.muted,fontSize:14},
   outputCard:{backgroundColor:'#FFFDFC'},
   editorFoot:{borderTopWidth:1,borderTopColor:COLORS.line,paddingHorizontal:16,paddingVertical:12,flexDirection:'row',alignItems:'center',justifyContent:'space-between'},
   label:{fontSize:12,color:COLORS.muted,fontWeight:'700'},

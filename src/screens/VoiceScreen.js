@@ -27,7 +27,7 @@ export default function VoiceScreen(){
   const [error,setError]=useState('');
   const pulse=useRef(new Animated.Value(1)).current;
   const speech=text||partial;
-  const translation=useMemo(()=>translatePtToNeo(speech).text,[speech]);
+  const translation=useMemo(()=>translatePtToNeo(speech).spokenText,[speech]);
 
   React.useEffect(()=>{
     let resultSub,partialSub,errorSub;

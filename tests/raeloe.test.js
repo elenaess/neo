@@ -61,6 +61,6 @@ test('Neo 3.1 migration preserves all 450 meanings and aliases, with explicit sy
  assert.equal(n.pronounce('taane-toio'),'/ˈtaː.ne ˈto.jo/');
  assert.equal(n.pronounce('varaka'),'');
  for(const e of n.ALL_ENTRIES){
-   assert.equal(n.pronunciationGuide(e.neo).replaceAll('·','').replaceAll(' – ','-').toLowerCase(),e.neo);
+   assert.equal(n.pronunciationGuideCanonical(e.neo).replaceAll('·','').replaceAll(' – ','-').toLowerCase(),e.neo);
  }
 });
