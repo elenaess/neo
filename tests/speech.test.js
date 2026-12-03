@@ -8,8 +8,9 @@ test('oral reform preserves every canonical root, word, meaning and family',()=>
  for(const a of base.entries){
   const historical=rev.map[a.neo]||a.neo;
   if(Object.hasOwn(changes.replaced,historical))continue;
-  const b=current.get(historical);
-  assert.ok(b,historical);assert.equal(b.raiz,rev.map[a.raiz]||a.raiz);assert.equal(b.pt,a.pt);
+  const map=require('../src/data/neo-v35.json').map;
+  const b=current.get(map[historical]||historical);
+  assert.ok(b,historical);assert.equal(b.raiz,map[rev.map[a.raiz]||a.raiz]||rev.map[a.raiz]||a.raiz);assert.equal(b.pt,a.pt);
  }
 
 });

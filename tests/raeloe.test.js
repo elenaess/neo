@@ -49,12 +49,13 @@ test('Neo 3.1 migration preserves all 450 meanings and aliases, with explicit sy
  const base=require('../src/data/neo-v3.json');
  const revision=require('../src/data/neo-v31-migration.json');
  const current=new Map(n.ALL_ENTRIES.map(e=>[e.neo,e]));
- assert.equal(n.META.version,'3.4');
+ assert.equal(n.META.version,'3.5');
  const change=require('../src/data/neo-v33.json').replaced;
  assert.equal(Object.keys(revision.map).length,450);
  for(const [old,newWord] of Object.entries(revision.map)){
    const prev=change[newWord]||newWord;
-   const active=require('../src/data/neo-v34.json').replaced[prev]||prev;
+   const v34=require('../src/data/neo-v34.json').replaced[prev]||prev;
+   const active=require('../src/data/neo-v35.json').map[v34]||v34;
    assert.equal(n.migrateLegacyWord(old),active);
    assert.equal(current.get(active).pt,base.entries.find(e=>e.neo===old).pt);
  }

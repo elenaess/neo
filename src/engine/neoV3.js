@@ -11,9 +11,14 @@ const upgrade=w=>newer[w]||w;
 const replacements={...Object.fromEntries(Object.entries(NEO33.replaced).map(([k,v])=>[k,upgrade(v)])),...newer};
 // The creator explicitly reassigned Naasko from adherent to ideology.
 replacements.naasko='naasko';
-const merged=[...revised.filter(e=>!Object.hasOwn(replacements,e.neo)),...NEO33.entries.filter(e=>!Object.hasOwn(newer,e.neo)),...NEO34.entries];
+const merged34=[...revised.filter(e=>!Object.hasOwn(replacements,e.neo)),...NEO33.entries.filter(e=>!Object.hasOwn(newer,e.neo)),...NEO34.entries];
+const baseline35=typeof process!=='undefined'&&process.env?.NEO35_BASE==='1';
+const NEO35=baseline35?{map:{},entries:[]}:require('../data/neo-v35.json');
+for(const [k,v] of Object.entries(replacements))replacements[k]=NEO35.map[v]||v;
+Object.assign(replacements,NEO35.map);
+const merged=[...merged34.filter(e=>!Object.hasOwn(NEO35.map,e.neo)),...NEO35.entries];
 const updatedRoots=merged.filter(e=>e.derivacao==='base');
-const DATA={meta:{...REVISION.meta,version:'3.4',root_count:updatedRoots.length,reformed_roots:updatedRoots.filter(e=>e.origem==='reformulada').length,new_roots:updatedRoots.filter(e=>e.origem==='nova').length,active_entries:merged.filter(e=>!e.produtiva).length,total_entries:merged.length},entries:merged,legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,replacements[migration[v]||v]||migration[v]||v])),...Object.fromEntries(Object.entries(migration).map(([k,v])=>[k,replacements[v]||v])),...replacements}};
+const DATA={meta:{...REVISION.meta,version:baseline35?'3.4':'3.5',root_count:updatedRoots.length,reformed_roots:updatedRoots.filter(e=>e.origem==='reformulada').length,new_roots:updatedRoots.filter(e=>e.origem==='nova').length,active_entries:merged.filter(e=>!e.produtiva).length,total_entries:merged.length},entries:merged,legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,replacements[migration[v]||v]||migration[v]||v])),...Object.fromEntries(Object.entries(migration).map(([k,v])=>[k,replacements[v]||v])),...replacements}};
 // Former Neo 2 word for the adherent retains its original meaning.
 if(BASE.legacy.lose==='naasko')DATA.legacy.lose='naaskoner';
 const PT_VERBS=require('../data/pt-verb-forms.json');
@@ -75,15 +80,21 @@ for(const [old,neo] of Object.entries(replacements))if(old!==neo){
     if(!NEO.has(historical)&&!CASE_BACK.has(historical))DATA.legacy[historical]=withCase(neo,k);
     for(const oral of oralCandidates(historical))if(!NEO.has(oral)&&!CASE_BACK.has(oral)&&!Object.hasOwn(DATA.legacy,oral))DATA.legacy[oral]=withCase(neo,k);
   }
-  if(NEO.get(neo)?.isPlace){
+  if(NEO.get(neo)?.isPlace||Object.hasOwn(NEO35.map,old)){
     const historical=withCase(old,'loc',true), target=withCase(neo,'loc',true);
     for(const alias of [historical,...oralCandidates(historical)])if(!NEO.has(alias)&&!CASE_BACK.has(alias))DATA.legacy[alias]=target;
   }
 }
 function fuse(w){const s=w+(vowel.test(w)?'ia':'a');return NEO.has(s)||CASE_BACK.has(s)?w+' a':s}
+for(const [old,neo] of Object.entries(NEO35.map)){
+  const historical=old+(vowel.test(old)?'ia':'a'), target=fuse(neo);
+  if(!target.includes(' ')&&!NEO.has(historical)&&!CASE_BACK.has(historical)){
+    for(const alias of [historical,...oralCandidates(historical)])if(!NEO.has(alias)&&!CASE_BACK.has(alias)&&!Object.hasOwn(DATA.legacy,alias))DATA.legacy[alias]=target;
+  }
+}
 function unfuse(w){
   for(const ending of ['ia','a'])if(w.endsWith(ending)){
-    const b=w.slice(0,-ending.length);if(NEO.has(b)||PRO_BACK[b])return b;
+    const b=w.slice(0,-ending.length);if((NEO.has(b)||PRO_BACK[b])&&fuse(b)===w)return b;
   }
   return null;
 }
@@ -412,10 +423,23 @@ function neoSequence(words){
   }
   out.push(backClause(words.slice(from)));return out.join(' ');
 }
+function analyzeNeoWord(word){
+  const low=String(word).toLowerCase();
+  const w=speech.reverse.get(low)||low;
+  const marker={a:['presente / ser','tempo'],da:['passado','tempo'],ao:['futuro','tempo'],li:['plural','plural'],[MARKERS.negative]:['não','negação']};
+  if(marker[w])return {base:w,pt:marker[w][0],classe:marker[w][1],known:true};
+  if(NUM_REVERSE.has(w)||/^\d+$/.test(w))return {base:w,pt:String(NUM_REVERSE.get(w)??w),classe:'numeral',known:true};
+  const d=decodeNeo(w);
+  if(d.entry||d.pron)return {base:d.base,pt:d.entry?.pt||d.pron,classe:d.entry?.classe||'pronome',case:d.case,known:true,legacy:!!d.legacy,canonical:d.legacy?(DATA.legacy[w]||w):w};
+  const target=DATA.legacy[w]||w;
+  const b=unfuse(target);
+  if(b){const e=NEO.get(b);return {base:b,pt:e?.pt||PRO_BACK[b],classe:e?.classe||'pronome',copula:true,known:true,canonical:target};}
+  return {base:w,pt:w,classe:'desconhecido',known:false};
+}
 function translateNeoToPt(text){
   let segment=[],parts=[];const analysis=[];
   const flush=()=>{if(segment.length){parts.push(neoSequence(segment));for(const w of segment){const d=decodeNeo(w);analysis.push(wordUnit(w,d.entry,{neo:w,pt:d.entry?.pt||d.pron||w,case:d.case,base:d.base}))}segment=[]}};
-  for(const w of tokens(text)){if(isPunct(w)){flush();parts.push(w)}else segment.push(speech.reverse.get(w.toLowerCase())||w)}flush();
+  for(const w of tokens(text)){if(isPunct(w)){flush();parts.push(w)}else segment.push(speech.reverse.get(w.toLowerCase())||(!NEO.has(w.toLowerCase())&&!CASE_BACK.has(w.toLowerCase())&&DATA.legacy[w.toLowerCase()])||w)}flush();
   let output=surface(parts);
   if(/^\s*[\p{Lu}]/u.test(String(text))||/[.!?]/.test(String(text)))output=output.replace(/(^|[.!?]\s+)([“‘«(]*)([\p{Ll}])/gu,(_,a,b,c)=>a+b+c.toUpperCase());
   return {text:output,analysis};
@@ -431,4 +455,4 @@ function searchLexiconPage(query,options={}){
 }
 function searchLexicon(query,options={}){return searchLexiconPage(query,{...options,offset:0,limit:100}).items}
 function migrateLegacyWord(word){return DATA.legacy[String(word).toLowerCase()]||null}
-module.exports={LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide,pronounceCanonical,pronunciationGuideCanonical,spokenForm,spokenText,canonicalSpoken,accessiblePronunciation,SPEECH_META};
+module.exports={analyzeNeoWord,LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide,pronounceCanonical,pronunciationGuideCanonical,spokenForm,spokenText,canonicalSpoken,accessiblePronunciation,SPEECH_META};

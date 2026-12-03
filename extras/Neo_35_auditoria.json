@@ -1,0 +1,30 @@
+{
+  "before": {
+    "roots": 12037,
+    "active": 14154,
+    "entries": 21577,
+    "long": 2912,
+    "adjacent": 8611,
+    "exactLexical": 0,
+    "weakGroups": 277,
+    "weakWords": 571,
+    "nearPairs": 23580,
+    "surfaceAnalyses": 175943,
+    "duplicateSpellings": 22,
+    "oralCollisions": 0
+  },
+  "after": {
+    "roots": 12037,
+    "active": 14154,
+    "entries": 21577,
+    "long": 2126,
+    "adjacent": 8122,
+    "exactLexical": 0,
+    "weakGroups": 79,
+    "weakWords": 164,
+    "nearPairs": 23869,
+    "surfaceAnalyses": 175961,
+    "duplicateSpellings": 22,
+    "oralCollisions": 0
+  }
+}

@@ -65,7 +65,7 @@ function compile(){
   return out;
 }
 if(require.main===module){
-  const out=compile();fs.writeFileSync(path.join(root,'texts/genesis-interlinear.json'),'{\n  "version": "Neo 3.1 / Raeloe 2.0",\n  "source": "World English Bible Classic, public domain, https://ebible.org/eng-web/GEN01.htm",\n  "verses": [\n    '+out.map(v=>JSON.stringify(v)).join(',\n    ')+'\n  ]\n}\n');
+  const out=compile();fs.writeFileSync(path.join(root,'texts/genesis-interlinear.json'),'{\n  "version": "Neo 3.5 / Raeloe 2.0",\n  "source": "World English Bible Classic, public domain, https://ebible.org/eng-web/GEN01.htm",\n  "verses": [\n    '+out.map(v=>JSON.stringify(v)).join(',\n    ')+'\n  ]\n}\n');
   console.log('Verses:',out.length,'units:',out.reduce((s,x)=>s+x.units.length,0),'cells:',out.reduce((s,x)=>s+x.cells.length,0));
 }
 module.exports={compile,entry};

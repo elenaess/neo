@@ -1,0 +1,4918 @@
+{
+  "edicao": "Manifesto — Neo Oral 3.5",
+  "status": "Suplemento experimental; não incorporado ao léxico canônico.",
+  "entries": [
+    {
+      "neo": "stoepao",
+      "pt": "burgues",
+      "classe": "substantivo",
+      "raiz": "stoepao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "burgues"
+    },
+    {
+      "neo": "stoepaosen",
+      "pt": "burguesia",
+      "classe": "substantivo",
+      "raiz": "stoepao",
+      "derivacao": "sen",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "burgues"
+    },
+    {
+      "neo": "mainoa",
+      "pt": "proletario",
+      "classe": "substantivo",
+      "raiz": "mainoa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "proletario"
+    },
+    {
+      "neo": "mainoasen",
+      "pt": "proletariado",
+      "classe": "substantivo",
+      "raiz": "mainoa",
+      "derivacao": "sen",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "proletario"
+    },
+    {
+      "neo": "sokra",
+      "pt": "oprimir",
+      "classe": "verbo",
+      "raiz": "sokra",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "oprimir",
+      "lemma_pt": "oprimir"
+    },
+    {
+      "neo": "sokrarei",
+      "pt": "opressao",
+      "classe": "substantivo",
+      "raiz": "sokra",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "oprimir"
+    },
+    {
+      "neo": "sokraner",
+      "pt": "opressor",
+      "classe": "substantivo",
+      "raiz": "sokra",
+      "derivacao": "ner",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "oprimir"
+    },
+    {
+      "neo": "liogoimii",
+      "pt": "antagonismo",
+      "classe": "substantivo",
+      "raiz": "liogoimii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "antagonismo"
+    },
+    {
+      "neo": "niapeopaarei",
+      "pt": "apropriacao",
+      "classe": "substantivo",
+      "raiz": "niapeopaa",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "apropriar"
+    },
+    {
+      "neo": "diipie",
+      "pt": "manufatura",
+      "classe": "substantivo",
+      "raiz": "diipie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "manufatura"
+    },
+    {
+      "neo": "stoloslen",
+      "pt": "utopico",
+      "classe": "adjetivo",
+      "raiz": "stolos",
+      "derivacao": "len",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "utopia"
+    },
+    {
+      "neo": "sakiaflea",
+      "pt": "sob",
+      "classe": "preposição",
+      "raiz": "sakiaflea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sob"
+    },
+    {
+      "neo": "giekrae",
+      "pt": "menos",
+      "classe": "advérbio",
+      "raiz": "giekrae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "menos"
+    },
+    {
+      "neo": "faolao",
+      "pt": "vossa",
+      "classe": "pronome",
+      "raiz": "faolao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "vossa"
+    },
+    {
+      "neo": "meho-len",
+      "pt": "reacionario",
+      "classe": "adjetivo",
+      "raiz": "meho",
+      "derivacao": "len",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "reação"
+    },
+    {
+      "neo": "omuaae",
+      "pt": "finalmente",
+      "classe": "advérbio",
+      "raiz": "omua",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "final"
+    },
+    {
+      "neo": "haoprufee",
+      "pt": "devido",
+      "classe": "adjetivo",
+      "raiz": "haoprufee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "devido"
+    },
+    {
+      "neo": "piega",
+      "pt": "aristocrata",
+      "classe": "substantivo",
+      "raiz": "piega",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aristocrata"
+    },
+    {
+      "neo": "piegasen",
+      "pt": "aristocracia",
+      "classe": "substantivo",
+      "raiz": "piega",
+      "derivacao": "sen",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aristocrata"
+    },
+    {
+      "neo": "skeefue",
+      "pt": "fraseologia",
+      "classe": "substantivo",
+      "raiz": "skeefue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fraseologia"
+    },
+    {
+      "neo": "skaifloi",
+      "pt": "prodigioso",
+      "classe": "adjetivo",
+      "raiz": "skaifloi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "prodigioso"
+    },
+    {
+      "neo": "skaifloiae",
+      "pt": "prodigiosamente",
+      "classe": "advérbio",
+      "raiz": "skaifloi",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "prodigioso"
+    },
+    {
+      "neo": "fleorue",
+      "pt": "despota",
+      "classe": "substantivo",
+      "raiz": "fleorue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "despota"
+    },
+    {
+      "neo": "fleoruesai",
+      "pt": "despotismo",
+      "classe": "substantivo",
+      "raiz": "fleorue",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "despota"
+    },
+    {
+      "neo": "eepa",
+      "pt": "sentimental",
+      "classe": "substantivo",
+      "raiz": "eepa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sentimental"
+    },
+    {
+      "neo": "eepasai",
+      "pt": "sentimentalismo",
+      "classe": "substantivo",
+      "raiz": "eepa",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sentimental"
+    },
+    {
+      "neo": "peduanoi",
+      "pt": "ociosidade",
+      "classe": "substantivo",
+      "raiz": "pedua",
+      "derivacao": "noi",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ocioso"
+    },
+    {
+      "neo": "faapio",
+      "pt": "cortejo",
+      "classe": "substantivo",
+      "raiz": "faapio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "cortejo"
+    },
+    {
+      "neo": "nogainoi",
+      "pt": "estreiteza",
+      "classe": "substantivo",
+      "raiz": "nogai",
+      "derivacao": "noi",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "estreito"
+    },
+    {
+      "neo": "triinua",
+      "pt": "despedacadas",
+      "classe": "substantivo",
+      "raiz": "triinua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "despedacadas"
+    },
+    {
+      "neo": "limiareo",
+      "pt": "superproducao",
+      "classe": "substantivo",
+      "raiz": "limia",
+      "derivacao": "reo",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "produção"
+    },
+    {
+      "neo": "paotia",
+      "pt": "patriarcal",
+      "classe": "adjetivo",
+      "raiz": "paotia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "patriarcal"
+    },
+    {
+      "neo": "plaanie",
+      "pt": "perecer",
+      "classe": "verbo",
+      "raiz": "plaanie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "perecer",
+      "lemma_pt": "perecer"
+    },
+    {
+      "neo": "kaaplarasai",
+      "pt": "absolutismo",
+      "classe": "substantivo",
+      "raiz": "kaaplara",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "absoluto"
+    },
+    {
+      "neo": "skeekroi",
+      "pt": "erigir",
+      "classe": "verbo",
+      "raiz": "skeekroi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "erigir",
+      "lemma_pt": "erigir"
+    },
+    {
+      "neo": "hefliesea",
+      "pt": "advento",
+      "classe": "substantivo",
+      "raiz": "hefliesea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "advento"
+    },
+    {
+      "neo": "gimiae",
+      "pt": "propriamente",
+      "classe": "advérbio",
+      "raiz": "gimi",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "próprio"
+    },
+    {
+      "neo": "soamei",
+      "pt": "forcoso",
+      "classe": "adjetivo",
+      "raiz": "soamei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "forcoso"
+    },
+    {
+      "neo": "soameiae",
+      "pt": "forcosamente",
+      "classe": "advérbio",
+      "raiz": "soamei",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "forcoso"
+    },
+    {
+      "neo": "leafuipoa",
+      "pt": "libelo",
+      "classe": "substantivo",
+      "raiz": "leafuipoa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "libelo"
+    },
+    {
+      "neo": "liiflua",
+      "pt": "despeito",
+      "classe": "substantivo",
+      "raiz": "liiflua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "despeito"
+    },
+    {
+      "neo": "naetaa",
+      "pt": "asceta",
+      "classe": "substantivo",
+      "raiz": "naetaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "asceta"
+    },
+    {
+      "neo": "naetaasai",
+      "pt": "ascetismo",
+      "classe": "substantivo",
+      "raiz": "naetaa",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "asceta"
+    },
+    {
+      "neo": "pliaplae",
+      "pt": "literato",
+      "classe": "substantivo",
+      "raiz": "pliaplae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "literato"
+    },
+    {
+      "neo": "gaokoe",
+      "pt": "pedante",
+      "classe": "substantivo",
+      "raiz": "gaokoe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "pedante"
+    },
+    {
+      "neo": "gaokoesai",
+      "pt": "pedantismo",
+      "classe": "substantivo",
+      "raiz": "gaokoe",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "pedante"
+    },
+    {
+      "neo": "lioroogoo",
+      "pt": "retorico",
+      "classe": "adjetivo",
+      "raiz": "lioroogoo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "retorico"
+    },
+    {
+      "neo": "sapoisti",
+      "pt": "filantropia",
+      "classe": "substantivo",
+      "raiz": "sapoisti",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "filantropia"
+    },
+    {
+      "neo": "sapoistiner",
+      "pt": "filantropo",
+      "classe": "substantivo",
+      "raiz": "sapoisti",
+      "derivacao": "ner",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "filantropia"
+    },
+    {
+      "neo": "hutrua",
+      "pt": "por",
+      "classe": "verbo",
+      "raiz": "hutrua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "por",
+      "lemma_pt": "por"
+    },
+    {
+      "neo": "lopakoner",
+      "pt": "sofredor",
+      "classe": "adjetivo",
+      "raiz": "lopako",
+      "derivacao": "ner",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sofrer"
+    },
+    {
+      "neo": "paokrua",
+      "pt": "fantasista",
+      "classe": "substantivo",
+      "raiz": "paokrua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fantasista"
+    },
+    {
+      "neo": "preaso",
+      "pt": "cartista",
+      "classe": "substantivo",
+      "raiz": "preaso",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "cartista"
+    },
+    {
+      "neo": "hoifia",
+      "pt": "conjurar",
+      "classe": "verbo",
+      "raiz": "hoifia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "conjurar",
+      "lemma_pt": "conjurar"
+    },
+    {
+      "neo": "maoskoa",
+      "pt": "pecha",
+      "classe": "substantivo",
+      "raiz": "maoskoa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "pecha"
+    },
+    {
+      "neo": "preifliko",
+      "pt": "infamante",
+      "classe": "adjetivo",
+      "raiz": "preifliko",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "infamante"
+    },
+    {
+      "neo": "tueki",
+      "pt": "patricio",
+      "classe": "substantivo",
+      "raiz": "tueki",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "patricio"
+    },
+    {
+      "neo": "steapao",
+      "pt": "plebeu",
+      "classe": "substantivo",
+      "raiz": "steapao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "plebeu"
+    },
+    {
+      "neo": "fuidea",
+      "pt": "vassalo",
+      "classe": "substantivo",
+      "raiz": "fuidea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "vassalo"
+    },
+    {
+      "neo": "maalestua",
+      "pt": "diametral",
+      "classe": "adjetivo",
+      "raiz": "maalestua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "diametral"
+    },
+    {
+      "neo": "maalestuaae",
+      "pt": "diametralmente",
+      "classe": "advérbio",
+      "raiz": "maalestua",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "diametral"
+    },
+    {
+      "neo": "isie",
+      "pt": "circunavegacao",
+      "classe": "substantivo",
+      "raiz": "isie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "circunavegacao"
+    },
+    {
+      "neo": "tumoo",
+      "pt": "assenso",
+      "classe": "substantivo",
+      "raiz": "tumoo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "assenso"
+    },
+    {
+      "neo": "skaepue",
+      "pt": "circunscrita",
+      "classe": "adjetivo",
+      "raiz": "skaepue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "circunscrita"
+    },
+    {
+      "neo": "diipielen",
+      "pt": "manufatureiro",
+      "classe": "adjetivo",
+      "raiz": "diipie",
+      "derivacao": "len",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "manufatura"
+    },
+    {
+      "neo": "guestie",
+      "pt": "relegar",
+      "classe": "verbo",
+      "raiz": "guestie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "relegar",
+      "lemma_pt": "relegar"
+    },
+    {
+      "neo": "keite-nie",
+      "pt": "contrapeso",
+      "classe": "substantivo",
+      "raiz": "keite",
+      "derivacao": "nie",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "peso"
+    },
+    {
+      "neo": "roiskio",
+      "pt": "idilico",
+      "classe": "adjetivo",
+      "raiz": "roiskio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "idilico"
+    },
+    {
+      "neo": "aeluadia",
+      "pt": "despedacar",
+      "classe": "verbo",
+      "raiz": "aeluadia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "despedacar",
+      "lemma_pt": "despedacar"
+    },
+    {
+      "neo": "flaemio",
+      "pt": "fervor",
+      "classe": "substantivo",
+      "raiz": "flaemio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fervor"
+    },
+    {
+      "neo": "oikei",
+      "pt": "extase",
+      "classe": "substantivo",
+      "raiz": "oikei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "extase"
+    },
+    {
+      "neo": "diokloi",
+      "pt": "cavalheiresco",
+      "classe": "adjetivo",
+      "raiz": "diokloi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "cavalheiresco"
+    },
+    {
+      "neo": "preerao",
+      "pt": "conquistadas",
+      "classe": "substantivo",
+      "raiz": "preerao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "conquistadas"
+    },
+    {
+      "neo": "skaaklee",
+      "pt": "implacavel",
+      "classe": "adjetivo",
+      "raiz": "skaaklee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "implacavel"
+    },
+    {
+      "neo": "rupri",
+      "pt": "cinico",
+      "classe": "adjetivo",
+      "raiz": "rupri",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "cinico"
+    },
+    {
+      "neo": "aotreo",
+      "pt": "aureola",
+      "classe": "substantivo",
+      "raiz": "aotreo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aureola"
+    },
+    {
+      "neo": "pliomaa",
+      "pt": "reputar",
+      "classe": "verbo",
+      "raiz": "pliomaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "reputar",
+      "lemma_pt": "reputar"
+    },
+    {
+      "neo": "paiihea",
+      "pt": "veneravel",
+      "classe": "adjetivo",
+      "raiz": "paiihea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "veneravel"
+    },
+    {
+      "neo": "luefloi",
+      "pt": "piedoso",
+      "classe": "adjetivo",
+      "raiz": "luefloi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "piedoso"
+    },
+    {
+      "neo": "loeskiadao",
+      "pt": "aqueduto",
+      "classe": "substantivo",
+      "raiz": "loeskiadao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aqueduto"
+    },
+    {
+      "neo": "skoipua",
+      "pt": "gotico",
+      "classe": "adjetivo",
+      "raiz": "skoipua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "gotico"
+    },
+    {
+      "neo": "pluei",
+      "pt": "empanar",
+      "classe": "verbo",
+      "raiz": "pluei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "empanar",
+      "lemma_pt": "empanar"
+    },
+    {
+      "neo": "siaroe",
+      "pt": "antiquado",
+      "classe": "adjetivo",
+      "raiz": "siaroe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "antiquado"
+    },
+    {
+      "neo": "kukria",
+      "pt": "ossificar",
+      "classe": "verbo",
+      "raiz": "kukria",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ossificar",
+      "lemma_pt": "ossificar"
+    },
+    {
+      "neo": "neola",
+      "pt": "esfumar",
+      "classe": "verbo",
+      "raiz": "neola",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "esfumar",
+      "lemma_pt": "esfumar"
+    },
+    {
+      "neo": "fiepia",
+      "pt": "profanar",
+      "classe": "verbo",
+      "raiz": "fiepia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "profanar",
+      "lemma_pt": "profanar"
+    },
+    {
+      "neo": "kliofio",
+      "pt": "reciproco",
+      "classe": "adjetivo",
+      "raiz": "kliofio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "reciproco"
+    },
+    {
+      "neo": "priemoomue",
+      "pt": "impelir",
+      "classe": "verbo",
+      "raiz": "priemoomue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "impelir",
+      "lemma_pt": "impelir"
+    },
+    {
+      "neo": "skialeadee",
+      "pt": "suplantadas",
+      "classe": "substantivo",
+      "raiz": "skialeadee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "suplantadas"
+    },
+    {
+      "neo": "moidia",
+      "pt": "autoctone",
+      "classe": "adjetivo",
+      "raiz": "moidia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "autoctone"
+    },
+    {
+      "neo": "notosen",
+      "pt": "interdependencia",
+      "classe": "substantivo",
+      "raiz": "noto",
+      "derivacao": "sen",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "dependência"
+    },
+    {
+      "neo": "pairiliesai",
+      "pt": "exclusivismo",
+      "classe": "substantivo",
+      "raiz": "pairilie",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "exclusivo"
+    },
+    {
+      "neo": "laao",
+      "pt": "torrente",
+      "classe": "adjetivo",
+      "raiz": "laao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "torrente"
+    },
+    {
+      "neo": "stueskaa",
+      "pt": "capitular",
+      "classe": "verbo",
+      "raiz": "stueskaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "capitular",
+      "lemma_pt": "capitular"
+    },
+    {
+      "neo": "flaekrui",
+      "pt": "tenaz",
+      "classe": "adjetivo",
+      "raiz": "flaekrui",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "tenaz"
+    },
+    {
+      "neo": "flaekruiae",
+      "pt": "tenazmente",
+      "classe": "advérbio",
+      "raiz": "flaekrui",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "tenaz"
+    },
+    {
+      "neo": "steeflua",
+      "pt": "embrutecer",
+      "classe": "verbo",
+      "raiz": "steeflua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "embrutecer",
+      "lemma_pt": "embrutecer"
+    },
+    {
+      "neo": "steefluarei",
+      "pt": "embrutecimento",
+      "classe": "substantivo",
+      "raiz": "steeflua",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "embrutecer"
+    },
+    {
+      "neo": "konoolin",
+      "pt": "semibarbaro",
+      "classe": "adjetivo",
+      "raiz": "konoo",
+      "derivacao": "lin",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "bárbaro"
+    },
+    {
+      "neo": "haefae",
+      "pt": "ocidente",
+      "classe": "substantivo",
+      "raiz": "haefae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ocidente"
+    },
+    {
+      "neo": "peskoi",
+      "pt": "debil",
+      "classe": "adjetivo",
+      "raiz": "peskoi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "debil"
+    },
+    {
+      "neo": "noofaa",
+      "pt": "colossal",
+      "classe": "adjetivo",
+      "raiz": "noofaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "colossal"
+    },
+    {
+      "neo": "laalei",
+      "pt": "subjugar",
+      "classe": "verbo",
+      "raiz": "laalei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "subjugar",
+      "lemma_pt": "subjugar"
+    },
+    {
+      "neo": "laaleirei",
+      "pt": "subjugacao",
+      "classe": "substantivo",
+      "raiz": "laalei",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "subjugar"
+    },
+    {
+      "neo": "seeteo",
+      "pt": "telegrafo",
+      "classe": "substantivo",
+      "raiz": "seeteo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "telegrafo"
+    },
+    {
+      "neo": "tifao",
+      "pt": "encanto",
+      "classe": "substantivo",
+      "raiz": "tifao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "encanto"
+    },
+    {
+      "neo": "eehie",
+      "pt": "entravar",
+      "classe": "verbo",
+      "raiz": "eehie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "entravar",
+      "lemma_pt": "entravar"
+    },
+    {
+      "neo": "trueo",
+      "pt": "feiticeiro",
+      "classe": "substantivo",
+      "raiz": "trueo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "feiticeiro"
+    },
+    {
+      "neo": "istue",
+      "pt": "infernal",
+      "classe": "adjetivo",
+      "raiz": "istue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "infernal"
+    },
+    {
+      "neo": "lueplea",
+      "pt": "desabar",
+      "classe": "verbo",
+      "raiz": "lueplea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "desabar",
+      "lemma_pt": "desabar"
+    },
+    {
+      "neo": "lofea",
+      "pt": "barbaria",
+      "classe": "substantivo",
+      "raiz": "lofea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "barbaria"
+    },
+    {
+      "neo": "plefua",
+      "pt": "momentaneo",
+      "classe": "adjetivo",
+      "raiz": "plefua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "momentaneo"
+    },
+    {
+      "neo": "rotrie",
+      "pt": "aniquilar",
+      "classe": "verbo",
+      "raiz": "rotrie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aniquilar",
+      "lemma_pt": "aniquilar"
+    },
+    {
+      "neo": "pagosnie",
+      "pt": "desordem",
+      "classe": "substantivo",
+      "raiz": "pagos",
+      "derivacao": "nie",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ordem"
+    },
+    {
+      "neo": "nagoner",
+      "pt": "destruidor",
+      "classe": "adjetivo",
+      "raiz": "nago",
+      "derivacao": "ner",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "destruir"
+    },
+    {
+      "neo": "laehai",
+      "pt": "manejar",
+      "classe": "verbo",
+      "raiz": "laehai",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "manejar",
+      "lemma_pt": "manejar"
+    },
+    {
+      "neo": "hurea",
+      "pt": "vicissitude",
+      "classe": "substantivo",
+      "raiz": "hurea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "vicissitude"
+    },
+    {
+      "neo": "sookii",
+      "pt": "apendice",
+      "classe": "substantivo",
+      "raiz": "sookii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "apendice"
+    },
+    {
+      "neo": "proikee",
+      "pt": "enfadonho",
+      "classe": "adjetivo",
+      "raiz": "proikee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "enfadonho"
+    },
+    {
+      "neo": "pruario",
+      "pt": "maquinismo",
+      "classe": "substantivo",
+      "raiz": "pruario",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "maquinismo"
+    },
+    {
+      "neo": "steiki",
+      "pt": "labor",
+      "classe": "substantivo",
+      "raiz": "steiki",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "labor"
+    },
+    {
+      "neo": "roatrii",
+      "pt": "amontoar",
+      "classe": "verbo",
+      "raiz": "roatrii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "amontoar",
+      "lemma_pt": "amontoar"
+    },
+    {
+      "neo": "skuehio",
+      "pt": "suboficial",
+      "classe": "substantivo",
+      "raiz": "skuehio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "suboficial"
+    },
+    {
+      "neo": "paotuiflue",
+      "pt": "contramestre",
+      "classe": "substantivo",
+      "raiz": "paotuiflue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "contramestre"
+    },
+    {
+      "neo": "prooplui",
+      "pt": "odioso",
+      "classe": "adjetivo",
+      "raiz": "prooplui",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "odioso"
+    },
+    {
+      "neo": "poei",
+      "pt": "exasperador",
+      "classe": "adjetivo",
+      "raiz": "poei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "exasperador"
+    },
+    {
+      "neo": "pliesannoi",
+      "pt": "franqueza",
+      "classe": "substantivo",
+      "raiz": "pliesan",
+      "derivacao": "noi",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "franco"
+    },
+    {
+      "neo": "stuskainea",
+      "pt": "usurario",
+      "classe": "adjetivo",
+      "raiz": "stuskainea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "usurario"
+    },
+    {
+      "neo": "eakleo",
+      "pt": "fileira",
+      "classe": "substantivo",
+      "raiz": "eakleo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fileira"
+    },
+    {
+      "neo": "testoo",
+      "pt": "depreciar",
+      "classe": "verbo",
+      "raiz": "testoo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "depreciar",
+      "lemma_pt": "depreciar"
+    },
+    {
+      "neo": "saofeo",
+      "pt": "motim",
+      "classe": "substantivo",
+      "raiz": "saofeo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "motim"
+    },
+    {
+      "neo": "ristaokia",
+      "pt": "ideologo",
+      "classe": "substantivo",
+      "raiz": "ristaokia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ideologo"
+    },
+    {
+      "neo": "floakoatii",
+      "pt": "degenerar",
+      "classe": "verbo",
+      "raiz": "floakoatii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "degenerar",
+      "lemma_pt": "degenerar"
+    },
+    {
+      "neo": "siisai",
+      "pt": "rada",
+      "classe": "substantivo",
+      "raiz": "siisai",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "rada"
+    },
+    {
+      "neo": "mainoasennie",
+      "pt": "lumpemproletariado",
+      "classe": "substantivo",
+      "raiz": "mainoa",
+      "derivacao": "nie",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "proletario"
+    },
+    {
+      "neo": "pueraa",
+      "pt": "putrefazer",
+      "classe": "verbo",
+      "raiz": "pueraa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "putrefazer",
+      "lemma_pt": "putrefazer"
+    },
+    {
+      "neo": "pueraarei",
+      "pt": "putrefacao",
+      "classe": "substantivo",
+      "raiz": "pueraa",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "putrefazer"
+    },
+    {
+      "neo": "stiima",
+      "pt": "predispor",
+      "classe": "verbo",
+      "raiz": "stiima",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "predispor",
+      "lemma_pt": "predispor"
+    },
+    {
+      "neo": "seorao",
+      "pt": "sujeicao",
+      "classe": "substantivo",
+      "raiz": "seorao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sujeicao"
+    },
+    {
+      "neo": "plimipleo",
+      "pt": "contudo",
+      "classe": "conjunção",
+      "raiz": "plimipleo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "contudo"
+    },
+    {
+      "neo": "flaigei",
+      "pt": "lavra",
+      "classe": "substantivo",
+      "raiz": "flaigei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "lavra"
+    },
+    {
+      "neo": "steprue",
+      "pt": "servidao",
+      "classe": "substantivo",
+      "raiz": "steprue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "servidao"
+    },
+    {
+      "neo": "geanei",
+      "pt": "jugo",
+      "classe": "substantivo",
+      "raiz": "geanei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "jugo"
+    },
+    {
+      "neo": "lokiasai",
+      "pt": "pauperismo",
+      "classe": "substantivo",
+      "raiz": "lokia",
+      "derivacao": "sai",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "pobreza"
+    },
+    {
+      "neo": "plosie",
+      "pt": "doravante",
+      "classe": "advérbio",
+      "raiz": "plosie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "doravante"
+    },
+    {
+      "neo": "plitoaple",
+      "pt": "socar",
+      "classe": "verbo",
+      "raiz": "plitoaple",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "socar",
+      "lemma_pt": "socar"
+    },
+    {
+      "neo": "praofii",
+      "pt": "coveiro",
+      "classe": "substantivo",
+      "raiz": "praofii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "coveiro"
+    },
+    {
+      "neo": "goestoae",
+      "pt": "praticamente",
+      "classe": "advérbio",
+      "raiz": "goesto",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "prática"
+    },
+    {
+      "neo": "oadee",
+      "pt": "resoluto",
+      "classe": "adjetivo",
+      "raiz": "oadee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "resoluto"
+    },
+    {
+      "neo": "liklaasao",
+      "pt": "ventura",
+      "classe": "substantivo",
+      "raiz": "liklaasao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ventura"
+    },
+    {
+      "neo": "liogoimiilen",
+      "pt": "antagonico",
+      "classe": "adjetivo",
+      "raiz": "liogoimii",
+      "derivacao": "len",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "antagonismo"
+    },
+    {
+      "neo": "pruiskaa",
+      "pt": "antinomia",
+      "classe": "substantivo",
+      "raiz": "pruiskaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "antinomia"
+    },
+    {
+      "neo": "plumii",
+      "pt": "estrito",
+      "classe": "adjetivo",
+      "raiz": "plumii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "estrito"
+    },
+    {
+      "neo": "plumiiae",
+      "pt": "estritamente",
+      "classe": "advérbio",
+      "raiz": "plumii",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "estrito"
+    },
+    {
+      "neo": "gefii",
+      "pt": "basofia",
+      "classe": "substantivo",
+      "raiz": "gefii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "basofia"
+    },
+    {
+      "neo": "neefeese",
+      "pt": "horrorizar",
+      "classe": "verbo",
+      "raiz": "neefeese",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "horrorizar",
+      "lemma_pt": "horrorizar"
+    },
+    {
+      "neo": "fiofleo",
+      "pt": "monopolizar",
+      "classe": "verbo",
+      "raiz": "fiofleo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "monopolizar",
+      "lemma_pt": "monopolizar"
+    },
+    {
+      "neo": "suifoosi",
+      "pt": "objecao",
+      "classe": "substantivo",
+      "raiz": "suifoosi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "objecao"
+    },
+    {
+      "neo": "raapei",
+      "pt": "tautologia",
+      "classe": "substantivo",
+      "raiz": "raapei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "tautologia"
+    },
+    {
+      "neo": "raskua",
+      "pt": "deplorar",
+      "classe": "verbo",
+      "raiz": "raskua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "deplorar",
+      "lemma_pt": "deplorar"
+    },
+    {
+      "neo": "gitraamue",
+      "pt": "adestrar",
+      "classe": "verbo",
+      "raiz": "gitraamue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "adestrar",
+      "lemma_pt": "adestrar"
+    },
+    {
+      "neo": "gitraamuerei",
+      "pt": "adestramento",
+      "classe": "substantivo",
+      "raiz": "gitraamue",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "adestrar"
+    },
+    {
+      "neo": "faefliskao",
+      "pt": "interesseiro",
+      "classe": "adjetivo",
+      "raiz": "faefliskao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "interesseiro"
+    },
+    {
+      "neo": "gaoso",
+      "pt": "transitorio",
+      "classe": "adjetivo",
+      "raiz": "gaoso",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "transitorio"
+    },
+    {
+      "neo": "deiloi",
+      "pt": "infame",
+      "classe": "adjetivo",
+      "raiz": "deiloi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "infame"
+    },
+    {
+      "neo": "oaskue",
+      "pt": "desvanecer",
+      "classe": "verbo",
+      "raiz": "oaskue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "desvanecer",
+      "lemma_pt": "desvanecer"
+    },
+    {
+      "neo": "sasoororei",
+      "pt": "intromissao",
+      "classe": "substantivo",
+      "raiz": "sasooro",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "intrometer"
+    },
+    {
+      "neo": "notesarei",
+      "pt": "declamacao",
+      "classe": "substantivo",
+      "raiz": "notesa",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "declamar"
+    },
+    {
+      "neo": "loeskia",
+      "pt": "repugnante",
+      "classe": "adjetivo",
+      "raiz": "loeskia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "repugnante"
+    },
+    {
+      "neo": "huki",
+      "pt": "virtuoso",
+      "classe": "adjetivo",
+      "raiz": "huki",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "virtuoso"
+    },
+    {
+      "neo": "flaitaa",
+      "pt": "cornear",
+      "classe": "verbo",
+      "raiz": "flaitaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "cornear",
+      "lemma_pt": "cornear"
+    },
+    {
+      "neo": "kroestei",
+      "pt": "dissimular",
+      "classe": "verbo",
+      "raiz": "kroestei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "dissimular",
+      "lemma_pt": "dissimular"
+    },
+    {
+      "neo": "peloenoi",
+      "pt": "uniformidade",
+      "classe": "substantivo",
+      "raiz": "peloe",
+      "derivacao": "noi",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "uniforme"
+    },
+    {
+      "neo": "ploaskei",
+      "pt": "perspicacia",
+      "classe": "substantivo",
+      "raiz": "ploaskei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "perspicacia"
+    },
+    {
+      "neo": "nonee",
+      "pt": "sobrevir",
+      "classe": "verbo",
+      "raiz": "nonee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sobrevir",
+      "lemma_pt": "sobrevir"
+    },
+    {
+      "neo": "siaplea",
+      "pt": "racionalista",
+      "classe": "substantivo",
+      "raiz": "siaplea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "racionalista"
+    },
+    {
+      "neo": "flioflie",
+      "pt": "despotico",
+      "classe": "adjetivo",
+      "raiz": "flioflie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "despotico"
+    },
+    {
+      "neo": "prootukrue",
+      "pt": "insustentavel",
+      "classe": "adjetivo",
+      "raiz": "prootukrue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "insustentavel"
+    },
+    {
+      "neo": "keloae",
+      "pt": "radicalmente",
+      "classe": "advérbio",
+      "raiz": "kelo",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "radical"
+    },
+    {
+      "neo": "kuefliidai",
+      "pt": "expropriar",
+      "classe": "verbo",
+      "raiz": "kuefliidai",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "expropriar",
+      "lemma_pt": "expropriar"
+    },
+    {
+      "neo": "kuefliidairei",
+      "pt": "expropriacao",
+      "classe": "substantivo",
+      "raiz": "kuefliidai",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "expropriar"
+    },
+    {
+      "neo": "hoeloo",
+      "pt": "latifundiario",
+      "classe": "adjetivo",
+      "raiz": "hoeloo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "latifundiario"
+    },
+    {
+      "neo": "gifaarei",
+      "pt": "confiscacao",
+      "classe": "substantivo",
+      "raiz": "gifaa",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "confiscar"
+    },
+    {
+      "neo": "moehoifue",
+      "pt": "emigrado",
+      "classe": "substantivo",
+      "raiz": "moehoifue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "emigrado"
+    },
+    {
+      "neo": "stuekio",
+      "pt": "sedicioso",
+      "classe": "adjetivo",
+      "raiz": "stuekio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "sedicioso"
+    },
+    {
+      "neo": "luifie",
+      "pt": "arrotear",
+      "classe": "verbo",
+      "raiz": "luifie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "arrotear",
+      "lemma_pt": "arrotear"
+    },
+    {
+      "neo": "luifierei",
+      "pt": "arroteamento",
+      "classe": "substantivo",
+      "raiz": "luifie",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "arrotear"
+    },
+    {
+      "neo": "flaistoi",
+      "pt": "inculto",
+      "classe": "verbo",
+      "raiz": "flaistoi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "inculto",
+      "lemma_pt": "inculto"
+    },
+    {
+      "neo": "nenonoi",
+      "pt": "melhoramento",
+      "classe": "substantivo",
+      "raiz": "neno",
+      "derivacao": "noi",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "melhorar"
+    },
+    {
+      "neo": "doemeenie",
+      "pt": "arrivista",
+      "classe": "substantivo",
+      "raiz": "doemeenie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "arrivista"
+    },
+    {
+      "neo": "fluegoo",
+      "pt": "descurar",
+      "classe": "verbo",
+      "raiz": "fluegoo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "descurar",
+      "lemma_pt": "descurar"
+    },
+    {
+      "neo": "stiehiehui",
+      "pt": "cantarolar",
+      "classe": "verbo",
+      "raiz": "stiehiehui",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "cantarolar",
+      "lemma_pt": "cantarolar"
+    },
+    {
+      "neo": "raefiostoo",
+      "pt": "segredar",
+      "classe": "verbo",
+      "raiz": "raefiostoo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "segredar",
+      "lemma_pt": "segredar"
+    },
+    {
+      "neo": "gieskiomai",
+      "pt": "augurio",
+      "classe": "substantivo",
+      "raiz": "gieskiomai",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "augurio"
+    },
+    {
+      "neo": "flonaflue",
+      "pt": "jeremiada",
+      "classe": "substantivo",
+      "raiz": "flonaflue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "jeremiada"
+    },
+    {
+      "neo": "stoepi",
+      "pt": "mordaz",
+      "classe": "adjetivo",
+      "raiz": "stoepi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "mordaz"
+    },
+    {
+      "neo": "kreaple",
+      "pt": "espirituoso",
+      "classe": "adjetivo",
+      "raiz": "kreaple",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "espirituoso"
+    },
+    {
+      "neo": "kaaskio",
+      "pt": "guisa",
+      "classe": "substantivo",
+      "raiz": "kaaskio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "guisa"
+    },
+    {
+      "neo": "moaplee",
+      "pt": "arvorar",
+      "classe": "verbo",
+      "raiz": "moaplee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "arvorar",
+      "lemma_pt": "arvorar"
+    },
+    {
+      "neo": "plaeho",
+      "pt": "mendigo",
+      "classe": "substantivo",
+      "raiz": "plaeho",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "mendigo"
+    },
+    {
+      "neo": "poimii",
+      "pt": "ornar",
+      "classe": "verbo",
+      "raiz": "poimii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ornar",
+      "lemma_pt": "ornar"
+    },
+    {
+      "neo": "kaogi",
+      "pt": "legitimista",
+      "classe": "substantivo",
+      "raiz": "kaogi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "legitimista"
+    },
+    {
+      "neo": "hoskoa",
+      "pt": "caduco",
+      "classe": "adjetivo",
+      "raiz": "hoskoa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "caduco"
+    },
+    {
+      "neo": "staitri",
+      "pt": "pomposo",
+      "classe": "adjetivo",
+      "raiz": "staitri",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "pomposo"
+    },
+    {
+      "neo": "meolai",
+      "pt": "aguardente",
+      "classe": "substantivo",
+      "raiz": "meolai",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aguardente",
+      "forma_34": "meolaa"
+    },
+    {
+      "neo": "flaaskaa",
+      "pt": "paroco",
+      "classe": "substantivo",
+      "raiz": "flaaskaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "paroco"
+    },
+    {
+      "neo": "diehaekae",
+      "pt": "clerical",
+      "classe": "adjetivo",
+      "raiz": "diehaekae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "clerical"
+    },
+    {
+      "neo": "tiaa",
+      "pt": "predicar",
+      "classe": "verbo",
+      "raiz": "tiaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "predicar",
+      "lemma_pt": "predicar"
+    },
+    {
+      "neo": "kriokeiski",
+      "pt": "celibato",
+      "classe": "substantivo",
+      "raiz": "kriokeiski",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "celibato"
+    },
+    {
+      "neo": "poikloa",
+      "pt": "mortificar",
+      "classe": "verbo",
+      "raiz": "poikloa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "mortificar",
+      "lemma_pt": "mortificar"
+    },
+    {
+      "neo": "poikloarei",
+      "pt": "mortificacao",
+      "classe": "substantivo",
+      "raiz": "poikloa",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "mortificar"
+    },
+    {
+      "neo": "kruanei",
+      "pt": "monastico",
+      "classe": "adjetivo",
+      "raiz": "kruanei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "monastico"
+    },
+    {
+      "neo": "kluale",
+      "pt": "estiolar",
+      "classe": "verbo",
+      "raiz": "kluale",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "estiolar",
+      "lemma_pt": "estiolar"
+    },
+    {
+      "neo": "praenae",
+      "pt": "florescente",
+      "classe": "adjetivo",
+      "raiz": "praenae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "florescente"
+    },
+    {
+      "neo": "daopria",
+      "pt": "reconstituir",
+      "classe": "verbo",
+      "raiz": "daopria",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "reconstituir",
+      "lemma_pt": "reconstituir"
+    },
+    {
+      "neo": "klaotrao",
+      "pt": "capataz",
+      "classe": "substantivo",
+      "raiz": "klaotrao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "capataz"
+    },
+    {
+      "neo": "taitruitie",
+      "pt": "irrefutavel",
+      "classe": "adjetivo",
+      "raiz": "taitruitie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "irrefutavel"
+    },
+    {
+      "neo": "siiklo",
+      "pt": "mortifero",
+      "classe": "adjetivo",
+      "raiz": "siiklo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "mortifero"
+    },
+    {
+      "neo": "geikroa",
+      "pt": "anarquia",
+      "classe": "substantivo",
+      "raiz": "geikroa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "anarquia"
+    },
+    {
+      "neo": "koagui",
+      "pt": "clamoroso",
+      "classe": "adjetivo",
+      "raiz": "koagui",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "clamoroso"
+    },
+    {
+      "neo": "kaepoinie",
+      "pt": "desproporcao",
+      "classe": "substantivo",
+      "raiz": "kaepoi",
+      "derivacao": "nie",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "proporção"
+    },
+    {
+      "neo": "laoploi",
+      "pt": "obstinado",
+      "classe": "adjetivo",
+      "raiz": "laoploi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "obstinado"
+    },
+    {
+      "neo": "luimao",
+      "pt": "embriaguez",
+      "classe": "substantivo",
+      "raiz": "luimao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "embriaguez"
+    },
+    {
+      "neo": "puikue",
+      "pt": "prostrar",
+      "classe": "verbo",
+      "raiz": "puikue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "prostrar",
+      "lemma_pt": "prostrar"
+    },
+    {
+      "neo": "puikuenoi",
+      "pt": "prostracao",
+      "classe": "substantivo",
+      "raiz": "puikue",
+      "derivacao": "noi",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "prostrar"
+    },
+    {
+      "neo": "protemiilin",
+      "pt": "semifilosofo",
+      "classe": "substantivo",
+      "raiz": "protemii",
+      "derivacao": "lin",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "filósofo"
+    },
+    {
+      "neo": "prakee",
+      "pt": "impostor",
+      "classe": "substantivo",
+      "raiz": "prakee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "impostor"
+    },
+    {
+      "neo": "fleotrei",
+      "pt": "avido",
+      "classe": "adjetivo",
+      "raiz": "fleotrei",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "avido"
+    },
+    {
+      "neo": "fleotreiae",
+      "pt": "avidamente",
+      "classe": "advérbio",
+      "raiz": "fleotrei",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "avido"
+    },
+    {
+      "neo": "gimoniorei",
+      "pt": "significacao",
+      "classe": "substantivo",
+      "raiz": "gimonio",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "significar"
+    },
+    {
+      "neo": "doofoi",
+      "pt": "profana",
+      "classe": "substantivo",
+      "raiz": "doofoi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "profana"
+    },
+    {
+      "neo": "naahee",
+      "pt": "insanidade",
+      "classe": "substantivo",
+      "raiz": "naahee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "insanidade"
+    },
+    {
+      "neo": "pluitra",
+      "pt": "emascular",
+      "classe": "verbo",
+      "raiz": "pluitra",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "emascular",
+      "lemma_pt": "emascular"
+    },
+    {
+      "neo": "skuigoe",
+      "pt": "brumoso",
+      "classe": "adjetivo",
+      "raiz": "skuigoe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "brumoso"
+    },
+    {
+      "neo": "poeflao",
+      "pt": "desajeitado",
+      "classe": "adjetivo",
+      "raiz": "poeflao",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "desajeitado"
+    },
+    {
+      "neo": "nuaro",
+      "pt": "apregoar",
+      "classe": "verbo",
+      "raiz": "nuaro",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "apregoar",
+      "lemma_pt": "apregoar"
+    },
+    {
+      "neo": "saepree",
+      "pt": "charlatanesco",
+      "classe": "adjetivo",
+      "raiz": "saepree",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "charlatanesco"
+    },
+    {
+      "neo": "saepreeae",
+      "pt": "charlatanescamente",
+      "classe": "advérbio",
+      "raiz": "saepree",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "charlatanesco"
+    },
+    {
+      "neo": "duehua",
+      "pt": "obstante",
+      "classe": "conjunção",
+      "raiz": "duehua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "obstante"
+    },
+    {
+      "neo": "fliostua",
+      "pt": "contrapor",
+      "classe": "verbo",
+      "raiz": "fliostua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "contrapor",
+      "lemma_pt": "contrapor"
+    },
+    {
+      "neo": "meakoo",
+      "pt": "anatema",
+      "classe": "substantivo",
+      "raiz": "meakoo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "anatema"
+    },
+    {
+      "neo": "fluaneo",
+      "pt": "pedagogo",
+      "classe": "substantivo",
+      "raiz": "fluaneo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "pedagogo"
+    },
+    {
+      "neo": "gotrea",
+      "pt": "fidalgo",
+      "classe": "substantivo",
+      "raiz": "gotrea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fidalgo"
+    },
+    {
+      "neo": "piekrii",
+      "pt": "burocrata",
+      "classe": "substantivo",
+      "raiz": "piekrii",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "burocrata"
+    },
+    {
+      "neo": "klefaifie",
+      "pt": "espantalho",
+      "classe": "substantivo",
+      "raiz": "klefaifie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "espantalho"
+    },
+    {
+      "neo": "kreofe",
+      "pt": "amedrontar",
+      "classe": "verbo",
+      "raiz": "kreofe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "amedrontar",
+      "lemma_pt": "amedrontar"
+    },
+    {
+      "neo": "noestae",
+      "pt": "adocicada",
+      "classe": "substantivo",
+      "raiz": "noestae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "adocicada"
+    },
+    {
+      "neo": "priokrie",
+      "pt": "chicotada",
+      "classe": "substantivo",
+      "raiz": "priokrie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "chicotada"
+    },
+    {
+      "neo": "krigei-nie",
+      "pt": "imaterial",
+      "classe": "adjetivo",
+      "raiz": "krigei",
+      "derivacao": "nie",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "material"
+    },
+    {
+      "neo": "roedianio",
+      "pt": "grandiloquente",
+      "classe": "adjetivo",
+      "raiz": "roedianio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "grandiloquente"
+    },
+    {
+      "neo": "trekrio",
+      "pt": "filisteu",
+      "classe": "substantivo",
+      "raiz": "trekrio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "filisteu"
+    },
+    {
+      "neo": "geigea",
+      "pt": "infamia",
+      "classe": "substantivo",
+      "raiz": "geigea",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "infamia"
+    },
+    {
+      "neo": "pleisee",
+      "pt": "enervante",
+      "classe": "adjetivo",
+      "raiz": "pleisee",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "enervante"
+    },
+    {
+      "neo": "ploamoe",
+      "pt": "remediar",
+      "classe": "verbo",
+      "raiz": "ploamoe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "remediar",
+      "lemma_pt": "remediar"
+    },
+    {
+      "neo": "kiogoa",
+      "pt": "enfileirar",
+      "classe": "verbo",
+      "raiz": "kiogoa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "enfileirar",
+      "lemma_pt": "enfileirar"
+    },
+    {
+      "neo": "reasui",
+      "pt": "beneficencia",
+      "classe": "substantivo",
+      "raiz": "reasui",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "beneficencia"
+    },
+    {
+      "neo": "feokener",
+      "pt": "protetor",
+      "classe": "substantivo",
+      "raiz": "feoke",
+      "derivacao": "ner",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "proteger"
+    },
+    {
+      "neo": "pugia",
+      "pt": "temperanca",
+      "classe": "substantivo",
+      "raiz": "pugia",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "temperanca"
+    },
+    {
+      "neo": "kiorener",
+      "pt": "consolador",
+      "classe": "adjetivo",
+      "raiz": "kiore",
+      "derivacao": "ner",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "consolar"
+    },
+    {
+      "neo": "fiefle",
+      "pt": "desembaracar",
+      "classe": "verbo",
+      "raiz": "fiefle",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "desembaracar",
+      "lemma_pt": "desembaracar"
+    },
+    {
+      "neo": "flesoe",
+      "pt": "efervescer",
+      "classe": "verbo",
+      "raiz": "flesoe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "efervescer",
+      "lemma_pt": "efervescer"
+    },
+    {
+      "neo": "flesoerei",
+      "pt": "efervescencia",
+      "classe": "substantivo",
+      "raiz": "flesoe",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "efervescer"
+    },
+    {
+      "neo": "taskoi",
+      "pt": "embrionario",
+      "classe": "adjetivo",
+      "raiz": "taskoi",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "embrionario"
+    },
+    {
+      "neo": "ronae",
+      "pt": "dissolvente",
+      "classe": "adjetivo",
+      "raiz": "ronae",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "dissolvente"
+    },
+    {
+      "neo": "miagaalen",
+      "pt": "pre-fabricado",
+      "classe": "adjetivo",
+      "raiz": "miagaa",
+      "derivacao": "len",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fabricar"
+    },
+    {
+      "neo": "hietroo",
+      "pt": "rudimentar",
+      "classe": "adjetivo",
+      "raiz": "hietroo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "rudimentar"
+    },
+    {
+      "neo": "skialaa",
+      "pt": "indistinto",
+      "classe": "adjetivo",
+      "raiz": "skialaa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "indistinto"
+    },
+    {
+      "neo": "skialaaae",
+      "pt": "indistintamente",
+      "classe": "advérbio",
+      "raiz": "skialaa",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "indistinto"
+    },
+    {
+      "neo": "klaakri",
+      "pt": "repelir",
+      "classe": "verbo",
+      "raiz": "klaakri",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "repelir",
+      "lemma_pt": "repelir"
+    },
+    {
+      "neo": "kriikoe",
+      "pt": "instintivo",
+      "classe": "adjetivo",
+      "raiz": "kriikoe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "instintivo"
+    },
+    {
+      "neo": "poromirei",
+      "pt": "proclamacao",
+      "classe": "substantivo",
+      "raiz": "poromi",
+      "derivacao": "rei",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "proclamar"
+    },
+    {
+      "neo": "pueskai",
+      "pt": "afa",
+      "classe": "substantivo",
+      "raiz": "pueskai",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "afa"
+    },
+    {
+      "neo": "haiprue",
+      "pt": "abstrair",
+      "classe": "verbo",
+      "raiz": "haiprue",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "abstrair",
+      "lemma_pt": "abstrair"
+    },
+    {
+      "neo": "niaflua",
+      "pt": "aferrar",
+      "classe": "verbo",
+      "raiz": "niaflua",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "aferrar",
+      "lemma_pt": "aferrar"
+    },
+    {
+      "neo": "kuetri",
+      "pt": "ulterior",
+      "classe": "adjetivo",
+      "raiz": "kuetri",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "ulterior"
+    },
+    {
+      "neo": "liraegie",
+      "pt": "falansterio",
+      "classe": "substantivo",
+      "raiz": "liraegie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "falansterio"
+    },
+    {
+      "neo": "troemio",
+      "pt": "supersticioso",
+      "classe": "adjetivo",
+      "raiz": "troemio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "supersticioso"
+    },
+    {
+      "neo": "raitio",
+      "pt": "fanatico",
+      "classe": "adjetivo",
+      "raiz": "raitio",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fanatico"
+    },
+    {
+      "neo": "toomiroe",
+      "pt": "miraculoso",
+      "classe": "adjetivo",
+      "raiz": "toomiroe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "miraculoso"
+    },
+    {
+      "neo": "naoa",
+      "pt": "encarnicado",
+      "classe": "adjetivo",
+      "raiz": "naoa",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "encarnicado"
+    },
+    {
+      "neo": "naoaae",
+      "pt": "encarnicadamente",
+      "classe": "advérbio",
+      "raiz": "naoa",
+      "derivacao": "ae",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "encarnicado"
+    },
+    {
+      "neo": "skiapleo",
+      "pt": "owenista",
+      "classe": "substantivo",
+      "raiz": "skiapleo",
+      "derivacao": "base",
+      "harmonia": "A",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "owenista"
+    },
+    {
+      "neo": "soofoe",
+      "pt": "fourierista",
+      "classe": "substantivo",
+      "raiz": "soofoe",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "fourierista"
+    },
+    {
+      "neo": "nuetri",
+      "pt": "acepcao",
+      "classe": "substantivo",
+      "raiz": "nuetri",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "acepcao"
+    },
+    {
+      "neo": "prooskie",
+      "pt": "preludio",
+      "classe": "substantivo",
+      "raiz": "prooskie",
+      "derivacao": "base",
+      "harmonia": "E",
+      "dominio": "Sociedade/História política",
+      "origem": "suplemento_manifesto",
+      "fonte_vocabulario": "Proposta para edição do Manifesto Comunista",
+      "base_pt": "preludio"
+    }
+  ],
+  "aliases": {
+    "burguesa": {
+      "lemma": "burgues",
+      "plural": false
+    },
+    "burgueses": {
+      "lemma": "burgues",
+      "plural": true
+    },
+    "proletarios": {
+      "lemma": "proletario",
+      "plural": true
+    },
+    "antagonismos": {
+      "lemma": "antagonismo",
+      "plural": true
+    },
+    "paises": {
+      "lemma": "pais",
+      "plural": true
+    },
+    "burguesas": {
+      "lemma": "burgues",
+      "plural": true
+    },
+    "mulheres": {
+      "lemma": "mulher",
+      "plural": true
+    },
+    "camponeses": {
+      "lemma": "campones",
+      "plural": true
+    },
+    "vezes": {
+      "lemma": "vez",
+      "plural": true
+    },
+    "utopicos": {
+      "lemma": "utopico",
+      "plural": true
+    },
+    "senhores": {
+      "lemma": "senhor",
+      "plural": true
+    },
+    "feudais": {
+      "lemma": "feudal",
+      "plural": true
+    },
+    "anteriores": {
+      "lemma": "anterior",
+      "plural": true
+    },
+    "reacionarias": {
+      "lemma": "reacionario",
+      "plural": true
+    },
+    "vosso": {
+      "lemma": "vossa",
+      "plural": false
+    },
+    "fundadores": {
+      "lemma": "fundador",
+      "plural": true
+    },
+    "autores": {
+      "lemma": "autor",
+      "plural": true
+    },
+    "reacionarios": {
+      "lemma": "reacionario",
+      "plural": true
+    },
+    "trabalhadores": {
+      "lemma": "trabalhador",
+      "plural": true
+    },
+    "proletaria": {
+      "lemma": "proletario",
+      "plural": false
+    },
+    "familiares": {
+      "lemma": "familiar",
+      "plural": true
+    },
+    "particulares": {
+      "lemma": "particular",
+      "plural": true
+    },
+    "libelos": {
+      "lemma": "libelo",
+      "plural": true
+    },
+    "literatos": {
+      "lemma": "literato",
+      "plural": true
+    },
+    "retorica": {
+      "lemma": "retorico",
+      "plural": false
+    },
+    "filantropos": {
+      "lemma": "filantropo",
+      "plural": true
+    },
+    "reformadores": {
+      "lemma": "reformador",
+      "plural": true
+    },
+    "sofredora": {
+      "lemma": "sofredor",
+      "plural": false
+    },
+    "cartistas": {
+      "lemma": "cartista",
+      "plural": true
+    },
+    "opressores": {
+      "lemma": "opressor",
+      "plural": true
+    },
+    "patricios": {
+      "lemma": "patricio",
+      "plural": true
+    },
+    "plebeus": {
+      "lemma": "plebeu",
+      "plural": true
+    },
+    "vassalos": {
+      "lemma": "vassalo",
+      "plural": true
+    },
+    "manufatureira": {
+      "lemma": "manufatureiro",
+      "plural": false
+    },
+    "patriarcais": {
+      "lemma": "patriarcal",
+      "plural": true
+    },
+    "idilicas": {
+      "lemma": "idilico",
+      "plural": true
+    },
+    "superiores": {
+      "lemma": "superior",
+      "plural": true
+    },
+    "fervores": {
+      "lemma": "fervor",
+      "plural": true
+    },
+    "cinica": {
+      "lemma": "cinico",
+      "plural": false
+    },
+    "veneraveis": {
+      "lemma": "veneravel",
+      "plural": true
+    },
+    "servidores": {
+      "lemma": "servidor",
+      "plural": true
+    },
+    "maiores": {
+      "lemma": "maior",
+      "plural": true
+    },
+    "aquedutos": {
+      "lemma": "aqueduto",
+      "plural": true
+    },
+    "goticas": {
+      "lemma": "gotico",
+      "plural": true
+    },
+    "antiquadas": {
+      "lemma": "antiquado",
+      "plural": true
+    },
+    "reciprocas": {
+      "lemma": "reciproco",
+      "plural": true
+    },
+    "autoctones": {
+      "lemma": "autoctone",
+      "plural": true
+    },
+    "semibarbaros": {
+      "lemma": "semibarbaro",
+      "plural": true
+    },
+    "debeis": {
+      "lemma": "debil",
+      "plural": true
+    },
+    "colossais": {
+      "lemma": "colossal",
+      "plural": true
+    },
+    "infernais": {
+      "lemma": "infernal",
+      "plural": true
+    },
+    "momentanea": {
+      "lemma": "momentaneo",
+      "plural": false
+    },
+    "destruidoras": {
+      "lemma": "destruidor",
+      "plural": true
+    },
+    "vicissitudes": {
+      "lemma": "vicissitude",
+      "plural": true
+    },
+    "suboficiais": {
+      "lemma": "suboficial",
+      "plural": true
+    },
+    "inferiores": {
+      "lemma": "inferior",
+      "plural": true
+    },
+    "fileiras": {
+      "lemma": "fileira",
+      "plural": true
+    },
+    "ideologos": {
+      "lemma": "ideologo",
+      "plural": true
+    },
+    "conservadoras": {
+      "lemma": "conservador",
+      "plural": true
+    },
+    "opressoras": {
+      "lemma": "opressor",
+      "plural": true
+    },
+    "coveiros": {
+      "lemma": "coveiro",
+      "plural": true
+    },
+    "resoluta": {
+      "lemma": "resoluto",
+      "plural": false
+    },
+    "antagonicos": {
+      "lemma": "antagonico",
+      "plural": true
+    },
+    "basofias": {
+      "lemma": "basofia",
+      "plural": true
+    },
+    "interesseira": {
+      "lemma": "interesseiro",
+      "plural": false
+    },
+    "transitorias": {
+      "lemma": "transitorio",
+      "plural": true
+    },
+    "declamacoes": {
+      "lemma": "declamacao",
+      "plural": true
+    },
+    "repugnantes": {
+      "lemma": "repugnante",
+      "plural": true
+    },
+    "virtuosa": {
+      "lemma": "virtuoso",
+      "plural": false
+    },
+    "racionalistas": {
+      "lemma": "racionalista",
+      "plural": true
+    },
+    "objecoes": {
+      "lemma": "objecao",
+      "plural": true
+    },
+    "despotica": {
+      "lemma": "despotico",
+      "plural": false
+    },
+    "insustentaveis": {
+      "lemma": "insustentavel",
+      "plural": true
+    },
+    "latifundiaria": {
+      "lemma": "latifundiario",
+      "plural": false
+    },
+    "emigrados": {
+      "lemma": "emigrado",
+      "plural": true
+    },
+    "sediciosos": {
+      "lemma": "sedicioso",
+      "plural": true
+    },
+    "aristocracias": {
+      "lemma": "aristocracia",
+      "plural": true
+    },
+    "jeremiadas": {
+      "lemma": "jeremiada",
+      "plural": true
+    },
+    "espirituosa": {
+      "lemma": "espirituoso",
+      "plural": false
+    },
+    "legitimistas": {
+      "lemma": "legitimista",
+      "plural": true
+    },
+    "franceses": {
+      "lemma": "frances",
+      "plural": true
+    },
+    "caducas": {
+      "lemma": "caduco",
+      "plural": true
+    },
+    "ares": {
+      "lemma": "ar",
+      "plural": true
+    },
+    "pomposa": {
+      "lemma": "pomposo",
+      "plural": false
+    },
+    "monastica": {
+      "lemma": "monastico",
+      "plural": false
+    },
+    "precursores": {
+      "lemma": "precursor",
+      "plural": true
+    },
+    "capatazes": {
+      "lemma": "capataz",
+      "plural": true
+    },
+    "escritores": {
+      "lemma": "escritor",
+      "plural": true
+    },
+    "mortiferos": {
+      "lemma": "mortifero",
+      "plural": true
+    },
+    "clamorosa": {
+      "lemma": "clamoroso",
+      "plural": false
+    },
+    "obstinados": {
+      "lemma": "obstinado",
+      "plural": true
+    },
+    "semifilosofos": {
+      "lemma": "semifilosofo",
+      "plural": true
+    },
+    "impostores": {
+      "lemma": "impostor",
+      "plural": true
+    },
+    "insanidades": {
+      "lemma": "insanidade",
+      "plural": true
+    },
+    "desajeitados": {
+      "lemma": "desajeitado",
+      "plural": true
+    },
+    "prussiana": {
+      "lemma": "prussiano",
+      "plural": false
+    },
+    "anatemas": {
+      "lemma": "anatema",
+      "plural": true
+    },
+    "pedagogos": {
+      "lemma": "pedagogo",
+      "plural": true
+    },
+    "fidalgos": {
+      "lemma": "fidalgo",
+      "plural": true
+    },
+    "burocratas": {
+      "lemma": "burocrata",
+      "plural": true
+    },
+    "ameacadora": {
+      "lemma": "ameacador",
+      "plural": false
+    },
+    "chicotadas": {
+      "lemma": "chicotada",
+      "plural": true
+    },
+    "imateriais": {
+      "lemma": "imaterial",
+      "plural": true
+    },
+    "flores": {
+      "lemma": "flor",
+      "plural": true
+    },
+    "infamias": {
+      "lemma": "infamia",
+      "plural": true
+    },
+    "destruidora": {
+      "lemma": "destruidor",
+      "plural": false
+    },
+    "males": {
+      "lemma": "mal",
+      "plural": true
+    },
+    "organizadores": {
+      "lemma": "organizador",
+      "plural": true
+    },
+    "beneficencias": {
+      "lemma": "beneficencia",
+      "plural": true
+    },
+    "protetores": {
+      "lemma": "protetor",
+      "plural": true
+    },
+    "consoladora": {
+      "lemma": "consolador",
+      "plural": false
+    },
+    "protetoras": {
+      "lemma": "protetor",
+      "plural": true
+    },
+    "celulares": {
+      "lemma": "celular",
+      "plural": true
+    },
+    "dissolventes": {
+      "lemma": "dissolvente",
+      "plural": true
+    },
+    "fantasistas": {
+      "lemma": "fantasista",
+      "plural": true
+    },
+    "prefabricada": {
+      "lemma": "pre-fabricado",
+      "plural": false
+    },
+    "instintivas": {
+      "lemma": "instintivo",
+      "plural": true
+    },
+    "falansterios": {
+      "lemma": "falansterio",
+      "plural": true
+    },
+    "conservadores": {
+      "lemma": "conservador",
+      "plural": true
+    },
+    "supersticiosa": {
+      "lemma": "supersticioso",
+      "plural": false
+    },
+    "fanatica": {
+      "lemma": "fanatico",
+      "plural": false
+    },
+    "miraculosa": {
+      "lemma": "miraculoso",
+      "plural": false
+    },
+    "owenistas": {
+      "lemma": "owenista",
+      "plural": true
+    },
+    "fourieristas": {
+      "lemma": "fourierista",
+      "plural": true
+    },
+    "conservadora": {
+      "lemma": "conservador",
+      "plural": false
+    },
+    "inglesa": {
+      "lemma": "ingles",
+      "plural": false
+    },
+    "essa": {
+      "lemma": "esse",
+      "plural": false
+    },
+    "essas": {
+      "lemma": "esse",
+      "plural": true
+    },
+    "esses": {
+      "lemma": "esse",
+      "plural": true
+    },
+    "estes": {
+      "lemma": "este",
+      "plural": true
+    },
+    "estas": {
+      "lemma": "este",
+      "plural": true
+    },
+    "aqueles": {
+      "lemma": "aquele",
+      "plural": true
+    },
+    "aquelas": {
+      "lemma": "aquele",
+      "plural": true
+    }
+  },
+  "verbs": {
+    "destroi": {
+      "lemma": "destruir",
+      "tense": "present",
+      "inf": false
+    },
+    "sido": {
+      "lemma": "ser",
+      "tense": "past",
+      "inf": false
+    },
+    "reduz": {
+      "lemma": "reduzir",
+      "tense": "present",
+      "inf": false
+    },
+    "publicado": {
+      "lemma": "publicar",
+      "tense": "past",
+      "inf": false
+    },
+    "tenha": {
+      "lemma": "ter",
+      "tense": "present",
+      "inf": false
+    },
+    "teria": {
+      "lemma": "ter",
+      "tense": "past",
+      "inf": false
+    },
+    "seja": {
+      "lemma": "ser",
+      "tense": "present",
+      "inf": false
+    },
+    "acusai": {
+      "lemma": "acusar",
+      "tense": "present",
+      "inf": false
+    },
+    "poderia": {
+      "lemma": "poder",
+      "tense": "past",
+      "inf": false
+    },
+    "vender-se": {
+      "lemma": "vender",
+      "tense": "present",
+      "inf": false
+    },
+    "perecem": {
+      "lemma": "perecer",
+      "tense": "present",
+      "inf": false
+    },
+    "adquirida": {
+      "lemma": "adquirir",
+      "tense": "past",
+      "inf": false
+    },
+    "tornar-se": {
+      "lemma": "tornar",
+      "tense": "present",
+      "inf": false
+    },
+    "possa": {
+      "lemma": "poder",
+      "tense": "present",
+      "inf": false
+    },
+    "quereis": {
+      "lemma": "querer",
+      "tense": "future",
+      "inf": false
+    },
+    "suprimido": {
+      "lemma": "suprimir",
+      "tense": "past",
+      "inf": false
+    },
+    "sucumbido": {
+      "lemma": "sucumbir",
+      "tense": "past",
+      "inf": false
+    },
+    "admitis": {
+      "lemma": "admitir",
+      "tense": "present",
+      "inf": false
+    },
+    "poem": {
+      "lemma": "por",
+      "tense": "present",
+      "inf": false
+    },
+    "confrontado": {
+      "lemma": "confrontar",
+      "tense": "past",
+      "inf": false
+    },
+    "exporem": {
+      "lemma": "expor",
+      "tense": "present",
+      "inf": false
+    },
+    "opondo": {
+      "lemma": "opor",
+      "tense": "present",
+      "inf": false
+    },
+    "vivido": {
+      "lemma": "viver",
+      "tense": "past",
+      "inf": false
+    },
+    "disfarcada": {
+      "lemma": "disfarcar",
+      "tense": "past",
+      "inf": false
+    },
+    "relegando": {
+      "lemma": "relegar",
+      "tense": "present",
+      "inf": false
+    },
+    "percorrida": {
+      "lemma": "percorrer",
+      "tense": "past",
+      "inf": false
+    },
+    "administrando": {
+      "lemma": "administrar",
+      "tense": "present",
+      "inf": false
+    },
+    "conquistado": {
+      "lemma": "conquistar",
+      "tense": "past",
+      "inf": false
+    },
+    "despedacou": {
+      "lemma": "despedacar",
+      "tense": "past",
+      "inf": false
+    },
+    "velada": {
+      "lemma": "velar",
+      "tense": "past",
+      "inf": false
+    },
+    "reputadas": {
+      "lemma": "reputar",
+      "tense": "past",
+      "inf": false
+    },
+    "encaradas": {
+      "lemma": "encarar",
+      "tense": "past",
+      "inf": false
+    },
+    "empanaram": {
+      "lemma": "empanar",
+      "tense": "past",
+      "inf": false
+    },
+    "veneradas": {
+      "lemma": "venerar",
+      "tense": "past",
+      "inf": false
+    },
+    "esfuma": {
+      "lemma": "esfumar",
+      "tense": "present",
+      "inf": false
+    },
+    "profanado": {
+      "lemma": "profanar",
+      "tense": "past",
+      "inf": false
+    },
+    "impelida": {
+      "lemma": "impelir",
+      "tense": "past",
+      "inf": false
+    },
+    "consomem": {
+      "lemma": "consumir",
+      "tense": "present",
+      "inf": false
+    },
+    "capitularem": {
+      "lemma": "capitular",
+      "tense": "present",
+      "inf": false
+    },
+    "adotarem": {
+      "lemma": "adotar",
+      "tense": "present",
+      "inf": false
+    },
+    "tornarem": {
+      "lemma": "tornar",
+      "tense": "present",
+      "inf": false
+    },
+    "possuindo": {
+      "lemma": "possuir",
+      "tense": "present",
+      "inf": false
+    },
+    "brotando": {
+      "lemma": "brotar",
+      "tense": "present",
+      "inf": false
+    },
+    "suspeitado": {
+      "lemma": "suspeitar",
+      "tense": "past",
+      "inf": false
+    },
+    "estivessem": {
+      "lemma": "estar",
+      "tense": "past",
+      "inf": false
+    },
+    "adormecidas": {
+      "lemma": "adormecer",
+      "tense": "past",
+      "inf": false
+    },
+    "gerados": {
+      "lemma": "gerar",
+      "tense": "past",
+      "inf": false
+    },
+    "entravavam": {
+      "lemma": "entravar",
+      "tense": "past",
+      "inf": false
+    },
+    "conjurou": {
+      "lemma": "conjurar",
+      "tense": "past",
+      "inf": false
+    },
+    "repetindo": {
+      "lemma": "repetir",
+      "tense": "present",
+      "inf": false
+    },
+    "fabricados": {
+      "lemma": "fabricar",
+      "tense": "past",
+      "inf": false
+    },
+    "desaba": {
+      "lemma": "desabar",
+      "tense": "present",
+      "inf": false
+    },
+    "reconduzida": {
+      "lemma": "reconduzir",
+      "tense": "past",
+      "inf": false
+    },
+    "aniquilados": {
+      "lemma": "aniquilar",
+      "tense": "past",
+      "inf": false
+    },
+    "dispoe": {
+      "lemma": "dispor",
+      "tense": "present",
+      "inf": false
+    },
+    "manejarao": {
+      "lemma": "manejar",
+      "tense": "future",
+      "inf": false
+    },
+    "encontrarem": {
+      "lemma": "encontrar",
+      "tense": "present",
+      "inf": false
+    },
+    "constrangidos": {
+      "lemma": "constranger",
+      "tense": "past",
+      "inf": false
+    },
+    "despojando": {
+      "lemma": "despojar",
+      "tense": "present",
+      "inf": false
+    },
+    "requer": {
+      "lemma": "requerer",
+      "tense": "present",
+      "inf": false
+    },
+    "exigido": {
+      "lemma": "exigir",
+      "tense": "past",
+      "inf": false
+    },
+    "amontoados": {
+      "lemma": "amontoar",
+      "tense": "past",
+      "inf": false
+    },
+    "progride": {
+      "lemma": "progredir",
+      "tense": "present",
+      "inf": false
+    },
+    "suplantado": {
+      "lemma": "suplantar",
+      "tense": "past",
+      "inf": false
+    },
+    "depreciada": {
+      "lemma": "depreciar",
+      "tense": "past",
+      "inf": false
+    },
+    "recrutado": {
+      "lemma": "recrutar",
+      "tense": "past",
+      "inf": false
+    },
+    "destroem": {
+      "lemma": "destruir",
+      "tense": "present",
+      "inf": false
+    },
+    "levada": {
+      "lemma": "levar",
+      "tense": "past",
+      "inf": false
+    },
+    "alcancada": {
+      "lemma": "alcancar",
+      "tense": "past",
+      "inf": false
+    },
+    "desenvolvendo": {
+      "lemma": "desenvolver",
+      "tense": "present",
+      "inf": false
+    },
+    "prepararem": {
+      "lemma": "preparar",
+      "tense": "present",
+      "inf": false
+    },
+    "facilitada": {
+      "lemma": "facilitar",
+      "tense": "past",
+      "inf": false
+    },
+    "criados": {
+      "lemma": "criar",
+      "tense": "past",
+      "inf": false
+    },
+    "degeneram": {
+      "lemma": "degenerar",
+      "tense": "past",
+      "inf": false
+    },
+    "arrastado": {
+      "lemma": "arrastar",
+      "tense": "past",
+      "inf": false
+    },
+    "predispoem": {
+      "lemma": "predispor",
+      "tense": "present",
+      "inf": false
+    },
+    "submetendo": {
+      "lemma": "submeter",
+      "tense": "present",
+      "inf": false
+    },
+    "abolindo": {
+      "lemma": "abolir",
+      "tense": "present",
+      "inf": false
+    },
+    "superpostos": {
+      "lemma": "superpor",
+      "tense": "past",
+      "inf": false
+    },
+    "esbocando": {
+      "lemma": "esbocar",
+      "tense": "present",
+      "inf": false
+    },
+    "desempenhando": {
+      "lemma": "desempenhar",
+      "tense": "present",
+      "inf": false
+    },
+    "baseia": {
+      "lemma": "basear",
+      "tense": "past",
+      "inf": false
+    },
+    "socava": {
+      "lemma": "socar",
+      "tense": "past",
+      "inf": false
+    },
+    "produz": {
+      "lemma": "produzir",
+      "tense": "present",
+      "inf": false
+    },
+    "pretenderiam": {
+      "lemma": "pretender",
+      "tense": "past",
+      "inf": false
+    },
+    "baseiam": {
+      "lemma": "basear",
+      "tense": "past",
+      "inf": false
+    },
+    "inventados": {
+      "lemma": "inventar",
+      "tense": "past",
+      "inf": false
+    },
+    "existido": {
+      "lemma": "existir",
+      "tense": "past",
+      "inf": false
+    },
+    "transformado": {
+      "lemma": "transformar",
+      "tense": "past",
+      "inf": false
+    },
+    "confira": {
+      "lemma": "conferir",
+      "tense": "present",
+      "inf": false
+    },
+    "tolhido": {
+      "lemma": "tolher",
+      "tense": "past",
+      "inf": false
+    },
+    "horrorizai": {
+      "lemma": "horrorizar",
+      "tense": "present",
+      "inf": false
+    },
+    "abolida": {
+      "lemma": "abolir",
+      "tense": "past",
+      "inf": false
+    },
+    "convertido": {
+      "lemma": "converter",
+      "tense": "past",
+      "inf": false
+    },
+    "monopolizado": {
+      "lemma": "monopolizar",
+      "tense": "past",
+      "inf": false
+    },
+    "declarais": {
+      "lemma": "declarar",
+      "tense": "present",
+      "inf": false
+    },
+    "suprimida": {
+      "lemma": "suprimir",
+      "tense": "past",
+      "inf": false
+    },
+    "confessais": {
+      "lemma": "confessar",
+      "tense": "present",
+      "inf": false
+    },
+    "falais": {
+      "lemma": "falar",
+      "tense": "present",
+      "inf": false
+    },
+    "cessaria": {
+      "lemma": "cessar",
+      "tense": "past",
+      "inf": false
+    },
+    "deplora": {
+      "lemma": "deplorar",
+      "tense": "present",
+      "inf": false
+    },
+    "discutais": {
+      "lemma": "discutir",
+      "tense": "present",
+      "inf": false
+    },
+    "aplicardes": {
+      "lemma": "aplicar",
+      "tense": "present",
+      "inf": false
+    },
+    "erigida": {
+      "lemma": "erigir",
+      "tense": "past",
+      "inf": false
+    },
+    "compartilhais": {
+      "lemma": "compartilhar",
+      "tense": "present",
+      "inf": false
+    },
+    "atreveis": {
+      "lemma": "atrever",
+      "tense": "present",
+      "inf": false
+    },
+    "desvanece": {
+      "lemma": "desvanecer",
+      "tense": "present",
+      "inf": false
+    },
+    "dizeis": {
+      "lemma": "dizer",
+      "tense": "present",
+      "inf": false
+    },
+    "substituindo": {
+      "lemma": "substituir",
+      "tense": "present",
+      "inf": false
+    },
+    "educais": {
+      "lemma": "educar",
+      "tense": "present",
+      "inf": false
+    },
+    "adotariam": {
+      "lemma": "adotar",
+      "tense": "past",
+      "inf": false
+    },
+    "cornearem-se": {
+      "lemma": "cornear",
+      "tense": "present",
+      "inf": false
+    },
+    "poderiam": {
+      "lemma": "poder",
+      "tense": "past",
+      "inf": false
+    },
+    "dissimulada": {
+      "lemma": "dissimular",
+      "tense": "past",
+      "inf": false
+    },
+    "desaparecam": {
+      "lemma": "desaparecer",
+      "tense": "present",
+      "inf": false
+    },
+    "tereis": {
+      "lemma": "ter",
+      "tense": "future",
+      "inf": false
+    },
+    "tiverem": {
+      "lemma": "ter",
+      "tense": "future",
+      "inf": false
+    },
+    "sobrevinda": {
+      "lemma": "sobrevir",
+      "tense": "present",
+      "inf": false
+    },
+    "mantiveram": {
+      "lemma": "manter",
+      "tense": "past",
+      "inf": false
+    },
+    "contradiz": {
+      "lemma": "contradizer",
+      "tense": "present",
+      "inf": false
+    },
+    "revestido": {
+      "lemma": "revestir",
+      "tense": "past",
+      "inf": false
+    },
+    "incultas": {
+      "lemma": "inculto",
+      "tense": "past",
+      "inf": false
+    },
+    "cultivadas": {
+      "lemma": "cultivar",
+      "tense": "past",
+      "inf": false
+    },
+    "praticado": {
+      "lemma": "praticar",
+      "tense": "past",
+      "inf": false
+    },
+    "odiada": {
+      "lemma": "odiar",
+      "tense": "past",
+      "inf": false
+    },
+    "fingisse": {
+      "lemma": "fingir",
+      "tense": "present",
+      "inf": false
+    },
+    "dirigisse": {
+      "lemma": "dirigir",
+      "tense": "past",
+      "inf": false
+    },
+    "aparentando": {
+      "lemma": "aparentar",
+      "tense": "present",
+      "inf": false
+    },
+    "arvoraram": {
+      "lemma": "arvorar",
+      "tense": "past",
+      "inf": false
+    },
+    "ornadas": {
+      "lemma": "ornar",
+      "tense": "past",
+      "inf": false
+    },
+    "produzido": {
+      "lemma": "produzir",
+      "tense": "past",
+      "inf": false
+    },
+    "criado": {
+      "lemma": "criar",
+      "tense": "past",
+      "inf": false
+    },
+    "predicou": {
+      "lemma": "predicar",
+      "tense": "past",
+      "inf": false
+    },
+    "arruinada": {
+      "lemma": "arruinar",
+      "tense": "past",
+      "inf": false
+    },
+    "estiolam": {
+      "lemma": "estiolar",
+      "tense": "present",
+      "inf": false
+    },
+    "reconstitui": {
+      "lemma": "reconstituir",
+      "tense": "present",
+      "inf": false
+    },
+    "compoem": {
+      "lemma": "compor",
+      "tense": "present",
+      "inf": false
+    },
+    "substituidos": {
+      "lemma": "substituir",
+      "tense": "past",
+      "inf": false
+    },
+    "aplicassem": {
+      "lemma": "aplicar",
+      "tense": "present",
+      "inf": false
+    },
+    "defendessem": {
+      "lemma": "defender",
+      "tense": "present",
+      "inf": false
+    },
+    "introduzida": {
+      "lemma": "introduzir",
+      "tense": "past",
+      "inf": false
+    },
+    "emascularam": {
+      "lemma": "emascular",
+      "tense": "past",
+      "inf": false
+    },
+    "defendido": {
+      "lemma": "defender",
+      "tense": "past",
+      "inf": false
+    },
+    "apregoava": {
+      "lemma": "apregoar",
+      "tense": "past",
+      "inf": false
+    },
+    "pressupunha": {
+      "lemma": "pressupor",
+      "tense": "past",
+      "inf": false
+    },
+    "renascendo": {
+      "lemma": "renascer",
+      "tense": "present",
+      "inf": false
+    },
+    "banhada": {
+      "lemma": "banhar",
+      "tense": "past",
+      "inf": false
+    },
+    "declarando": {
+      "lemma": "declarar",
+      "tense": "present",
+      "inf": false
+    },
+    "enfileiram": {
+      "lemma": "enfileirar",
+      "tense": "past",
+      "inf": false
+    },
+    "eliminando": {
+      "lemma": "eliminar",
+      "tense": "present",
+      "inf": false
+    },
+    "desembaracando": {
+      "lemma": "desembaracar",
+      "tense": "present",
+      "inf": false
+    },
+    "demonstrando": {
+      "lemma": "demonstrar",
+      "tense": "present",
+      "inf": false
+    },
+    "notai": {
+      "lemma": "notar",
+      "tense": "present",
+      "inf": false
+    },
+    "realizadas": {
+      "lemma": "realizar",
+      "tense": "past",
+      "inf": false
+    },
+    "servindo": {
+      "lemma": "servir",
+      "tense": "present",
+      "inf": false
+    },
+    "pronunciada": {
+      "lemma": "pronunciar",
+      "tense": "past",
+      "inf": false
+    },
+    "repelem": {
+      "lemma": "repelir",
+      "tense": "present",
+      "inf": false
+    },
+    "aferram": {
+      "lemma": "aferrar",
+      "tense": "present",
+      "inf": false
+    },
+    "opoem": {
+      "lemma": "opor",
+      "tense": "present",
+      "inf": false
+    },
+    "constituidos": {
+      "lemma": "constituir",
+      "tense": "past",
+      "inf": false
+    },
+    "reservando": {
+      "lemma": "reservar",
+      "tense": "present",
+      "inf": false
+    },
+    "compoe": {
+      "lemma": "compor",
+      "tense": "present",
+      "inf": false
+    },
+    "saibam": {
+      "lemma": "saber",
+      "tense": "present",
+      "inf": false
+    },
+    "travada": {
+      "lemma": "travar",
+      "tense": "past",
+      "inf": false
+    },
+    "alcancados": {
+      "lemma": "alcancar",
+      "tense": "past",
+      "inf": false
+    },
+    "editada": {
+      "lemma": "editar",
+      "tense": "past",
+      "inf": false
+    },
+    "mencionados": {
+      "lemma": "mencionar",
+      "tense": "past",
+      "inf": false
+    },
+    "explicitados": {
+      "lemma": "explicitar",
+      "tense": "past",
+      "inf": false
+    },
+    "renunciados": {
+      "lemma": "renunciar",
+      "tense": "past",
+      "inf": false
+    },
+    "roubado": {
+      "lemma": "roubar",
+      "tense": "past",
+      "inf": false
+    }
+  },
+  "incorporadas_ao_neo33": [
+    {
+      "pt": "feudal",
+      "forma_edicao_anterior": "luafe",
+      "neo": "taane-plietoklei-fuplo-len",
+      "oral": "taane-plietoklei-fuplo-len",
+      "base_pt": "feudo",
+      "derivacao": "adjetivo"
+    },
+    {
+      "pt": "feudalismo",
+      "forma_edicao_anterior": "luafesai",
+      "neo": "taane-plietoklei-fuplosai",
+      "oral": "taane-plietoklei-fuplosai",
+      "base_pt": "feudo",
+      "derivacao": "ideologia"
+    },
+    {
+      "pt": "prussiano",
+      "forma_edicao_anterior": "raitro",
+      "neo": "aoro-treeskasoa-rekli-taane-len",
+      "oral": "aoro-treeskasoa-rekli-taane-len",
+      "base_pt": "Prússia",
+      "derivacao": "gentílico"
+    },
+    {
+      "pt": "liberalismo",
+      "forma_edicao_anterior": "stinisai",
+      "neo": "pletasai",
+      "oral": "pletasai",
+      "base_pt": "liberdade",
+      "derivacao": "ideologia"
+    },
+    {
+      "pt": "igualitarismo",
+      "forma_edicao_anterior": "nimisai",
+      "neo": "nimisai",
+      "oral": "nimisai",
+      "base_pt": "igualdade",
+      "derivacao": "ideologia"
+    }
+  ],
+  "correcoes_editoriais": {
+    "meolaa": "meolai",
+    "kaironene": "kaironana",
+    "copula_com_caso": "separar a partícula a"
+  }
+}

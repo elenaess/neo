@@ -1,10 +1,10 @@
-# Neo 3.4 — Android / língua planejada
+# Neo 3.5 — Android / língua planejada
 
 Neo é uma língua planejada original, com tradutor Português ⇄ Neo,
 dicionário e reconhecimento de voz em português offline.
 
 A terceira edição reforma completamente a escrita e a fonética das raízes.
-O Neo 3.4 utiliza **12.037 raízes canônicas**. O Neo 3 introduziu 10.000
+O Neo 3.5 utiliza **12.037 raízes canônicas**. O Neo 3 introduziu 10.000
 raízes novas; as formas que agora são derivações semânticas não são mais
 contadas como raízes independentes. O dicionário também inclui derivações significativas; os
 modelos mecânicos legados ficam separados da pesquisa padrão e não são
@@ -21,6 +21,12 @@ As inspirações de estilo são proto-urálico, italiano e maori; não foram
 emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
+
+## Neo 3.5 — prosódia e ambiguidades
+
+- [Regras, auditoria e limitações](docs/NEO_3_5.md)
+- [Contagens antes e depois](extras/Neo_35_auditoria.json)
+- 27% menos raízes com vogais longas; 71% menos grupos de contrastes fracos.
 
 ## Neo 3.4 — fusão aglutinativa
 
