@@ -54,7 +54,7 @@ export default function DictionaryScreen(){
   },[query,domain,hasMore]);
 
   const header=<View>
-    <ScreenHeader title="Dicionário" subtitle={`${META.root_count.toLocaleString('pt-BR')} raízes · Neo 3.3`}/>
+    <ScreenHeader title="Dicionário" subtitle={`${META.root_count.toLocaleString('pt-BR')} raízes · Neo 3.4`}/>
     <View style={styles.search}>
       <MaterialCommunityIcons name="magnify" size={22} color={COLORS.muted}/>
       <TextInput

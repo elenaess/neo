@@ -16,7 +16,7 @@ export default function TranslatorScreen(){
 
   return <SafeAreaView edges={['top']} style={styles.safe}>
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.3, sem internet"/>
+      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.4, sem internet"/>
       <View style={styles.languageRow}>
         <Text style={styles.language}>{direction==='pt-neo'?'Português':'Neo'}</Text>
         <Pressable onPress={swap} style={({pressed})=>[styles.swap,pressed&&styles.pressed]}>

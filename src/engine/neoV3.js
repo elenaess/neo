@@ -5,15 +5,22 @@ const REVISION=require('../data/neo-v31-migration.json');
 const migration=REVISION.map;
 const NEO33=require('../data/neo-v33.json');
 const revised=BASE.entries.map(e=>({...e,neo:migration[e.neo]||e.neo,raiz:migration[e.raiz]||e.raiz}));
-const replacements=NEO33.replaced;
-const merged=[...revised.filter(e=>!Object.hasOwn(replacements,e.neo)),...NEO33.entries];
+const NEO34=require('../data/neo-v34.json');
+const newer=NEO34.replaced;
+const upgrade=w=>newer[w]||w;
+const replacements={...Object.fromEntries(Object.entries(NEO33.replaced).map(([k,v])=>[k,upgrade(v)])),...newer};
+// The creator explicitly reassigned Naasko from adherent to ideology.
+replacements.naasko='naasko';
+const merged=[...revised.filter(e=>!Object.hasOwn(replacements,e.neo)),...NEO33.entries.filter(e=>!Object.hasOwn(newer,e.neo)),...NEO34.entries];
 const updatedRoots=merged.filter(e=>e.derivacao==='base');
-const DATA={meta:{...REVISION.meta,version:'3.3',root_count:updatedRoots.length,reformed_roots:updatedRoots.filter(e=>e.origem==='reformulada').length,new_roots:updatedRoots.filter(e=>e.origem==='nova').length,active_entries:merged.filter(e=>!e.produtiva).length,total_entries:merged.length},entries:merged,legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,replacements[migration[v]||v]||migration[v]||v])),...Object.fromEntries(Object.entries(migration).map(([k,v])=>[k,replacements[v]||v])),...replacements}};
+const DATA={meta:{...REVISION.meta,version:'3.4',root_count:updatedRoots.length,reformed_roots:updatedRoots.filter(e=>e.origem==='reformulada').length,new_roots:updatedRoots.filter(e=>e.origem==='nova').length,active_entries:merged.filter(e=>!e.produtiva).length,total_entries:merged.length},entries:merged,legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,replacements[migration[v]||v]||migration[v]||v])),...Object.fromEntries(Object.entries(migration).map(([k,v])=>[k,replacements[v]||v])),...replacements}};
+// Former Neo 2 word for the adherent retains its original meaning.
+if(BASE.legacy.lose==='naasko')DATA.legacy.lose='naaskoner';
 const PT_VERBS=require('../data/pt-verb-forms.json');
 const {norm,createLexiconIndex,searchLexiconPage:searchPage}=require('./lexiconSearch');
 const {formatAnalysis}=require('./analysisFormatter');
 const phonology=require('./phonology');
-const {createSpeechIndex}=require('./speech');
+const {createSpeechIndex,candidates:oralCandidates}=require('./speech');
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
 const PT=new Map(), NEO=new Map(ALL_ENTRIES.map(e=>[e.neo,e]));
@@ -23,7 +30,7 @@ for(const e of LEXICON){
   if(e.lemma_pt&&!PT.has(norm(e.lemma_pt)))PT.set(norm(e.lemma_pt),e);
 }
 const PLACE_PT=new Map(LEXICON.filter(e=>e.isPlace).map(e=>[norm(e.pt),e]));
-for(const [alias,neo] of Object.entries(NEO33.aliases))PLACE_PT.set(alias,NEO.get(neo));
+for(const [alias,neo] of Object.entries(NEO33.aliases))PLACE_PT.set(alias,NEO.get(upgrade(neo)));
 const maxPlaceWords=Math.max(...[...PLACE_PT.keys()].map(x=>x.split(' ').length));
 const META=DATA.meta;
 const DOMAINS=[...new Set(LEXICON.map(e=>e.dominio))].sort();
@@ -62,9 +69,15 @@ for(const w of [...NEO.keys(),...Object.keys(PRO_BACK)]){
   if(!CASE_BACK.has(p))CASE_BACK.set(p,{base:w,case:'loc'});
 }
 for(const [old,neo] of Object.entries(replacements))if(old!==neo){
+  for(const oral of oralCandidates(old))if(!NEO.has(oral)&&!CASE_BACK.has(oral)&&!Object.hasOwn(DATA.legacy,oral))DATA.legacy[oral]=neo;
   for(const k of Object.keys(CASES)) {
     const historical=withCase(old,k);
     if(!NEO.has(historical)&&!CASE_BACK.has(historical))DATA.legacy[historical]=withCase(neo,k);
+    for(const oral of oralCandidates(historical))if(!NEO.has(oral)&&!CASE_BACK.has(oral)&&!Object.hasOwn(DATA.legacy,oral))DATA.legacy[oral]=withCase(neo,k);
+  }
+  if(NEO.get(neo)?.isPlace){
+    const historical=withCase(old,'loc',true), target=withCase(neo,'loc',true);
+    for(const alias of [historical,...oralCandidates(historical)])if(!NEO.has(alias)&&!CASE_BACK.has(alias))DATA.legacy[alias]=target;
   }
 }
 function fuse(w){const s=w+(vowel.test(w)?'ia':'a');return NEO.has(s)||CASE_BACK.has(s)?w+' a':s}
