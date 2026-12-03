@@ -19,7 +19,7 @@ for n,f in [('Serif','NotoSerif-Regular.ttf'),('SerifBold','NotoSerif-Bold.ttf')
 W,H=A4
 INK='#26333B';MUTED='#6B6B61';MARK='#B36B48';PAPER='#FCFAF5';PANEL='#F3EDE1';LINE='#D8CDBB';GOLD='#A97B4F';DARK='#233139';WHITE='#FFFCF4'
 C=canvas.Canvas(str(OUT),pagesize=A4,pageCompression=1)
-C.setTitle('Gênesis 1–3 · Neo 3 · Raeloe');C.setAuthor('Ariel / Projeto Neo');C.setSubject('Edição interlinear em escrita vertical original Raeloe')
+C.setTitle('Gênesis 1–3 · Neo 3.1 · Raeloe 2');C.setAuthor('Ariel / Projeto Neo');C.setSubject('Edição interlinear em escrita vertical original Raeloe')
 page=0; M=39; B=W-2*M
 TOK=re.compile(r'[MLCZ]|-?\d+(?:\.\d+)?')
 def color(h):return HexColor(h)
@@ -48,10 +48,17 @@ def shape(g,x,y,scale,ink=INK,stroke=3.65):
     for d in g.get('strokes',[]):C.drawPath(path(d),stroke=1,fill=0)
     for d in g.get('fills',[]):C.drawPath(path(d),stroke=0,fill=1)
     C.restoreState()
-def cell(c,x,y,scale,ink=INK,marks=MARK):
-    shape(G[c['kind']][c['key']],x,y,scale,ink)
+J=G['joining']
+def joins(c):return c is not None and c['kind'] in ('consonants','vowels')
+def cell(c,x,y,scale,ink=INK,marks=MARK,prev=False,nxt=False):
+    shape(G[c['kind']][c['key']],x,y,scale,ink,J['strokeWidth'])
+    if joins(c):
+        entry=J['medialIn'] if prev else J['initial']
+        h=he(c)
+        exit=f'M 43 92 L 43 {h}' if nxt else J['final'] if h==100 else f'M 43 92 L 43 {h-8} C 43 {h-4} 33 {h-1} 25 {h-1}'
+        shape({'strokes':[entry,exit]},x,y,scale,ink,J['strokeWidth'])
     for j,m in enumerate(c.get('marks',[])):
-        shape(G['marks'][m],x+73*scale,y-(14+j*25)*scale,scale,marks,3.2)
+        shape(G['marks'][m],x+J['markX']*scale,y-(J['markY']+j*J['markStep'])*scale,scale,marks,3.0)
 def he(c):return G[c['kind']][c['key']].get('height',max(100,len(c.get('marks',[]))*25+24))
 def encode(s):
     text=s.lower();out=[];i=0
@@ -92,7 +99,8 @@ def native(cells,x,y,width,maxh,scale=.17,pitch=106,ink=INK,mark=MARK,center=Fal
     assert actual<=width+1, (actual,width)
     if center:x+=(width-actual)/2
     for i,col in enumerate(cols):
-        for k,dy in col:cell(k,x+i*pitch*scale,y-dy*scale,scale,ink,mark)
+        for j,(k,dy) in enumerate(col):
+            cell(k,x+i*pitch*scale,y-dy*scale,scale,ink,mark,joins(col[j-1][0]) if j else False,joins(col[j+1][0]) if j+1<len(col) else False)
     return cols
 def wrapped(s,font,size,width):
     lines=[];a=''
@@ -110,7 +118,7 @@ def paragraph(s,x,y,w,font='Serif',size=10,lead=14,fill=INK):
 def caps(s,x,y,fill=MUTED,size=8.2):txt(s.upper(),x,y,'SansBold',size,fill)
 def footer(ch=None):
     rule(M,31,W-M,31)
-    txt('RAELOE   /   NEO 3.0',M,19,'SansBold',7.1,MUTED)
+    txt('RAELOE 2.0   /   NEO 3.1',M,19,'SansBold',7.1,MUTED)
     txt(f'{page:02d}',W-M,19,'SansBold',8.2,MUTED,'right')
 def begin(bg=PAPER):
     global page
@@ -129,7 +137,7 @@ def cover():
     x=W-154;yt=H-88
     native(encode('aenia rionase'),x,yt,126,850,.44,100,WHITE,'#E6BA84',True)
     rule(M,H-48,W-205,H-48,GOLD,1.4)
-    caps('EDIÇÃO EXPERIMENTAL • NEO 3',M,H-78,MARK,9)
+    caps('EDIÇÃO EXPERIMENTAL • NEO 3.1',M,H-78,MARK,9)
     txt('Gênesis',M,H-177,'SerifBold',51,INK)
     txt('1 · 2 · 3',M,H-233,'Serif',32,INK)
     paragraph('Raeloe — escrita vertical original para o Neo',M,H-283,W-220,'Serif',16,23,INK)
@@ -141,7 +149,7 @@ def cover():
     caps('GÊNESIS 1:1',M+16,277,MARK)
     native(encode('aeniala, aarelaka oira ea taane da eilara.'),M+14,260,W-248,780,.19,106,INK,MARK,True)
     txt('Ariel · Projeto Neo',M,56,'SansBold',10,INK)
-    txt('RAELOE  1.0',W-16,52,'SansBold',9,'#E6BA84','right')
+    txt('RAELOE  2.0',W-16,52,'SansBold',9,'#E6BA84','right')
     finish()
 def guide1():
     begin();section_title('Manual de leitura 01','A escrita Raeloe','Top-down: cada coluna é lida do alto para baixo; a coluna seguinte fica à direita.')
@@ -150,21 +158,20 @@ def guide1():
     for i,(key,g) in enumerate(G['consonants'].items()):
         row=i//6;col=i%6;x=M+col*cw;top=y-row*108
         rect(x+3,top-96,cw-6,92,PANEL,r=5)
-        shape(g,x+(cw-57)/2,top-8,.59)
+        cell({"kind":"consonants","key":key,"marks":[]},x+(cw-57)/2,top-8,.59)
         txt(key,x+cw/2,top-86,'SansBold',11,INK,'center')
     caps('Vogais autônomas e acentos laterais',M,H-407,MARK)
     cw=B/5
     for i,key in enumerate(G['vowels']):
         x=M+i*cw;top=H-429
         rect(x+3,top-116,cw-6,112,PANEL,r=5)
-        shape(G['vowels'][key],x+10,top-7,.49)
-        shape(G['consonants']['t'],x+51,top-10,.43,INK)
-        shape(G['marks'][key],x+51+73*.43,top-10-14*.43,.43,MARK,3.2)
+        cell({'kind':'vowels','key':key,'marks':[]},x+10,top-7,.49)
+        cell({'kind':'consonants','key':'t','marks':[key]},x+51,top-10,.43)
         txt(key,x+cw/2,top-78,'SansBold',12,INK,'center')
         txt('autônoma / em t'+key,x+cw/2,top-98,'Sans',7.7,MUTED,'center')
     y=H-578
     caps('Regra essencial',M,y,MARK); y-=18
-    y=paragraph('Uma consonante recebe as vogais seguintes na margem direita, em ordem de cima para baixo. Vogais sem uma consonante anterior no mesmo vocábulo usam a forma autônoma. A ausência de acento não implica nenhuma vogal.',M,y,B,'Sans',10,15)
+    y=paragraph('As letras de cada palavra se unem por uma haste contínua, com entrada e cauda distintas. Cada consoante recebe as vogais seguintes à direita, em ordem de cima para baixo. Vogais sem uma consonante anterior no mesmo vocábulo usam a forma autônoma. A ausência de acento não implica nenhuma vogal.',M,y,B,'Sans',10,15)
     y-=10
     y=paragraph('A vogal longa conserva dois sinais iguais; as demais sequências mantêm todos os sinais. O i pode representar a semivogal /j/, como em toio. As cores de acento nesta edição são opcionais e não mudam a leitura.',M,y,B,'Sans',10,15)
     footer();finish()
@@ -261,6 +268,24 @@ def verse(v,top):
     assert yy>=bottom-3,(v['chapter'],v['verse'],yy,bottom)
     rule(M,bottom+3,W-M,bottom+3,LINE,.45)
     return bottom-7
+def guide3():
+    begin();section_title('Manual de leitura 03','A palavra como unidade','Raeloe 2.0 · junções contínuas e pronúncia revisada no Neo 3.1.')
+    words=[('taane','terra','TAA·ne','/ˈtaː.ne/'),('aarela','deus','aa·RE·la','/aː.ˈɾe.la/'),('hora','voz','HO·ra','/ˈho.ɾa/'),('hilere','mesa','hi·LE·re','/hi.ˈle.ɾe/'),('hooma','caixa','HOO·ma','/ˈhoː.ma/'),('raeloe','escrita','ra·e·LO·e','/ɾa.e.ˈlo.e/')]
+    cw=B/6
+    for i,(w,pt,guide,ipa) in enumerate(words):
+        x=M+i*cw; top=H-160
+        rect(x+2,top-274,cw-4,270,PANEL,r=6)
+        native(encode(w),x+4,top-14,cw-8,500,.37,106,INK,MARK,True)
+        txt(w,x+cw/2,top-207,'SerifBold',13,INK,'center')
+        txt(pt,x+cw/2,top-224,'Sans',8.5,MUTED,'center')
+        txt(guide,x+cw/2,top-242,'SansBold',7.7,INK,'center')
+    y=H-463
+    for h,b in [('Junções','O eixo de ligação tem uma única coordenada. A primeira letra tem entrada curva; as intermediárias compartilham a haste; a última termina em cauda. O espaço e a pontuação interrompem a ligação.'),
+        ('Leitura','Maiúsculas na guia indicam a sílaba tônica, não uma diferença na escrita. h é sopro suave; r é o toque breve da língua, como em cara. g é sempre oclusivo; s é sempre surdo.'),
+        ('Vogais','aa, ee, ii e oo são vogais longas. i entre vogais pode ser semivogal (toio: TO·io, /ˈto.jo/); ai, ei, oi, ui finais podem formar ditongos. Os demais encontros conservam a separação.'),
+        ('Revisão lexical','As 283 raízes alteradas mantêm o significado e a família morfológica. A antiga grafia continua reconhecida pelo dicionário; a transcrição utiliza a forma nova.')]:
+        caps(h,M,y,MARK);y-=17;y=paragraph(b,M,y,B,'Sans',10,15);y-=14
+    footer();finish()
 def text_pages():
     for ch in (1,2,3):
         y=chapter_header(ch)
@@ -273,12 +298,12 @@ def text_pages():
             y=verse(v,y)
         footer(ch);finish()
 def colophon():
-    begin();section_title('Notas editoriais','Sobre esta edição','Tradução experimental em Neo 3, integral em 80 versículos, com glosa morfológica.')
+    begin();section_title('Notas editoriais','Sobre esta edição','Tradução experimental em Neo 3.1, integral em 80 versículos, com glosa morfológica.')
     y=H-151
     for head,body in [
         ('Texto de referência','Gênesis 1–3, World English Bible Classic, em domínio público. Reexpressão portuguesa própria; não é uma edição oficial da WEB. Texto consultado em https://ebible.org/eng-web/GEN01.htm, GEN02.htm e GEN03.htm.'),
-        ('Raeloe','Escrita original concebida para o Neo: 12 consonantes, 5 vogais autônomas, 5 marcas vocálicas, 10 algarismos e pontuação. A disposição vertical e a separação vocálica são escolhas estruturais; não foram copiadas formas de alfabetos existentes.'),
-        ('Tradução e glosa','A ordem das unidades foi composta em Neo, com base no léxico Neo 3 e nos marcadores de caso, tempo e plural. O futuro tem leitura diretiva nos comandos divinos. Por ser uma língua em construção, a tradução permanece revisável; a glosa não equivale a uma gramática hebraica.'),
+        ('Raeloe','Escrita original concebida para o Neo: 12 consonantes, 5 vogais autônomas, 5 marcas vocálicas, 10 algarismos e pontuação. A escrita cursiva usa junções padronizadas e formas contextuais; não foram copiadas formas de alfabetos existentes.'),
+        ('Tradução e glosa','A ordem das unidades foi composta em Neo, com base no léxico Neo 3.1 e nos marcadores de caso, tempo e plural. O futuro tem leitura diretiva nos comandos divinos. Por ser uma língua em construção, a tradução permanece revisável; a glosa não equivale a uma gramática hebraica.'),
         ('Termos assinalados com *','São propostas lexicais específicas desta edição, ainda separadas do dicionário canônico. Os nomes próprios foram adaptados à ortografia do Neo. O asterisco aparece apenas na camada de glosa.')]:
         caps(head,M,y,MARK,9);y-=18;y=paragraph(body,M,y,B,'Sans',10,15);y-=17
     caps('Suplemento lexical',M,y,MARK,9);y-=19
@@ -289,5 +314,5 @@ def colophon():
     y-=math.ceil(len(supp)/2)*20+10
     paragraph('Arquivos editáveis, glifos vetoriais, tabela de transliteração e testes: github.com/elenaess/neo, branch neo-v3.',M,y,B,'Sans',9.3,13,MUTED)
     footer();finish()
-cover();guide1();guide2();text_pages();colophon();C.save()
+cover();guide1();guide2();guide3();text_pages();colophon();C.save()
 print('PDF:',OUT,'pages:',page,'bytes:',OUT.stat().st_size)

@@ -1,4 +1,4 @@
-# Neo 3 — Android / língua planejada
+# Neo 3.1 — Android / língua planejada
 
 Neo é uma língua planejada original, com tradutor Português ⇄ Neo,
 dicionário e reconhecimento de voz em português offline.
@@ -12,7 +12,7 @@ contabilizados como raízes novas.
 ## Explore a reforma
 
 - [Gramática, fonética e ortografia do Neo 3](docs/NEO_V3.md)
-- [Catálogo completo das raízes, com IPA (TSV)](extras/Neo_Raizes_v3.tsv)
+- [Catálogo completo das raízes, com IPA e guia silábica (TSV)](extras/Neo_Raizes_v3.tsv)
 - [Contagens exatas do léxico](src/data/neo-v3-meta.json)
 - [Fontes de seleção de conceitos e atribuição](docs/NEO_V3_SOURCES.md)
 
@@ -21,13 +21,18 @@ emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
 
-## Raeloe — escrita vertical do Neo
+## Neo 3.1 — revisão da pronúncia
+
+- [Regras de pronúncia e migração](docs/NEO_3_1.md)
+- [Tabela das 283 raízes revisadas](extras/Neo_3_1_Migracao.tsv)
+
+## Raeloe 2.0 — escrita vertical do Neo
 
 - [Especificação, regras e amostra da escrita](docs/RAELOE.md)
 - [Conversor offline Neo → Raeloe (HTML)](extras/Raeloe_Conversor.html)
 - [Gênesis 1–3: edição interlinear, 80 versículos](texts/genesis-interlinear.json)
 
-A primeira versão da escrita nativa contém sinais consonantais, vogais
+A segunda versão, Raeloe 2.0, conecta todas as letras de cada palavra. Contém sinais consonantais, vogais
 autônomas e acentos vocálicos, dez algarismos e pontuação própria, com
 leitura de cima para baixo e colunas da esquerda para a direita.
 

@@ -34,10 +34,26 @@ function syllabify(word){
   cuts.push(p.length);
   return cuts.slice(0,-1).map((v,i)=>p.slice(v,cuts[i+1]));
 }
-function pronounce(word){
-  if(!/^[a-z]+(?:-[a-z]+)*$/i.test(String(word)))return '';
-  const syll=syllabify(word);
-  const strong=Math.max(0,syll.length-2);
-  return '/'+syll.map((s,i)=>(i===strong?'ˈ':'')+s.filter(x=>!x.boundary).map(x=>x.value).join('')).join('.')+'/';
+// Hyphen separates lexical components; each retains its own stress.
+function components(word){
+  if(!/^[ptkdgfshmnlraeiou]+(?:-[ptkdgfshmnlraeiou]+)*$/i.test(String(word)))return [];
+  return word.toLowerCase().split('-').map(w=>syllabify(w));
 }
-module.exports={pronounce,syllabify,phonemes};
+function pronounce(word){
+  const c=components(word);if(!c.length)return '';
+  return '/'+c.map(syll=>{
+    const strong=Math.max(0,syll.length-2);
+    return syll.map((s,i)=>(i===strong?'ˈ':'')+s.map(x=>x.value).join('')).join('.');
+  }).join(' ' )+'/';
+}
+function pronunciationGuide(word){
+  const c=components(word);if(!c.length)return '';
+  return c.map(syll=>{
+    const strong=Math.max(0,syll.length-2);
+    return syll.map((s,i)=>{
+      const spelling=s.map(x=>x.spelling).join('');
+      return i===strong?spelling.toUpperCase():spelling;
+    }).join('·');
+  }).join(' – ');
+}
+module.exports={pronounce,pronunciationGuide,syllabify,phonemes};

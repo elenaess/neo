@@ -33,3 +33,34 @@ test('Gênesis 1–3: all 80 verses, complete gloss units and reversible transcr
  assert.deepEqual([1,2,3].map(ch=>v.filter(e=>e.chapter===ch).length),[31,25,24]);
  for(const e of v){assert.ok(e.pt&&e.units.length&&e.cells.length);assert.equal(r.decode(e.cells),e.neo);assert.ok(e.units.every(u=>u.neo&&u.gloss))}
 });
+test('Raeloe 2.0 connects letters at exact common ports, breaks at separators',()=>{
+ const g=r.GLYPHS;
+ assert.equal(g.version,'2.0');
+ for(const group of [g.consonants,g.vowels])for(const glyph of Object.values(group)){
+   assert.match(glyph.strokes[0],/^M 43 8 /);
+   assert.match(glyph.strokes[0],/43 92$/);
+ }
+ const svg=r.renderSVG('aane');
+ assert.equal((svg.match(/M 43 0 L 43 8/g)||[]).length,2);
+ assert.equal((svg.match(/M 43 92 L 43 100/g)||[]).length,2);
+ assert.equal((r.renderSVG('a a').match(/M 22 1 C 29 2 40 1 43 8/g)||[]).length,2);
+});
+test('Neo 3.1 migration preserves all 450 meanings and aliases, with explicit syllabic guide',()=>{
+ const base=require('../src/data/neo-v3.json');
+ const revision=require('../src/data/neo-v31-migration.json');
+ const current=new Map(n.ALL_ENTRIES.map(e=>[e.neo,e]));
+ assert.equal(n.META.version,'3.1');
+ assert.equal(Object.keys(revision.map).length,450);
+ for(const [old,newWord] of Object.entries(revision.map)){
+   assert.equal(n.migrateLegacyWord(old),newWord);
+   assert.equal(current.get(newWord).pt,base.entries.find(e=>e.neo===old).pt);
+ }
+ assert.equal(n.pronunciationGuide('hilere'),'hi·LE·re');
+ assert.equal(n.pronunciationGuide('toio'),'TO·io');
+ assert.equal(n.pronounce('hora'),'/ˈho.ɾa/');
+ assert.equal(n.pronounce('taane-toio'),'/ˈtaː.ne ˈto.jo/');
+ assert.equal(n.pronounce('varaka'),'');
+ for(const e of n.ALL_ENTRIES){
+   assert.equal(n.pronunciationGuide(e.neo).replaceAll('·','').replaceAll(' – ','-').toLowerCase(),e.neo);
+ }
+});

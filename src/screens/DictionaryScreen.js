@@ -5,7 +5,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import ScreenHeader from '../components/ScreenHeader';
 import SurfaceCard from '../components/SurfaceCard';
 import {COLORS,RADIUS} from '../theme';
-import {searchLexiconPage,DOMAINS,META,pronounce} from '../engine/neoEngine';
+import {searchLexiconPage,DOMAINS,META,pronounce,pronunciationGuide} from '../engine/neoEngine';
 
 const PAGE_SIZE=40;
 const featured=['Todos','Natureza/Animais','Natureza/Plantas','Ciência/Química','Ciência/Biologia','Ciência/Física','Léxico/Verbos','Léxico/Substantivos','Saudações/Conversa','Internet/Tecnologia','Acadêmico/Geral','Acadêmico/Psicologia','Acadêmico/Filosofia','Sexo/Relacionamentos','Gramática/Numerais','Lugares/Geografia','Sociedade/Cultura'];
@@ -53,7 +53,7 @@ export default function DictionaryScreen(){
   },[query,domain,hasMore]);
 
   const header=<View>
-    <ScreenHeader title="Dicionário" subtitle={`${META.root_count.toLocaleString('pt-BR')} raízes · Neo 3`}/>
+    <ScreenHeader title="Dicionário" subtitle={`${META.root_count.toLocaleString('pt-BR')} raízes · Neo 3.1`}/>
     <View style={styles.search}>
       <MaterialCommunityIcons name="magnify" size={22} color={COLORS.muted}/>
       <TextInput
@@ -98,7 +98,7 @@ export default function DictionaryScreen(){
           <View style={styles.badge}><Text style={styles.badgeText}>{item.classe}</Text></View>
         </View>
         <Text style={styles.pt}>{item.pt}</Text>
-        <Text style={styles.ipa}>{pronounce(item.neo)}</Text>
+        <Text style={styles.ipa}>{pronunciationGuide(item.neo)}  ·  {pronounce(item.neo)}</Text>
         <Text style={styles.meta}>{item.dominio} · {item.registro||'neutro'} · raiz {item.raiz}</Text>
       </View>}
       ListEmptyComponent={<SurfaceCard style={styles.empty}>

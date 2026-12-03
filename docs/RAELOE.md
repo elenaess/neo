@@ -1,13 +1,12 @@
-# Raeloe 1.0 — escrita vertical do Neo 3
+# Raeloe 2.0 — escrita cursiva vertical do Neo 3.1
 
-**Raeloe** é o nome escolhido para a escrita nativa do Neo. A gramática,
-o léxico e a romanização do Neo 3 permanecem válidos. Raeloe é uma escrita
+**Raeloe** é o nome escolhido para a escrita nativa do Neo. A gramática permanece válida; a romanização segue a [revisão Neo 3.1](NEO_3_1.md). Raeloe é uma escrita
 consonantal vocalizada com sinais vocálicos obrigatórios na ortografia
 completa, além de cinco letras vocálicas independentes. Não é um alfabeto
 hebraico nem uma adaptação de qualquer alfabeto fictício preexistente.
 
 O desenho usa curvas de pena, ramificações assimétricas, ganchos e terminais
-pontiagudos. O princípio consonantal e a direção de leitura são inspirações
+caligráficos. O princípio consonantal e a direção de leitura são inspirações
 estruturais; todos os contornos de glifos foram desenhados especificamente
 para este projeto. A geometria é independente da cor.
 
@@ -28,6 +27,29 @@ para este projeto. A geometria é independente da cor.
 
 ![Gênesis 1:1 em Raeloe](../extras/Raeloe_Genesis_1_1.svg)
 
+## Junção cursiva e formas contextuais
+
+A versão 2.0 substitui os contornos isolados de 1.0 por uma nova família
+de glifos que compartilham o eixo de conexão x=43 em uma grade de 100
+unidades. O corpo de cada letra começa em y=8 e termina em y=92.
+Os traços têm largura 4,8; as marcas vocálicas têm largura 3,0 e
+ancoragem fixa à direita (x=73), com espaçamento de 25 unidades.
+
+| Forma | Entrada | Saída |
+|---|---|---|
+| Isolada | Curva inicial | Cauda final |
+| Inicial | Curva inicial | Junção até a próxima letra |
+| Medial | Junção desde a anterior | Junção até a próxima |
+| Final | Junção desde a anterior | Cauda final |
+
+Não há espaço entre as letras conectadas: as coordenadas coincidem
+exatamente. As vogais independentes também são cursivas; os acentos
+permanecem separados da haste. Cada palavra é uma unidade: separadores,
+pontuação, algarismos e quebras de coluna interrompem a junção. A
+forma de um caractere não altera sua identidade lógica. O repertório
+não foi registrado no Unicode; os critérios são de projeto tipográfico,
+não uma declaração de padronização oficial.
+
 ## Inventário
 
 | Classe | Grafemas da romanização | Quantidade |
@@ -39,7 +61,7 @@ para este projeto. A geometria é independente da cor.
 | Pontuação e separador | 13 sinais de pontuação + separador de palavras | 14 |
 | **Total de desenhos** | | **46** |
 
-Os acentos têm formas diferentes: a é um gancho; e é uma ponta angular;
+Os acentos têm formas diferentes: a é uma cunha horizontal; e é uma ponta angular;
 i é um losango cheio; o é um losango vazado; u é um arco duplo. Consulte o atlas visual
 nas primeiras páginas da edição de Gênesis para as formas exatas.
 
@@ -133,5 +155,5 @@ python tools/render_genesis_pdf.py output/pdf/Genesis_Neo_Raeloe.pdf
 npm test
 ```
 
-A edição inclui uma capa, dois guias de leitura, os três capítulos
+A edição inclui uma capa, três guias de leitura, os três capítulos
 completos (31 + 25 + 24 versículos), notas editoriais e um glossário.

@@ -1,10 +1,13 @@
 /* Neo 3: canonical phonology, roots, and reversible case morphology.
    Portuguese inflection is an input/output aid, never a source of Neo spelling. */
-const DATA=require('../data/neo-v3.json');
+const BASE=require('../data/neo-v3.json');
+const REVISION=require('../data/neo-v31-migration.json');
+const migration=REVISION.map;
+const DATA={meta:REVISION.meta,entries:BASE.entries.map(e=>({...e,neo:migration[e.neo]||e.neo,raiz:migration[e.raiz]||e.raiz})),legacy:{...Object.fromEntries(Object.entries(BASE.legacy).map(([k,v])=>[k,migration[v]||v])),...migration}};
 const PT_VERBS=require('../data/pt-verb-forms.json');
 const {norm,createLexiconIndex,searchLexiconPage:searchPage}=require('./lexiconSearch');
 const {formatAnalysis}=require('./analysisFormatter');
-const {pronounce}=require('./phonology');
+const {pronounce,pronunciationGuide}=require('./phonology');
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
 const PT=new Map(), NEO=new Map(ALL_ENTRIES.map(e=>[e.neo,e]));
@@ -342,4 +345,4 @@ function searchLexiconPage(query,options={}){
 }
 function searchLexicon(query,options={}){return searchLexiconPage(query,{...options,offset:0,limit:100}).items}
 function migrateLegacyWord(word){return DATA.legacy[String(word).toLowerCase()]||null}
-module.exports={LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce};
+module.exports={LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide};

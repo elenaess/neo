@@ -1,5 +1,5 @@
 {
-  "version": "3.0",
+  "version": "3.1",
   "root_count": 12111,
   "reformed_roots": 2111,
   "new_roots": 10000,
@@ -66,5 +66,11 @@
     "sociedade",
     "tecnologia",
     "transporte"
-  ]
+  ],
+  "phonology_revision": {
+    "roots_changed": 283,
+    "entries_changed": 450,
+    "initial_r_to_h": 283,
+    "final_r_opened": 60
+  }
 }
