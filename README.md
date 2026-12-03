@@ -21,6 +21,16 @@ emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
 
+## Raeloe — escrita vertical do Neo
+
+- [Especificação, regras e amostra da escrita](docs/RAELOE.md)
+- [Conversor offline Neo → Raeloe (HTML)](extras/Raeloe_Conversor.html)
+- [Gênesis 1–3: edição interlinear, 80 versículos](texts/genesis-interlinear.json)
+
+A primeira versão da escrita nativa contém sinais consonantais, vogais
+autônomas e acentos vocálicos, dez algarismos e pontuação própria, com
+leitura de cima para baixo e colunas da esquerda para a direita.
+
 ## Aplicativo
 
 - Tradutor bidirecional local, com análise dos morfemas.

@@ -1,0 +1,26 @@
+{
+  "names": {
+    "Iahoe":{"neo":"iahoe","pt":"Senhor (nome divino)"},
+    "Eden":{"neo":"eden","pt":"Éden"},
+    "Pison":{"neo":"pison","pt":"Pisom"},
+    "Hafila":{"neo":"hafila","pt":"Havilá"},
+    "Gion":{"neo":"gion","pt":"Giom"},
+    "Kus":{"neo":"kus","pt":"Cuxe"},
+    "Hidekel":{"neo":"hidekel","pt":"Hidequel / Tigre"},
+    "Asiria":{"neo":"asiria","pt":"Assíria"},
+    "Efrates":{"neo":"efrates","pt":"Eufrates"},
+    "Adaon":{"neo":"adaon","pt":"Adão"},
+    "Eoa":{"neo":"eoa","pt":"Eva"}
+  },
+  "proposals": {
+    "narina":{"neo":"henoara","pt":"narina"},
+    "costela":{"neo":"riasten","pt":"costela"},
+    "oniks":{"neo":"moareken","pt":"ônix"},
+    "maldito":{"neo":"sorelan","pt":"maldito"},
+    "cardo":{"neo":"elsenta","pt":"cardo"},
+    "querubim":{"neo":"keraino","pt":"querubim"},
+    "realmente":{"neo":"raene","pt":"realmente"},
+    "astucia":{"neo":"kaerlen","pt":"astúcia"},
+    "mais":{"neo":"eiri","pt":"mais"}
+  }
+}
