@@ -15,14 +15,14 @@ test('deterministic candidate generation does not permit flagged spellings',()=>
 });
 test('historical and current aliases do not collide in the full inventory',()=>{
  const a=neo.strictAudit(), inv=neo.auditInventory(), d=neo.FLUENT_DATA;
- const registry=strict.ownership({known:inv.known,legacy:inv.legacy,oral:inv.oral,compact:inv.compact,forms:d.forms,history:d.history||[]});
+ const registry=strict.ownership({known:inv.known,legacy:inv.legacy,oral:inv.oral,compact:neo.compactAudit().filter(x=>x.alias).map(x=>[x.source,x.alias]),forms:d.forms,history:d.history||[]});
  const seen=new Set();
  for(const [source,form] of a.forms){
   assert.deepEqual(strict.issues(form),[],form);
   assert.ok(!seen.has(form),form);seen.add(form);
   // A compact alias is conservatively reserved in the audit inventory;
   // same-owner reuse is otherwise safe.
-  assert.ok(registry.available(form,source)||inv.compact.includes(form),form);
+  assert.ok(registry.available(form,source),form);
   registry.reserve(form,source);
   assert.equal(neo.strictCanonical(form),source);
   assert.equal(neo.translateNeoToPt(form).text,neo.translateNeoToPt(source).text,form);
