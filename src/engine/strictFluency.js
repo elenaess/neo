@@ -73,7 +73,7 @@ function candidates(w){
 // Only use after all minimal repairs collide; never overwrite an occupied form.
 function alternatives(word){
  const out=new Set();
- for(const w of candidates(word).slice(0,24)){
+ for(const w of (issues(word).length?candidates(word):[word]).slice(0,24)){
   for(let i=0;i<w.length;i++){
    const old=w[i], alphabet=V.includes(old)?V:C;
    for(const c of alphabet){
@@ -121,7 +121,7 @@ function build({known,legacy,oral,compact,forms,history,roots,spoken,numerals=ne
  for(const source of all){
   const current=baseForm(source);
   const number=numerals.has(source)&&source.includes('-');
-  if(!number&&!issues(current).length)continue;
+  if(!number&&!issues(current).length&&registry.available(current,source))continue;
   if(protectedRoot.test(source)){exceptions.add(source);continue;}
   const available=w=>!issues(w).length&&registry.available(w,source);
   let winner;
@@ -129,7 +129,7 @@ function build({known,legacy,oral,compact,forms,history,roots,spoken,numerals=ne
    const parts=source.split('-').map(chosen);
    if(parts.every(Boolean)){
     const composed=parts.join('-');
-    if(composed===current&&!issues(composed).length)continue;
+    if(composed===current&&available(composed))continue;
     if(available(composed))winner=composed;
    }
   }else if(legal.test(current))winner=candidates(current).find(available)||alternatives(current).find(available);
