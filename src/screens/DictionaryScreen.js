@@ -5,7 +5,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import ScreenHeader from '../components/ScreenHeader';
 import SurfaceCard from '../components/SurfaceCard';
 import {COLORS,RADIUS} from '../theme';
-import {searchLexiconPage,DOMAINS,META,pronounce,pronunciationGuide,spokenForm,accessiblePronunciation,strictForm,pronounceCanonical} from '../engine/neoEngine';
+import {searchLexiconPage,DOMAINS,META,pronounce,pronunciationGuide,spokenForm,accessiblePronunciation,strictForm,strictPronunciation} from '../engine/neoEngine';
 
 const PAGE_SIZE=40;
 const lexicalDisplay=(item,word=item.neo)=>item.isPlace?word.charAt(0).toUpperCase()+word.slice(1):word;
@@ -100,7 +100,7 @@ export default function DictionaryScreen(){
         </View>
         <Text style={styles.pt}>{item.pt}</Text>
         {strictForm(item.neo)!==item.neo?<Text style={styles.ipa}>Forma histórica: {lexicalDisplay(item)}</Text>:null}
-        <Text style={styles.ipa}>{strictForm(item.neo)?pronounceCanonical(strictForm(item.neo)):''}</Text>
+        <Text style={styles.ipa}>{strictPronunciation(item.neo)}</Text>
         
         {item.glosa?<Text style={styles.meta}>Formação: {item.glosa}</Text>:null}
         <Text style={styles.meta}>{item.dominio} · {item.registro||'neutro'} · raiz {item.raiz}</Text>
