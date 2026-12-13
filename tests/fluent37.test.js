@@ -1,7 +1,7 @@
 const test=require('node:test');
 const assert=require('node:assert/strict');
 const neo=require('../src/engine/neoV3');
-const data=require('../src/data/neo-v37-fluent.json');
+const data=neo.FLUENT_DATA;
 const {signatures}=require('../src/engine/compactSpeech');
 test('fluent dream root is easy and reversible',()=>{
  assert.equal(neo.translatePtToNeo('sonho',{register:'fluent'}).spokenText,'maipo');
@@ -22,4 +22,11 @@ test('all fluent forms are distinct from known and weak signatures, and round-tr
   assert.equal(neo.translateNeoToPt(w).text,neo.translateNeoToPt(old).text,w);
  }
  assert.equal(seen.size,data.stats.surfaceAliases);
+});
+
+test('aesthetic revision keeps onai and historical forms reversible',()=>{
+ assert.equal(neo.fluentForm('onaona'),'onai');
+ for(const w of ['onan','onana','onai'])assert.equal(neo.translateNeoToPt(w).text,neo.translateNeoToPt('onaona').text);
+ assert.equal(data.stats.aestheticRevision.changed,28526);
+ assert.equal(data.forms.length,104697);
 });
