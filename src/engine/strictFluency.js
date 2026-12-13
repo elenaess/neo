@@ -96,21 +96,47 @@ function compoundCandidates(word){
  }
  return beam.filter(w=>!issues(w).length);
 }
-function build({known,legacy,oral,compact,forms,history,roots,spoken}){
- const occupied=new Set([...known,...Object.keys(legacy),...oral.map(x=>x[1]),...compact,...forms.map(x=>x[1]),...history.map(x=>x[0])]);
- const weak=new Set();for(const w of occupied)for(const sig of signatures(w))weak.add(sig);
- const previous=new Map(forms), forward=new Map(), reverse=new Map(), blocked=new Map(), exceptions=new Set();
- const all=[...new Set([...roots,...known])].sort((a,b)=>Number(!roots.has(a))-Number(!roots.has(b))||a.length-b.length||(a<b?-1:a>b?1:0));
+// A weak signature may be reused only by its original semantic owner.
+// Old vowel length must not reserve a shorter spelling against itself.
+function ownership({known,legacy,oral,compact,forms,history}){
+ const occupied=new Map(),weak=new Map();
+ const add=(map,key,owner)=>{if(!map.has(key))map.set(key,new Set());map.get(key).add(owner);};
+ const reserve=(w,owner)=>{add(occupied,w,owner);for(const sig of signatures(w))add(weak,sig,owner);};
+ for(const w of known)reserve(w,w);
+ for(const [w,owner] of Object.entries(legacy))reserve(w,owner);
+ for(const [owner,w] of oral)reserve(w,owner);
+ for(const item of compact){const [owner,w]=Array.isArray(item)?item:['compact:'+item,item];reserve(w,owner);}
+ for(const [owner,w] of forms)reserve(w,owner);
+ for(const [w,owner] of history)reserve(w,owner);
+ const only=(map,key,owner)=>!map.has(key)||(map.get(key).size===1&&map.get(key).has(owner));
+ return {reserve,available:(w,owner)=>only(occupied,w,owner)&&signatures(w).length>0&&signatures(w).every(k=>only(weak,k,owner))};
+}
+function build({known,legacy,oral,compact,forms,history,roots,spoken,numerals=new Set()}){
+ const registry=ownership({known,legacy,oral,compact,forms,history});
+ const previous=new Map(forms),forward=new Map(),reverse=new Map(),blocked=new Map(),exceptions=new Set();
+ const baseForm=w=>previous.get(w)||spoken(w);
+ const chosen=w=>blocked.has(w)?null:forward.get(w)||baseForm(w);
+ const order=w=>numerals.has(w)&&w.includes('-')?2:roots.has(w)?0:1;
+ const all=[...new Set([...roots,...known])].sort((a,b)=>order(a)-order(b)||a.length-b.length||(a<b?-1:a>b?1:0));
  for(const source of all){
-  const current=previous.get(source)||spoken(source);
-  if(!issues(current).length)continue;
+  const current=baseForm(source);
+  const number=numerals.has(source)&&source.includes('-');
+  if(!number&&!issues(current).length)continue;
   if(protectedRoot.test(source)){exceptions.add(source);continue;}
-  const available=w=>!occupied.has(w)&&signatures(w).length&&signatures(w).every(k=>!weak.has(k));
-  const winner=legal.test(current)?(candidates(current).find(available)||alternatives(current).find(available)):compoundCandidates(current).find(available);
-  if(!winner){blocked.set(source,{current,issues:issues(current)});continue;}
-  forward.set(source,winner);reverse.set(winner,source);occupied.add(winner);
-  for(const sig of signatures(winner))weak.add(sig);
+  const available=w=>!issues(w).length&&registry.available(w,source);
+  let winner;
+  if(number){
+   const parts=source.split('-').map(chosen);
+   if(parts.every(Boolean)){
+    const composed=parts.join('-');
+    if(composed===current&&!issues(composed).length)continue;
+    if(available(composed))winner=composed;
+   }
+  }else if(legal.test(current))winner=candidates(current).find(available)||alternatives(current).find(available);
+  else winner=compoundCandidates(current).find(available);
+  if(!winner){blocked.set(source,{current,issues:issues(current),reason:number?'composição numérica não reversível':'sem candidato não ambíguo'});continue;}
+  forward.set(source,winner);reverse.set(winner,source);registry.reserve(winner,source);
  }
  return {forward,reverse,blocked,exceptions};
 }
-module.exports={issues,candidates,alternatives,compoundCandidates,build};
+module.exports={issues,candidates,alternatives,compoundCandidates,ownership,build};
