@@ -27,7 +27,7 @@ const {formatAnalysis}=require('./analysisFormatter');
 const phonology=require('./phonology');
 const {createSpeechIndex,candidates:oralCandidates}=require('./speech');
 const compactSpeech=require('./compactSpeech');
-const FLUENT=require('../data/neo-v37-fluent.json');
+const FLUENT=require('./fluentData')(DATA.entries);
 const fluentForward=new Map(FLUENT.forms),fluentReverse=new Map([...(FLUENT.history||[]),...FLUENT.forms.map(([a,b])=>[b,a])]);
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
@@ -488,4 +488,4 @@ module.exports={compactAudit,expandCompactWord,analyzeNeoWord,LEXICON,ALL_ENTRIE
 // Read-only inventory snapshot for offline phonological audits; never modifies the translator.
 module.exports.auditInventory=()=>({known:[...speechKnown],legacy:{...DATA.legacy},oral:[...speech.forward],compact:getCompactIndex().report.filter(x=>x.alias).map(x=>x.alias)});
 
-module.exports.fluentForm=fluentForm;module.exports.fluentText=fluentText;module.exports.fluentPronunciation=fluentPronunciation;module.exports.FLUENT_META=FLUENT.stats;
+module.exports.fluentForm=fluentForm;module.exports.fluentText=fluentText;module.exports.fluentPronunciation=fluentPronunciation;module.exports.FLUENT_META=FLUENT.stats;module.exports.FLUENT_DATA=FLUENT;
