@@ -152,7 +152,7 @@ function strictForm(word){
 }
 function strictCanonical(word){
  const low=String(word).toLowerCase();
- return getStrictIndex().reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||low;
+ return getStrictIndex().reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||(!NEO.has(low)&&!CASE_BACK.has(low)&&DATA.legacy[low])||word;
 }
 function strictAudit(){
  const i=getStrictIndex();return {changed:i.forward.size,blocked:i.blocked.size,exceptions:[...i.exceptions],unresolved:[...i.blocked],forms:[...i.forward]};
@@ -487,7 +487,7 @@ function neoSequence(words){
 }
 function analyzeNeoWord(word){
   const low=String(word).toLowerCase();
-  const w=strictIndex?.reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||low;
+  const w=getStrictIndex().reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||low;
   const marker={a:['presente / ser','tempo'],da:['passado','tempo'],ao:['futuro','tempo'],li:['plural','plural'],[MARKERS.negative]:['não','negação']};
   if(marker[w])return {base:w,pt:marker[w][0],classe:marker[w][1],known:true};
   if(NUM_REVERSE.has(w)||/^\d+$/.test(w))return {base:w,pt:String(NUM_REVERSE.get(w)??w),classe:'numeral',known:true};
@@ -513,7 +513,7 @@ function translateNeoToPt(text,{register='standard'}={}){
 function searchLexiconPage(query,options={}){
   // Productive templates are opt-in; they are no longer masquerading as dictionary roots.
   const index=options.includeProductive?FULL_INDEX:INDEX;
-  if(query&&strictIndex?.reverse.has(String(query).toLowerCase().trim()))return searchPage(index,strictIndex.reverse.get(String(query).toLowerCase().trim()),options);
+  if(query&&getStrictIndex().reverse.has(String(query).toLowerCase().trim()))return searchPage(index,strictIndex.reverse.get(String(query).toLowerCase().trim()),options);
   if(query&&fluentReverse.has(String(query).toLowerCase().trim()))return searchPage(index,fluentReverse.get(String(query).toLowerCase().trim()),options);
   if(query&&PLACE_PT.has(norm(query)))return searchPage(index,PLACE_PT.get(norm(query)).neo,options);
   if(query&&speech.reverse.has(norm(query)))return searchPage(index,speech.reverse.get(norm(query)),options);
