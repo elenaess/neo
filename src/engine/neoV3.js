@@ -477,3 +477,6 @@ function searchLexiconPage(query,options={}){
 function searchLexicon(query,options={}){return searchLexiconPage(query,{...options,offset:0,limit:100}).items}
 function migrateLegacyWord(word){return DATA.legacy[String(word).toLowerCase()]||null}
 module.exports={compactAudit,expandCompactWord,analyzeNeoWord,LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide,pronounceCanonical,pronunciationGuideCanonical,spokenForm,spokenText,canonicalSpoken,accessiblePronunciation,SPEECH_META};
+
+// Read-only inventory snapshot for offline phonological audits; never modifies the translator.
+module.exports.auditInventory=()=>({known:[...speechKnown],legacy:{...DATA.legacy},oral:[...speech.forward],compact:getCompactIndex().report.filter(x=>x.alias).map(x=>x.alias)});
