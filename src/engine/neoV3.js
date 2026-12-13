@@ -28,7 +28,7 @@ const phonology=require('./phonology');
 const {createSpeechIndex,candidates:oralCandidates}=require('./speech');
 const compactSpeech=require('./compactSpeech');
 const FLUENT=require('../data/neo-v37-fluent.json');
-const fluentForward=new Map(FLUENT.forms),fluentReverse=new Map(FLUENT.forms.map(([a,b])=>[b,a]));
+const fluentForward=new Map(FLUENT.forms),fluentReverse=new Map([...(FLUENT.history||[]),...FLUENT.forms.map(([a,b])=>[b,a])]);
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
 const PT=new Map(), NEO=new Map(ALL_ENTRIES.map(e=>[e.neo,e]));
