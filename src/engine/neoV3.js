@@ -119,6 +119,7 @@ for(let i=0;i<=9999;i++)NUM_REVERSE.set(numberToNeo(i),i);
 // complete words and their surface morphology, not arbitrary foreign input.
 const speechKnown=new Set([...NEO.keys(),...CASE_BACK.keys(),...Object.keys(PRO_BACK),...NUM_REVERSE.keys(),...Object.values(MARKERS)]);
 for(const w of [...NEO.keys(),...Object.keys(PRO_BACK)])speechKnown.add(fuse(w));
+for(const e of ALL_ENTRIES)if(e.classe==='adjetivo')speechKnown.add(e.neo+'-ae');
 speechKnown.delete('');for(const w of speechKnown)if(w.includes(' '))speechKnown.delete(w);
 const speech=createSpeechIndex(speechKnown,DATA.legacy);
 function spokenForm(word){const w=String(word??''), low=w.toLowerCase(), translated=speech.form(low);
@@ -140,7 +141,7 @@ function expandCompactWord(word){
 function fluentForm(word){const w=String(word??''),alias=fluentForward.get(w.toLowerCase());if(!alias)return spokenForm(w);return w===w.toUpperCase()?alias.toUpperCase():/^[A-Z]/.test(w)?alias[0].toUpperCase()+alias.slice(1):alias;}
 let strictIndex;
 function getStrictIndex(){
- if(!strictIndex)strictIndex=strictFluency.build({known:speechKnown,legacy:DATA.legacy,oral:[...speech.forward],compact:getCompactIndex().report.filter(x=>x.alias).map(x=>x.alias),forms:FLUENT.forms,history:FLUENT.history||[],roots:new Set(updatedRoots.map(e=>e.neo)),spoken:spokenForm});
+ if(!strictIndex)strictIndex=strictFluency.build({known:speechKnown,legacy:DATA.legacy,oral:[...speech.forward],compact:getCompactIndex().report.filter(x=>x.alias).map(x=>[x.source,x.alias]),numerals:new Set(NUM_REVERSE.keys()),forms:FLUENT.forms,history:FLUENT.history||[],roots:new Set(updatedRoots.map(e=>e.neo)),spoken:spokenForm});
  return strictIndex;
 }
 function strictForm(word){
@@ -150,6 +151,7 @@ function strictForm(word){
  if(strictFluency.issues(alias).length&&!index.exceptions.has(low))return null;
  return w===w.toUpperCase()?alias.toUpperCase():/^[A-Z]/.test(w)?alias[0].toUpperCase()+alias.slice(1):alias;
 }
+function strictPronunciation(word){const form=strictForm(word);return form?phonology.pronounce(form,true):'';}
 function strictCanonical(word){
  const low=String(word).toLowerCase();
  return getStrictIndex().reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||(!NEO.has(low)&&!CASE_BACK.has(low)&&DATA.legacy[low])||word;
@@ -260,9 +262,9 @@ function findWord(raw,preferNominal=false){
 function wordUnit(raw,entry,extra={}){
   return {type:'word',pos:entry?.classe||'desconhecido',raw,neo:entry?.neo||raw,pt:entry?.pt||raw,entry,...extra};
 }
-function translateClause(words){
+function translateClause(words,strict=false){
   if(!words.length)return [];
-  const units=[];let pending=null, neg=false, nominal=false;
+  const units=[];let pending=null, neg=false, nominal=false;const grammarIssues=[];let negCount=0;
   const push=(u)=>{units.push(u);nominal=false};
   for(let i=0;i<words.length;i++){
     let raw=words[i],k=norm(raw),low=raw.toLowerCase();
@@ -280,15 +282,15 @@ function translateClause(words){
       const u=wordUnit(name,found,{case:pending});if(pending){u.base=u.neo;u.neo=withCase(u.neo,pending,pending==='loc');}
       u.neo=u.neo[0].toUpperCase()+u.neo.slice(1);push(u);pending=null;i+=count-1;continue;
     }
-    if(k==='nao'){neg=true;continue}
+    if(k==='nao'){neg=true;negCount++;continue}
     const pair=words.slice(i,i+2).map(norm).join(' ');
     if(['ta bem','esta bem','tudo bem','tudo bom'].includes(pair)){push(wordUnit(pair,PT.get('tudo bem')));i++;continue}
     if(pair==='atraves de'){push(wordUnit(pair,PT.get(pair)));i++;continue}
-    if(low==='nos'&&raw==='nós'){/* personal pronoun, not contraction */}
-    else if(CASE_PT[low]){pending=CASE_PT[low];nominal=true;continue}
+    if(raw.toLowerCase()==='nós'){/* personal pronoun, not contraction */}
+    else if(CASE_PT[low]){if(strict&&pending)grammarIssues.push('preposições sucessivas sem complemento');pending=CASE_PT[low];nominal=true;continue}
     const num=parseNumber(words,i);
     if(num&&(!['um','uma','uns','umas'].includes(low)||words.length===1||num.count>1)){
-      push({type:'numeral',pos:'numeral',raw:words.slice(i,i+num.count).join(' '),neo:numberToNeo(num.n),pt:String(num.n),value:num.n,case:pending});pending=null;i+=num.count-1;continue;
+      if(strict&&pending)grammarIssues.push('caso nominal de numeral não implementado');push({type:'numeral',pos:'numeral',raw:words.slice(i,i+num.count).join(' '),neo:numberToNeo(num.n),pt:String(num.n),value:num.n,case:pending});pending=null;i+=num.count-1;continue;
     }
     if(ARTICLES.has(low)){nominal=true;continue}
     if(POSS_PT[k]){
@@ -297,7 +299,7 @@ function translateClause(words){
     if(PRON[k]){const base=PRON[k];push({type:'word',pos:'pronome',neo:withCase(base,pending),base,case:pending,pt:raw,raw});pending=null;continue}
     const hit=findWord(raw,nominal||!!pending);
     if(hit?.verb){
-      const v=hit.verb;push({type:'verb',pos:'verbo',neo:hit.entry.neo,lemma:v.lemma,pt:hit.entry.pt,tense:v.tense||'present',raw,entry:hit.entry,inf:v.inf});pending=null;continue;
+      const v=hit.verb;if(strict&&pending)grammarIssues.push('preposição antes de verbo sem construção licenciada');if(strict&&(v.gerund||v.participle||v.mood==='subjunctive'||v.tense&&!['past','present','future'].includes(v.tense)))grammarIssues.push('aspecto ou modo verbal requer revisão contextual');push({type:'verb',pos:'verbo',neo:hit.entry.neo,lemma:v.lemma,pt:hit.entry.pt,tense:v.tense||'present',raw,entry:hit.entry,inf:v.inf,person:v.person,gerund:v.gerund});pending=null;continue;
     }
     const entry=hit?.entry;
     if(!pending&&/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/u.test(raw)&&units.at(-1)?.type==='verb'&&['morar','residir'].includes(norm(units.at(-1).lemma)))pending='loc';
@@ -305,12 +307,13 @@ function translateClause(words){
     if(pending){u.base=u.neo;u.neo=withCase(u.neo,pending,pending==='loc'&&(entry?.isPlace||(!entry&&/^[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/u.test(raw))));}
     push(u);pending=null;
   }
-  if(!units.length&&neg)return [{type:'negation',neo:MARKERS.negative,pt:'não',pos:'partícula'}];
+  if(!units.length&&neg&&!pending&&negCount===1)return [{type:'negation',neo:MARKERS.negative,pt:'não',pos:'partícula'}];
   const finite=units.filter(x=>x.type==='verb'&&!x.inf);
-  const grammarIssues=[];
+  if(strict&&negCount>1)grammarIssues.push('escopo de negação múltipla não resolvido');
   if(finite.length>1)grammarIssues.push('mais de um verbo finito sem divisão segura de oração');
   if(pending)grammarIssues.push('preposição sem complemento reconhecido');
-  if(units.length&&grammarIssues.length)units[0].grammarIssues=grammarIssues;
+  if(strict&&finite.length===1){const verb=finite[0], at=units.indexOf(verb);const explicit=units.slice(0,at).some(x=>['substantivo','pronome','desconhecido'].includes(x.pos)&&!x.case);if(!explicit&&['mi','ni'].includes(verb.person)){const pt=verb.person==='mi'?'eu':'nós';const base=PRON[norm(pt)];units.unshift({type:'word',pos:'pronome',neo:base,base,pt,raw:pt,inferred:true});}else if(!explicit&&at===0&&units.length===1)grammarIssues.push('sujeito ou pessoa verbal não resolvidos');}
+  if(grammarIssues.length){if(units.length)units[0].grammarIssues=grammarIssues;else if(strict)return [{type:'diagnostic',neo:'',pt:words.join(' '),raw:words.join(' '),grammarIssues}];}
   let fi=units.findIndex(x=>x.type==='verb'), out;
   const first=units[fi], rest=units.filter(x=>x.type!=='verb');
   const verbs=units.filter(x=>x.type==='verb');
@@ -349,7 +352,7 @@ function hasVerb(ws){
   }
   return false;
 }
-function ptSequence(words){
+function ptSequence(words,strict=false){
   const all=[];let from=0;
   // Collapse multiword geographic names first, so 'e' in a country name
   // cannot be mistaken for a coordination between clauses.
@@ -368,14 +371,14 @@ function ptSequence(words){
     if(!CONNECTORS.has(k)||words[i].toLowerCase()==='é')continue;
     if(k==='e'&&NUM_PT.has(norm(words[i-1]))&&NUM_PT.has(norm(words[i+1])))continue;
     if(hasVerb(words.slice(from,i))&&hasVerb(words.slice(i+1))){
-      all.push(...translateClause(words.slice(from,i)),wordUnit(words[i],PT.get(k),{type:'function'}));from=i+1;
+      all.push(...translateClause(words.slice(from,i),strict),wordUnit(words[i],PT.get(k),{type:'function'}));from=i+1;
     }
   }
-  all.push(...translateClause(words.slice(from)));return all;
+  all.push(...translateClause(words.slice(from),strict));return all;
 }
 function translatePtToNeo(text,{register='standard'}={}){
   const analysis=[];let segment=[];
-  const flush=()=>{analysis.push(...ptSequence(segment));segment=[]};
+  const flush=()=>{analysis.push(...ptSequence(segment,register==='strict'));segment=[]};
   for(const w of tokens(text)){if(isPunct(w)){flush();analysis.push({type:'punct',neo:w,raw:w,pt:w})}else segment.push(w)}
   flush();
   let beginning=/^\s*[\p{Lu}]/u.test(String(text))||analysis.some(x=>x.type==='verb'||x.type==='copula-fusion'||x.type==='tense'||/[.!?]/.test(x.neo)&&x.type==='punct');
@@ -389,6 +392,7 @@ function translatePtToNeo(text,{register='standard'}={}){
     for(const x of analysis){
       if(x.type==='punct'||x.type==='numeral'&&/^\d+$/.test(x.neo)){words.push(x.neo);continue;}
       if(x.grammarIssues)for(const reason of x.grammarIssues)diagnostics.push({source:x.raw||x.pt,reason});
+      if(x.type==='diagnostic')continue;
       if(x.pos==='desconhecido'){diagnostics.push({source:x.raw,reason:'vocabulário não registrado'});continue;}
       const form=strictForm(x.neo);
       if(form===null){diagnostics.push({source:x.raw||x.pt,canonical:x.neo,reason:'forma sem alternativa fonética aprovada',issues:strictFluency.issues(fluentForm(x.neo))});continue;}
@@ -530,4 +534,4 @@ module.exports.auditInventory=()=>({known:[...speechKnown],legacy:{...DATA.legac
 
 module.exports.fluentForm=fluentForm;module.exports.fluentText=fluentText;module.exports.fluentPronunciation=fluentPronunciation;module.exports.FLUENT_META=FLUENT.stats;module.exports.FLUENT_DATA=FLUENT;
 
-module.exports.strictForm=strictForm;module.exports.strictAudit=strictAudit;module.exports.strictCanonical=strictCanonical;
+module.exports.strictPronunciation=strictPronunciation;module.exports.strictForm=strictForm;module.exports.strictAudit=strictAudit;module.exports.strictCanonical=strictCanonical;
