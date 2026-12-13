@@ -26,6 +26,7 @@ const {norm,createLexiconIndex,searchLexiconPage:searchPage}=require('./lexiconS
 const {formatAnalysis}=require('./analysisFormatter');
 const phonology=require('./phonology');
 const {createSpeechIndex,candidates:oralCandidates}=require('./speech');
+const compactSpeech=require('./compactSpeech');
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
 const PT=new Map(), NEO=new Map(ALL_ENTRIES.map(e=>[e.neo,e]));
@@ -121,6 +122,17 @@ function spokenForm(word){const w=String(word??''), low=w.toLowerCase(), transla
   if(translated===low)return w;
   if(w===w.toUpperCase())return translated.toUpperCase();
   return /^[A-Z]/.test(w)?translated[0].toUpperCase()+translated.slice(1):translated;
+}
+let compactIndex;
+function getCompactIndex(){
+  if(!compactIndex)compactIndex=compactSpeech.createCompactIndex({known:speechKnown,legacy:DATA.legacy,spoken:spokenForm,numberToNeo});
+  return compactIndex;
+}
+function compactAudit(){return getCompactIndex().report;}
+function expandCompactWord(word){
+  const w=String(word),original=getCompactIndex().reverse.get(w.toLowerCase());
+  if(!original)return w;
+  return /^[A-Z]/.test(w)?original[0].toUpperCase()+original.slice(1):original;
 }
 function canonicalSpoken(word){return speech.canonical(String(word).toLowerCase())}
 function spokenText(text){return String(text).replace(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu,spokenForm)}
@@ -331,7 +343,7 @@ function ptSequence(words){
   }
   all.push(...translateClause(words.slice(from)));return all;
 }
-function translatePtToNeo(text){
+function translatePtToNeo(text,{register='standard'}={}){
   const analysis=[];let segment=[];
   const flush=()=>{analysis.push(...ptSequence(segment));segment=[]};
   for(const w of tokens(text)){if(isPunct(w)){flush();analysis.push({type:'punct',neo:w,raw:w,pt:w})}else segment.push(w)}
@@ -341,7 +353,12 @@ function translatePtToNeo(text){
     if(x.type==='punct'){if(/^[.!?]+$/.test(x.neo))beginning=true;continue}
     if(beginning){x.neo=x.neo.charAt(0).toUpperCase()+x.neo.slice(1);beginning=false}
   }
-  const textOut=surface(analysis.map(x=>x.neo));return {text:textOut,spokenText:spokenText(textOut),analysis};
+  const textOut=surface(analysis.map(x=>x.neo)),standardSpokenText=spokenText(textOut);
+  if(register==='compact'&&!baseline35&&analysis.length){
+    const reduced=compactSpeech.compactUnits(analysis,getCompactIndex(),spokenText);
+    return {text:textOut,spokenText:surface(reduced.words),standardSpokenText,compactChanges:reduced.changes,register,analysis};
+  }
+  return {text:textOut,spokenText:standardSpokenText,analysis};
 }
 function pluralPt(w){
   if(w.endsWith('m'))return w.slice(0,-1)+'ns';
@@ -436,10 +453,14 @@ function analyzeNeoWord(word){
   if(b){const e=NEO.get(b);return {base:b,pt:e?.pt||PRO_BACK[b],classe:e?.classe||'pronome',copula:true,known:true,canonical:target};}
   return {base:w,pt:w,classe:'desconhecido',known:false};
 }
-function translateNeoToPt(text){
+function translateNeoToPt(text,{register='standard'}={}){
   let segment=[],parts=[];const analysis=[];
   const flush=()=>{if(segment.length){parts.push(neoSequence(segment));for(const w of segment){const d=decodeNeo(w);analysis.push(wordUnit(w,d.entry,{neo:w,pt:d.entry?.pt||d.pron||w,case:d.case,base:d.base}))}segment=[]}};
-  for(const w of tokens(text)){if(isPunct(w)){flush();parts.push(w)}else segment.push(speech.reverse.get(w.toLowerCase())||(!NEO.has(w.toLowerCase())&&!CASE_BACK.has(w.toLowerCase())&&DATA.legacy[w.toLowerCase()])||w)}flush();
+  for(const token of tokens(text)){
+    if(isPunct(token)){flush();parts.push(token);continue}
+    const w=register==='compact'&&!baseline35?expandCompactWord(token):token;
+    segment.push(speech.reverse.get(w.toLowerCase())||(!NEO.has(w.toLowerCase())&&!CASE_BACK.has(w.toLowerCase())&&DATA.legacy[w.toLowerCase()])||w);
+  }flush();
   let output=surface(parts);
   if(/^\s*[\p{Lu}]/u.test(String(text))||/[.!?]/.test(String(text)))output=output.replace(/(^|[.!?]\s+)([“‘«(]*)([\p{Ll}])/gu,(_,a,b,c)=>a+b+c.toUpperCase());
   return {text:output,analysis};
@@ -455,4 +476,4 @@ function searchLexiconPage(query,options={}){
 }
 function searchLexicon(query,options={}){return searchLexiconPage(query,{...options,offset:0,limit:100}).items}
 function migrateLegacyWord(word){return DATA.legacy[String(word).toLowerCase()]||null}
-module.exports={analyzeNeoWord,LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide,pronounceCanonical,pronunciationGuideCanonical,spokenForm,spokenText,canonicalSpoken,accessiblePronunciation,SPEECH_META};
+module.exports={compactAudit,expandCompactWord,analyzeNeoWord,LEXICON,ALL_ENTRIES,META,DOMAINS,translatePtToNeo,translateNeoToPt,searchLexicon,searchLexiconPage,formatAnalysis,withCase,numberToNeo,migrateLegacyWord,MARKERS,pronounce,pronunciationGuide,pronounceCanonical,pronunciationGuideCanonical,spokenForm,spokenText,canonicalSpoken,accessiblePronunciation,SPEECH_META};

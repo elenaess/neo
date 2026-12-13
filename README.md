@@ -22,6 +22,12 @@ emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
 
+## Neo 3.6 — registro compacto experimental
+
+- [Propostas, auditoria, limites e testes](docs/NEO_3_6.md).
+- A gramática e o léxico 3.5 continuam canônicos; a opção Compacto 3.6 é opt-in.
+- Execute `node tools/audit_neo36.js` para obter o relatório de candidatos aceitos e bloqueados.
+
 ## Neo 3.5 — prosódia e ambiguidades
 
 - [Regras, auditoria e limitações](docs/NEO_3_5.md)

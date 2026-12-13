@@ -1,0 +1,22 @@
+name: Neo 3.6 linguistic validation
+on:
+  pull_request:
+    branches: [neo-v3]
+  push:
+    branches: [feat/neo-36-eficiencia]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node tools/audit_neo36.js > neo36-audit.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neo36-audit
+          path: neo36-audit.json
