@@ -1,0 +1,25 @@
+name: Neo 3.6 linguistic validation
+on:
+  pull_request:
+    branches: [neo-v3]
+  push:
+    branches: [feat/neo-36-eficiencia]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm test
+      - run: node tools/audit_neo36.js > neo36-audit.json
+      - name: Print compact audit summary
+        run: |
+          node -e "const a=require('./neo36-audit.json'); console.log(JSON.stringify({accepted:a.accepted,rejected:a.rejected,acceptedNumerals:a.report.filter(x=>x.kind==='number'&&x.alias).length,forms:a.report.filter(x=>x.kind!=='number').map(({source,alias,before,after})=>({source,alias,before,after})),sample:a.sample},null,2))"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neo36-audit
+          path: neo36-audit.json

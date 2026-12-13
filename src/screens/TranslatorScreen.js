@@ -10,13 +10,14 @@ import {translatePtToNeo,translateNeoToPt,formatAnalysis} from '../engine/neoEng
 export default function TranslatorScreen(){
   const [direction,setDirection]=useState('pt-neo');
   const [input,setInput]=useState('');
-  const result=useMemo(()=>direction==='pt-neo'?translatePtToNeo(input):translateNeoToPt(input),[direction,input]);
+  const [register,setRegister]=useState('standard');
+  const result=useMemo(()=>direction==='pt-neo'?translatePtToNeo(input,{register}):translateNeoToPt(input,{register}),[direction,input,register]);
   const formatted=useMemo(()=>formatAnalysis(result.analysis,{limit:12}),[result.analysis]);
   const swap=()=>{setInput((direction==='pt-neo'?result.spokenText:result.text)||'');setDirection(x=>x==='pt-neo'?'neo-pt':'pt-neo')};
 
   return <SafeAreaView edges={['top']} style={styles.safe}>
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.4, sem internet"/>
+      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.5 / 3.6 experimental, sem internet"/>
       <View style={styles.languageRow}>
         <Text style={styles.language}>{direction==='pt-neo'?'Português':'Neo'}</Text>
         <Pressable onPress={swap} style={({pressed})=>[styles.swap,pressed&&styles.pressed]}>
@@ -25,6 +26,12 @@ export default function TranslatorScreen(){
         <Text style={[styles.language,{textAlign:'right'}]}>{direction==='pt-neo'?'Neo':'Português'}</Text>
       </View>
 
+      <View style={styles.registerRow}>
+        {['standard','compact'].map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:register===value}} onPress={()=>setRegister(value)} style={[styles.registerButton,register===value&&styles.registerActive]}>
+          <Text style={styles.registerText}>{value==='standard'?'Oral 3.5':'Compacto 3.6'}</Text>
+        </Pressable>)}
+      </View>
+      <Text style={styles.registerHelp}>{register==='standard'?'Pronúncia estabelecida; forma canônica disponível.':'Experimental: só formas aprovadas pela auditoria automática. Para poesia, prefira a forma canônica.'}</Text>
       <SurfaceCard style={styles.editor}>
         <TextInput
           multiline
@@ -45,6 +52,7 @@ export default function TranslatorScreen(){
 
       <SurfaceCard style={[styles.editor,styles.outputCard]} delay={20}>
         <Text selectable style={styles.output}>{(direction==='pt-neo'?result.spokenText:result.text)||'A tradução aparece aqui.'}</Text>
+        {direction==='pt-neo'&&result.compactChanges?.length>0?<Text selectable style={styles.canonical}>Oral 3.5: {result.standardSpokenText}{'\n'}Economia estimada: {result.compactChanges.reduce((n,x)=>n+x.saved,0)} núcleo(s).</Text>:null}
         {direction==='pt-neo'&&result.spokenText!==result.text?<Text selectable style={styles.canonical}>Forma original: {result.text}</Text>:null}
         <View style={styles.editorFoot}>
           <Text style={styles.label}>{direction==='pt-neo'?'Neo oral':'Saída'}</Text>
@@ -73,6 +81,11 @@ const styles=StyleSheet.create({
   language:{flex:1,fontSize:17,fontWeight:'800',color:COLORS.ink},
   swap:{width:48,height:48,borderRadius:18,backgroundColor:COLORS.orange,alignItems:'center',justifyContent:'center'},
   pressed:{opacity:.72,transform:[{scale:.97}]},
+  registerRow:{flexDirection:'row',gap:8,marginBottom:6},
+  registerButton:{flex:1,padding:10,borderRadius:14,borderWidth:1,borderColor:COLORS.line,alignItems:'center'},
+  registerActive:{backgroundColor:COLORS.orangeSoft,borderColor:COLORS.orangeStrong},
+  registerText:{color:COLORS.ink,fontWeight:'700'},
+  registerHelp:{fontSize:12,color:COLORS.muted,marginBottom:12},
   editor:{marginBottom:12,padding:0,overflow:'hidden'},
   input:{minHeight:160,padding:18,fontSize:21,color:COLORS.ink,textAlignVertical:'top'},
   output:{minHeight:130,padding:18,fontSize:21,color:COLORS.ink},
