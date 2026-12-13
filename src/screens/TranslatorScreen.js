@@ -10,14 +10,14 @@ import {translatePtToNeo,translateNeoToPt,formatAnalysis} from '../engine/neoEng
 export default function TranslatorScreen(){
   const [direction,setDirection]=useState('pt-neo');
   const [input,setInput]=useState('');
-  const [register,setRegister]=useState('standard');
+  const [register,setRegister]=useState('fluent');
   const result=useMemo(()=>direction==='pt-neo'?translatePtToNeo(input,{register}):translateNeoToPt(input,{register}),[direction,input,register]);
   const formatted=useMemo(()=>formatAnalysis(result.analysis,{limit:12}),[result.analysis]);
   const swap=()=>{setInput((direction==='pt-neo'?result.spokenText:result.text)||'');setDirection(x=>x==='pt-neo'?'neo-pt':'pt-neo')};
 
   return <SafeAreaView edges={['top']} style={styles.safe}>
     <ScrollView contentContainerStyle={styles.page} keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false}>
-      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.5 / 3.6 experimental, sem internet"/>
+      <ScreenHeader title="Tradutor" subtitle="Português e Neo 3.7 fluido, sem internet"/>
       <View style={styles.languageRow}>
         <Text style={styles.language}>{direction==='pt-neo'?'Português':'Neo'}</Text>
         <Pressable onPress={swap} style={({pressed})=>[styles.swap,pressed&&styles.pressed]}>
@@ -27,11 +27,11 @@ export default function TranslatorScreen(){
       </View>
 
       <View style={styles.registerRow}>
-        {['standard','compact'].map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:register===value}} onPress={()=>setRegister(value)} style={[styles.registerButton,register===value&&styles.registerActive]}>
-          <Text style={styles.registerText}>{value==='standard'?'Oral 3.5':'Compacto 3.6'}</Text>
+        {['fluent','standard','compact'].map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:register===value}} onPress={()=>setRegister(value)} style={[styles.registerButton,register===value&&styles.registerActive]}>
+          <Text style={styles.registerText}>{value==='fluent'?'Fluido 3.7':value==='standard'?'Oral 3.5':'Compacto 3.6'}</Text>
         </Pressable>)}
       </View>
-      <Text style={styles.registerHelp}>{register==='standard'?'Pronúncia estabelecida; forma canônica disponível.':'Experimental: só formas aprovadas pela auditoria automática. Para poesia, prefira a forma canônica.'}</Text>
+      <Text style={styles.registerHelp}>{register==='fluent'?'Formas com menos encontros, repetições e hiatos; a grafia canônica continua disponível.':register==='standard'?'Pronúncia estabelecida; forma canônica disponível.':'Registro compacto experimental.'}</Text>
       <SurfaceCard style={styles.editor}>
         <TextInput
           multiline
