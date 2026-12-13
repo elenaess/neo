@@ -111,6 +111,18 @@ function ownership({known,legacy,oral,compact,forms,history}){
  const only=(map,key,owner)=>!map.has(key)||(map.get(key).size===1&&map.get(key).has(owner));
  return {reserve,available:(w,owner)=>only(occupied,w,owner)&&signatures(w).length>0&&signatures(w).every(k=>only(weak,k,owner))};
 }
+// Last resort: allow one extra open syllable, never an illegal cluster or a homophone.
+function expandedCandidates(word){
+ const stems=issues(word).length?candidates(word).slice(0,16):[word];
+ const out=new Set();
+ for(const stem of stems){
+  for(let i=0;i<=stem.length;i++)for(const c of C)for(const v of V){
+   const x=stem.slice(0,i)+c+v+stem.slice(i);
+   if(harmony(x)===harmony(word)&&nuclei(x)<=nuclei(word)+1&&!issues(x).length)out.add(x);
+  }
+ }
+ return [...out].sort((a,b)=>distance(word,a)-distance(word,b)||a.length-b.length||(a<b?-1:a>b?1:0));
+}
 function build({known,legacy,oral,compact,forms,history,roots,spoken,numerals=new Set()}){
  const registry=ownership({known,legacy,oral,compact,forms,history});
  const previous=new Map(forms),forward=new Map(),reverse=new Map(),blocked=new Map(),exceptions=new Set();
@@ -134,9 +146,10 @@ function build({known,legacy,oral,compact,forms,history,roots,spoken,numerals=ne
    }
   }else if(legal.test(current))winner=candidates(current).find(available)||alternatives(current).find(available);
   else winner=compoundCandidates(current).find(available);
+  if(!winner&&!number&&legal.test(current))winner=expandedCandidates(current).find(available);
   if(!winner){blocked.set(source,{current,issues:issues(current),reason:number?'composição numérica não reversível':'sem candidato não ambíguo'});continue;}
   forward.set(source,winner);reverse.set(winner,source);registry.reserve(winner,source);
  }
  return {forward,reverse,blocked,exceptions};
 }
-module.exports={issues,candidates,alternatives,compoundCandidates,ownership,build};
+module.exports={issues,candidates,alternatives,compoundCandidates,ownership,expandedCandidates,build};
