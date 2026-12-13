@@ -22,6 +22,12 @@ emprestadas palavras desses idiomas. O Neo 3 exclui b, v, j e y das grafias
 canônicas, não termina raízes em u e utiliza vogais longas e sequências
 vocálicas amplamente. Exemplo: **toju → toio** (humano).
 
+## Neo 3.7 — registro fluido experimental
+
+- [Especificação e auditoria executada](docs/NEO_3_7.md).
+- 5.278 famílias de raízes simplificadas e 67.688 aliases reversíveis, sem novas colisões no inventário auditado.
+- O aplicativo oferece o registro Fluido 3.7 como padrão; as formas canônicas 3.5 e o compacto 3.6 permanecem disponíveis.
+
 ## Neo 3.6 — registro compacto experimental
 
 - [Propostas, auditoria, limites e testes](docs/NEO_3_6.md).

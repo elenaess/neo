@@ -1,0 +1,54 @@
+name: Neo 3.8 audit
+on:
+  push:
+    branches: [feat/neo-37-fluidez]
+  pull_request:
+  workflow_dispatch:
+concurrency:
+  group: neo38-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Inventory report
+        run: |
+          node tools/audit_neo38_strict.js > neo38-audit.json || status=$?
+          node -e "const a=require('./neo38-audit.json'); console.log(JSON.stringify({changed:a.changed,blocked:a.blocked,exceptions:a.exceptions,firstPending:a.unresolved.slice(0,20)}))"
+          exit ${status:-0}
+        continue-on-error: true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neo38-audit
+          path: neo38-audit.json
+      - name: Regression tests
+        run: npm test 2>&1 | tee neo38-tests.log
+        shell: bash
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neo38-tests
+          path: neo38-tests.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: neo38-engine
+          path: |
+            src/engine
+            src/data
+            src/screens/DictionaryScreen.js
+            tests
+            tools/audit_neo38_strict.js
+            extras/Neo_Raizes_v3.tsv
+            package.json
+      - name: Release gate
+        if: always()
+        run: node -e "const a=require('./neo38-audit.json'); if(a.blocked)process.exit(1)"
