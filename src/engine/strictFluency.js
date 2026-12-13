@@ -6,7 +6,7 @@ const {signatures}=require('./compactSpeech');
 const C='ptkdgfshmnlr', V='aeiou';
 const legal=/^[ptkdgfshmnlraeiou]+$/;
 const dip=new Set(['ai','ei','oi','ui','au','eu','ou']);
-const protectedRoot=/^(naasko|aahla|skakoutir)$/;
+const protectedRoot=/^(naasko|aahlaka|skakoutir)$/;
 const nuclei=w=>ph.phonemes(w,true).filter(x=>x.vowel).length;
 const harmony=w=>/[ei]$/.test(w.replace(/[^aeiou]+$/,''))?1:0;
 function issues(word){
