@@ -27,6 +27,8 @@ const {formatAnalysis}=require('./analysisFormatter');
 const phonology=require('./phonology');
 const {createSpeechIndex,candidates:oralCandidates}=require('./speech');
 const compactSpeech=require('./compactSpeech');
+const FLUENT=require('../data/neo-v37-fluent.json');
+const fluentForward=new Map(FLUENT.forms),fluentReverse=new Map(FLUENT.forms.map(([a,b])=>[b,a]));
 const ALL_ENTRIES=DATA.entries;
 const LEXICON=ALL_ENTRIES.filter(e=>!e.produtiva);
 const PT=new Map(), NEO=new Map(ALL_ENTRIES.map(e=>[e.neo,e]));
@@ -134,6 +136,9 @@ function expandCompactWord(word){
   if(!original)return w;
   return /^[A-Z]/.test(w)?original[0].toUpperCase()+original.slice(1):original;
 }
+function fluentForm(word){const w=String(word??''),alias=fluentForward.get(w.toLowerCase());if(!alias)return spokenForm(w);return w===w.toUpperCase()?alias.toUpperCase():/^[A-Z]/.test(w)?alias[0].toUpperCase()+alias.slice(1):alias;}
+function fluentText(text){return String(text).replace(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu,fluentForm)}
+function fluentPronunciation(word){return phonology.pronounce(fluentForm(word),true)}
 function canonicalSpoken(word){return speech.canonical(String(word).toLowerCase())}
 function spokenText(text){return String(text).replace(/[\p{L}\p{M}]+(?:-[\p{L}\p{M}]+)*/gu,spokenForm)}
 function pronounce(word){return phonology.pronounce(spokenForm(word),true)}
@@ -354,6 +359,7 @@ function translatePtToNeo(text,{register='standard'}={}){
     if(beginning){x.neo=x.neo.charAt(0).toUpperCase()+x.neo.slice(1);beginning=false}
   }
   const textOut=surface(analysis.map(x=>x.neo)),standardSpokenText=spokenText(textOut);
+  if(register==='fluent'&&!baseline35)return {text:textOut,spokenText:fluentText(textOut),standardSpokenText,register,analysis};
   if(register==='compact'&&!baseline35&&analysis.length){
     const reduced=compactSpeech.compactUnits(analysis,getCompactIndex(),spokenText);
     return {text:textOut,spokenText:surface(reduced.words),standardSpokenText,compactChanges:reduced.changes,register,analysis};
@@ -442,7 +448,7 @@ function neoSequence(words){
 }
 function analyzeNeoWord(word){
   const low=String(word).toLowerCase();
-  const w=speech.reverse.get(low)||low;
+  const w=fluentReverse.get(low)||speech.reverse.get(low)||low;
   const marker={a:['presente / ser','tempo'],da:['passado','tempo'],ao:['futuro','tempo'],li:['plural','plural'],[MARKERS.negative]:['não','negação']};
   if(marker[w])return {base:w,pt:marker[w][0],classe:marker[w][1],known:true};
   if(NUM_REVERSE.has(w)||/^\d+$/.test(w))return {base:w,pt:String(NUM_REVERSE.get(w)??w),classe:'numeral',known:true};
@@ -459,7 +465,7 @@ function translateNeoToPt(text,{register='standard'}={}){
   for(const token of tokens(text)){
     if(isPunct(token)){flush();parts.push(token);continue}
     const w=register==='compact'&&!baseline35?expandCompactWord(token):token;
-    segment.push(speech.reverse.get(w.toLowerCase())||(!NEO.has(w.toLowerCase())&&!CASE_BACK.has(w.toLowerCase())&&DATA.legacy[w.toLowerCase()])||w);
+    segment.push(fluentReverse.get(w.toLowerCase())||speech.reverse.get(w.toLowerCase())||(!NEO.has(w.toLowerCase())&&!CASE_BACK.has(w.toLowerCase())&&DATA.legacy[w.toLowerCase()])||w);
   }flush();
   let output=surface(parts);
   if(/^\s*[\p{Lu}]/u.test(String(text))||/[.!?]/.test(String(text)))output=output.replace(/(^|[.!?]\s+)([“‘«(]*)([\p{Ll}])/gu,(_,a,b,c)=>a+b+c.toUpperCase());
@@ -468,6 +474,7 @@ function translateNeoToPt(text,{register='standard'}={}){
 function searchLexiconPage(query,options={}){
   // Productive templates are opt-in; they are no longer masquerading as dictionary roots.
   const index=options.includeProductive?FULL_INDEX:INDEX;
+  if(query&&fluentReverse.has(String(query).toLowerCase().trim()))return searchPage(index,fluentReverse.get(String(query).toLowerCase().trim()),options);
   if(query&&PLACE_PT.has(norm(query)))return searchPage(index,PLACE_PT.get(norm(query)).neo,options);
   if(query&&speech.reverse.has(norm(query)))return searchPage(index,speech.reverse.get(norm(query)),options);
   const page=searchPage(index,query,options);
@@ -480,3 +487,5 @@ module.exports={compactAudit,expandCompactWord,analyzeNeoWord,LEXICON,ALL_ENTRIE
 
 // Read-only inventory snapshot for offline phonological audits; never modifies the translator.
 module.exports.auditInventory=()=>({known:[...speechKnown],legacy:{...DATA.legacy},oral:[...speech.forward],compact:getCompactIndex().report.filter(x=>x.alias).map(x=>x.alias)});
+
+module.exports.fluentForm=fluentForm;module.exports.fluentText=fluentText;module.exports.fluentPronunciation=fluentPronunciation;module.exports.FLUENT_META=FLUENT.stats;
