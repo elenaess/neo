@@ -69,6 +69,33 @@ function candidates(w){
  }
  return [...new Set(clean)].sort((a,b)=>distance(w,a)-distance(w,b)||nuclei(a)-nuclei(b)||a.length-b.length||(a<b?-1:a>b?1:0));
 }
+// Broader second-pass search: preserve syllable count and final vowel class.
+// Only use after all minimal repairs collide; never overwrite an occupied form.
+function alternatives(word){
+ const out=new Set();
+ for(const w of candidates(word).slice(0,24)){
+  for(let i=0;i<w.length;i++){
+   const old=w[i], alphabet=V.includes(old)?V:C;
+   for(const c of alphabet){
+    if(c===old)continue;
+    const x=w.slice(0,i)+c+w.slice(i+1);
+    if(harmony(x)===harmony(word)&&nuclei(x)<=nuclei(word)&&!issues(x).length)out.add(x);
+   }
+  }
+ }
+ return [...out].sort((a,b)=>distance(word,a)-distance(word,b)||nuclei(a)-nuclei(b)||a.length-b.length||(a<b?-1:a>b?1:0)).slice(0,256);
+}
+function compoundCandidates(word){
+ const parts=word.split('-');
+ if(parts.length<2||parts.some(w=>!legal.test(w)))return [];
+ let beam=[''];
+ for(const p of parts){
+  const options=issues(p).length?[...candidates(p).slice(0,12),...alternatives(p).slice(0,12)]:[p];
+  beam=beam.flatMap(prefix=>options.map(w=>prefix?prefix+'-'+w:w)).slice(0,128);
+  if(!beam.length)break;
+ }
+ return beam.filter(w=>!issues(w).length);
+}
 function build({known,legacy,oral,compact,forms,history,roots,spoken}){
  const occupied=new Set([...known,...Object.keys(legacy),...oral.map(x=>x[1]),...compact,...forms.map(x=>x[1]),...history.map(x=>x[0])]);
  const weak=new Set();for(const w of occupied)for(const sig of signatures(w))weak.add(sig);
@@ -78,12 +105,12 @@ function build({known,legacy,oral,compact,forms,history,roots,spoken}){
   const current=previous.get(source)||spoken(source);
   if(!issues(current).length)continue;
   if(protectedRoot.test(source)){exceptions.add(source);continue;}
-  if(!legal.test(current)){blocked.set(source,{current,issues:issues(current)});continue;}
-  const winner=candidates(current).find(w=>!occupied.has(w)&&signatures(w).length&&signatures(w).every(k=>!weak.has(k)));
+  const available=w=>!occupied.has(w)&&signatures(w).length&&signatures(w).every(k=>!weak.has(k));
+  const winner=legal.test(current)?(candidates(current).find(available)||alternatives(current).find(available)):compoundCandidates(current).find(available);
   if(!winner){blocked.set(source,{current,issues:issues(current)});continue;}
   forward.set(source,winner);reverse.set(winner,source);occupied.add(winner);
   for(const sig of signatures(winner))weak.add(sig);
  }
  return {forward,reverse,blocked,exceptions};
 }
-module.exports={issues,candidates,build};
+module.exports={issues,candidates,alternatives,compoundCandidates,build};
