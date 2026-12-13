@@ -154,7 +154,9 @@ function strictForm(word){
 function strictPronunciation(word){const form=strictForm(word);return form?phonology.pronounce(form,true):'';}
 function strictCanonical(word){
  const low=String(word).toLowerCase();
- return getStrictIndex().reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||(!NEO.has(low)&&!CASE_BACK.has(low)&&DATA.legacy[low])||word;
+ const mapped=getStrictIndex().reverse.get(low);if(mapped)return mapped;
+ if(speechKnown.has(low))return low;
+ return fluentReverse.get(low)||speech.reverse.get(low)||DATA.legacy[low]||word;
 }
 function strictAudit(){
  const i=getStrictIndex();return {changed:i.forward.size,blocked:i.blocked.size,exceptions:[...i.exceptions],unresolved:[...i.blocked],forms:[...i.forward]};
@@ -491,7 +493,7 @@ function neoSequence(words){
 }
 function analyzeNeoWord(word){
   const low=String(word).toLowerCase();
-  const w=getStrictIndex().reverse.get(low)||fluentReverse.get(low)||speech.reverse.get(low)||low;
+  const w=String(strictCanonical(low)).toLowerCase();
   const marker={a:['presente / ser','tempo'],da:['passado','tempo'],ao:['futuro','tempo'],li:['plural','plural'],[MARKERS.negative]:['não','negação']};
   if(marker[w])return {base:w,pt:marker[w][0],classe:marker[w][1],known:true};
   if(NUM_REVERSE.has(w)||/^\d+$/.test(w))return {base:w,pt:String(NUM_REVERSE.get(w)??w),classe:'numeral',known:true};
