@@ -390,8 +390,8 @@ function translatePtToNeo(text,{register='standard'}={}){
   if(register==='strict'&&!baseline35){
     const diagnostics=[], words=[];
     for(const x of analysis){
-      if(x.type==='punct'||x.type==='numeral'&&/^\d+$/.test(x.neo)){words.push(x.neo);continue;}
       if(x.grammarIssues)for(const reason of x.grammarIssues)diagnostics.push({source:x.raw||x.pt,reason});
+      if(x.type==='punct'||x.type==='numeral'&&/^\d+$/.test(x.neo)){words.push(x.neo);continue;}
       if(x.type==='diagnostic')continue;
       if(x.pos==='desconhecido'){diagnostics.push({source:x.raw,reason:'vocabulário não registrado'});continue;}
       const form=strictForm(x.neo);
