@@ -34,3 +34,15 @@ Resultados da triagem em JavaScript sobre o TSV remoto: 12.037 raízes; 1.413 si
 - node tools/audit_neo37_families.js --full
 
 O segundo script usa uma exportação somente leitura do inventário do motor: formas conhecidas, orais, legadas e compactas. Verifica famílias concatenativas, casos, cópulas potenciais, harmonia, grafias e assinaturas IPA sem duração/acentuação. É conservador e pode bloquear alternativas que seriam aceitáveis. Grafias novas com ë ficam bloqueadas enquanto a fonologia não as suporta. Nenhum alias é instalado. A execução local do segundo script, npm test, a validação perceptiva e a auditoria de segmentação em frases ainda não foram realizadas; não interpretar maipo ou outras candidatas como validadas.
+
+## Implementação experimental após autorização
+
+A auditoria de repetição e famílias foi executada com o motor real em um ambiente JavaScript com carregamento dos módulos do repositório: 207.526 grafias ocupadas, 194.194 assinaturas fracas, 1.438 candidatos examinados, 828 aprovados e 610 bloqueados. Maipo passou.
+
+A segunda geração amplia as alternativas de encontros consonantais, repetições, vogais longas e hiatos selecionados. Não introduz ë nesta edição, porque não há contraste schwa estabelecido e a preferência é por vogais simples. Formas centrais de gramática, numerais, topônimos e raízes explicitamente protegidas não são reescritas.
+
+- 12.037 raízes no catálogo; 7.835 candidatas à reforma, 5.278 aprovadas, 2.557 bloqueadas; 90 protegidas com penalidade fonográfica.
+- 67.688 aliases de superfícies, incluindo famílias, casos e cópulas.
+- Verificação independente das 67.688 formas, com o motor integrado: zero colisões de grafia com inventário existente, zero colisões de assinatura fonética fraca, zero duplicidades, zero falhas de retrotradução individual e zero IPA indefinidos.
+- O registro fluent é padrão na tela de tradução desta branch e o dicionário exibe a forma fluida. O motor conserva o padrão anterior para chamadas sem opção, e os registros standard e compact continuam disponíveis. A retrotradução aceita aliases novos e históricos.
+- Reproduzir com node tools/build_neo37_fluent.js e npm test; a suíte npm completa e a compilação Android não foram executadas aqui. Os testes equivalentes aos do novo arquivo fluent37.test.js foram executados diretamente no ambiente JavaScript. O registro é experimental: a retrotradução preserva a interpretação heurística antiga, não garante correção de frases nem inteligibilidade auditiva humana.
