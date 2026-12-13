@@ -10,7 +10,8 @@ import {translatePtToNeo,translateNeoToPt,formatAnalysis} from '../engine/neoEng
 export default function TranslatorScreen(){
   const [direction,setDirection]=useState('pt-neo');
   const [input,setInput]=useState('');
-  const result=useMemo(()=>direction==='pt-neo'?translatePtToNeo(input):translateNeoToPt(input),[direction,input]);
+  const [register,setRegister]=useState('standard');
+  const result=useMemo(()=>direction==='pt-neo'?translatePtToNeo(input,{register}):translateNeoToPt(input,{register}),[direction,input,register]);
   const formatted=useMemo(()=>formatAnalysis(result.analysis,{limit:12}),[result.analysis]);
   const swap=()=>{setInput(result.text||'');setDirection(x=>x==='pt-neo'?'neo-pt':'pt-neo')};
 
@@ -25,6 +26,12 @@ export default function TranslatorScreen(){
         <Text style={[styles.language,{textAlign:'right'}]}>{direction==='pt-neo'?'Neo':'Português'}</Text>
       </View>
 
+      <View style={styles.registerRow}>
+        {['standard','colloquial'].map(value=><Pressable key={value} accessibilityRole="button" accessibilityState={{selected:register===value}} onPress={()=>setRegister(value)} style={[styles.registerButton,register===value&&styles.registerActive]}>
+          <Text style={styles.registerText}>{value==='standard'?'Pleno / poético':'Coloquial'}</Text>
+        </Pressable>)}
+      </View>
+      <Text style={styles.registerHelp}>{register==='standard'?'Preserva as formas completas e o ritmo original.':'Redução opcional em coordenação simples; mantém sujeito quando houver dúvida.'}</Text>
       <SurfaceCard style={styles.editor}>
         <TextInput
           multiline
@@ -45,6 +52,7 @@ export default function TranslatorScreen(){
 
       <SurfaceCard style={[styles.editor,styles.outputCard]} delay={20}>
         <Text selectable style={styles.output}>{result.text||'A tradução aparece aqui.'}</Text>
+        {direction==='pt-neo'&&result.reductions>0?<Text selectable style={styles.fullForm}>Forma plena: {result.canonicalText}</Text>:null}
         <View style={styles.editorFoot}>
           <Text style={styles.label}>Saída</Text>
           <MaterialCommunityIcons name="content-copy" size={19} color={COLORS.orangeStrong}/>
@@ -72,6 +80,12 @@ const styles=StyleSheet.create({
   language:{flex:1,fontSize:17,fontWeight:'800',color:COLORS.ink},
   swap:{width:48,height:48,borderRadius:18,backgroundColor:COLORS.orange,alignItems:'center',justifyContent:'center'},
   pressed:{opacity:.72,transform:[{scale:.97}]},
+  registerRow:{flexDirection:'row',gap:8,marginBottom:6},
+  registerButton:{flex:1,padding:10,borderRadius:14,borderWidth:1,borderColor:COLORS.line,alignItems:'center'},
+  registerActive:{backgroundColor:COLORS.orangeSoft,borderColor:COLORS.orangeStrong},
+  registerText:{color:COLORS.ink,fontWeight:'700'},
+  registerHelp:{fontSize:12,color:COLORS.muted,marginBottom:12},
+  fullForm:{fontSize:13,color:COLORS.muted,paddingHorizontal:18,paddingBottom:12},
   editor:{marginBottom:12,padding:0,overflow:'hidden'},
   input:{minHeight:160,padding:18,fontSize:21,color:COLORS.ink,textAlignVertical:'top'},
   output:{minHeight:130,padding:18,fontSize:21,color:COLORS.ink},

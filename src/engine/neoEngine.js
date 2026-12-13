@@ -1,5 +1,6 @@
 const modern = require('./modernGrammar');
 const LEXICON = modern.LEXICON;
+const {reduceColloquial,decodeColloquial,auditCompactForms,estimateSyllableRange} = require('./colloquial');
 const {
   createLexiconIndex,
   searchLexiconPage: searchPage,
@@ -15,8 +16,19 @@ function refreshSearchIndexIfNeeded(){
   SEARCH_INDEX_SIZE = LEXICON.length;
 }
 
-function translatePtToNeo(text){ return modern.translatePtToNeo(String(text ?? '')); }
-function translateNeoToPt(text){ return modern.translateNeoToPt(String(text ?? '')); }
+function translatePtToNeo(text,{register='standard'}={}){
+  const source=String(text ?? '');
+  const result=modern.translatePtToNeo(source);
+  return register==='colloquial'?reduceColloquial(source,result):result;
+}
+function translateNeoToPt(text,{register='standard'}={}){
+  const source=String(text ?? '');
+  if(register==='colloquial'){
+    const decoded=decodeColloquial(source);
+    if(decoded)return decoded;
+  }
+  return modern.translateNeoToPt(source);
+}
 
 function searchLexiconPage(query, options={}){
   modern.ensureSearchEntry(query);
@@ -34,6 +46,8 @@ module.exports={
   searchLexicon,
   searchLexiconPage,
   formatAnalysis,
+  auditCompactForms,
+  estimateSyllableRange,
   LEXICON,
   DOMAINS:[...new Set(LEXICON.map(x=>x.dominio))].sort(),
 };

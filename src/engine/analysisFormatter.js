@@ -12,6 +12,9 @@ function cleanPos(value){
 }
 
 function formatItem(unit) {
+  if(unit.type==='colloquial-elision'){
+    return {surface:unit.neo,title:'Sujeito recuperável — registro coloquial',detail:unit.explanation,type:'grammar'};
+  }
   if(unit.type==='affirmation'&&unit.neo==='hei'){
     return {surface:'hei',title:'hei — partícula de afirmação',detail:'equivale a “sim”',type:'grammar'};
   }
