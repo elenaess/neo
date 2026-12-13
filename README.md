@@ -21,6 +21,10 @@ Aplicativo Android offline para o idioma **Neo**.
 - Locativo de lugar: consoante + `-ia` (`Salvador → salvadoria`) e vogal + `-la` (`Lisboa → lisboala`).
 - Numerais maiores que um dispensam `li` quando já quantificam diretamente um substantivo: `21 anos → dyrfen om`.
 
+## Registro coloquial experimental
+
+O tradutor oferece **Pleno / poético** (padrão) e **Coloquial**. A redução inicial é restrita à retomada de `mai` após `ei` em orações simples do presente; a forma plena permanece visível. As novas partículas e contrações ainda são candidatas, não formas oficiais. Consulte [a política de prosódia e eficiência](docs/neo-prosodia-e-eficiencia.md).
+
 ## Testes
 
 ```bash
