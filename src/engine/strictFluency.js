@@ -46,6 +46,15 @@ function edits(w){
  }
  return [...out].filter(x=>legal.test(x)&&/[aeiou]/.test(x));
 }
+function distance(a,b){
+ let row=Array.from({length:b.length+1},(_,i)=>i);
+ for(let i=1;i<=a.length;i++){
+  const next=[i];
+  for(let j=1;j<=b.length;j++)next.push(Math.min(next[j-1]+1,row[j]+1,row[j-1]+(a[i-1]===b[j-1]?0:2)));
+  row=next;
+ }
+ return row[b.length];
+}
 function candidates(w){
  const seen=new Set([w]), clean=[];let layer=[w];
  const max=nuclei(w), h=harmony(w);
@@ -58,7 +67,7 @@ function candidates(w){
   if(clean.length>=64)break;
   layer=next.sort((a,b)=>issues(a).length-issues(b).length||a.length-b.length||(a<b?-1:a>b?1:0)).slice(0,48);
  }
- return [...new Set(clean)].sort((a,b)=>nuclei(a)-nuclei(b)||a.length-b.length||(a<b?-1:a>b?1:0));
+ return [...new Set(clean)].sort((a,b)=>distance(w,a)-distance(w,b)||nuclei(a)-nuclei(b)||a.length-b.length||(a<b?-1:a>b?1:0));
 }
 function build({known,legacy,oral,compact,forms,history,roots,spoken}){
  const occupied=new Set([...known,...Object.keys(legacy),...oral.map(x=>x[1]),...compact,...forms.map(x=>x[1]),...history.map(x=>x[0])]);
