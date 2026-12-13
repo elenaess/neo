@@ -2,7 +2,8 @@ const test=require('node:test');
 const assert=require('node:assert/strict');
 const fs=require('node:fs');
 const path=require('node:path');
-const n=require('../src/engine/neoEngine');
+// Historical spelling assertions deliberately exercise the legacy core, not the strict public API.
+const n=require('../src/engine/neoV3');
 const {norm}=require('../src/engine/lexiconSearch');
 const roots=n.ALL_ENTRIES.filter(x=>x.derivacao==='base');
 const newRoots=roots.filter(x=>x.origem==='nova');
@@ -94,5 +95,5 @@ test('pronunciation is deterministic; i replaces former j spelling and repeated 
 test('root export is complete and Android consumes the v3 engine',()=>{
   const tsv=fs.readFileSync(path.join(__dirname,'../extras/Neo_Raizes_v3.tsv'),'utf8').trim().split('\n');
   assert.equal(tsv.length,n.META.root_count+1);
-  assert.match(fs.readFileSync(path.join(__dirname,'../src/screens/DictionaryScreen.js'),'utf8'),/pronounce\(item.neo\)/);
+  assert.match(fs.readFileSync(path.join(__dirname,'../src/screens/DictionaryScreen.js'),'utf8'),/strictPronunciation\(item.neo\)/);
 });
